@@ -364,7 +364,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
         answer: 'You can adjust vertical and horizontal margins to position the numbering in clear white space.',
       },
     ],
-    relatedToolSlugs: ['merge-pdf', 'organize-pdf', 'add-watermark', 'edit-pdf'],
+    relatedToolSlugs: ['merge-pdf', 'organize-pdf', 'add-watermark', 'add-text-pdf'],
     relatedBlogSlug: 'how-to-organize-and-merge-pdf-files-efficiently',
   },
 

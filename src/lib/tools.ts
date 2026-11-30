@@ -231,7 +231,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'convert-to',
     isImplemented: true,
     metaTitle: 'Convert Excel to PDF Online | PDFKitFree',
-    metaDescription: 'Convert XLSX and CSV spreadsheets into neat, printable PDF tables online. Fast, secure, and private.',
+    metaDescription: 'Convert Excel spreadsheets (.xlsx, .csv) into clean, printable PDF tables online for free. Transform sheets into documents with client-side privacy.',
     keywords: ['excel to pdf', 'xlsx to pdf', 'convert spreadsheet to pdf', 'csv to pdf'],
   },
   {
@@ -243,7 +243,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'convert-to',
     isImplemented: true,
     metaTitle: 'Convert PowerPoint to PDF Online | PDFKitFree',
-    metaDescription: 'Convert PowerPoint PPTX slides to PDF online for free, one page per slide, right in your browser.',
+    metaDescription: 'Convert PowerPoint PPTX slides to PDF online for free. Save slides as high-resolution PDF pages in seconds with 100% browser-based privacy.',
     keywords: ['powerpoint to pdf', 'pptx to pdf', 'slides to pdf', 'convert ppt to pdf'],
   },
   {
@@ -255,7 +255,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'convert-to',
     isImplemented: true,
     metaTitle: 'Convert HTML to PDF Online | PDFKitFree',
-    metaDescription: 'Convert HTML source code and styled web content into PDF documents directly in your browser.',
+    metaDescription: 'Convert HTML source code and styled web pages into clean, printable PDF documents directly in your browser. Fast, private, and preserves layout.',
     keywords: ['html to pdf', 'web to pdf', 'convert html to pdf', 'html code to pdf'],
   },
 
@@ -346,7 +346,7 @@ export const TOOLS: ToolDefinition[] = [
     badge: 'Popular',
     isImplemented: true,
     metaTitle: 'Add Text to PDF Online Free | PDFKitFree',
-    metaDescription: 'Add text to PDF files online for free. Choose the page, position, size and colour, privately in your browser.',
+    metaDescription: 'Add custom text, notes, and annotations to any PDF document online for free. Customize font size, color, and placement with 100% browser privacy.',
     keywords: ['add text to pdf', 'write on pdf', 'type on pdf online', 'pdf text editor'],
   },
   {
@@ -358,7 +358,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'edit',
     isImplemented: true,
     metaTitle: 'Add Image to PDF Online | PDFKitFree',
-    metaDescription: 'Add an image, logo or stamp to a PDF online for free. Choose the page, position and size, right in your browser.',
+    metaDescription: 'Add images, corporate logos, or official stamps to your PDF documents online for free. Position, resize, and place graphics on any page privately.',
     keywords: ['add image to pdf', 'insert photo into pdf', 'stamp pdf', 'paste picture on pdf'],
   },
   {
@@ -394,7 +394,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'edit',
     isImplemented: true,
     metaTitle: 'Crop PDF Online - Trim Margins Free | PDFKitFree',
-    metaDescription: 'Crop PDF margins online for free. Trim an even border from every page, right in your browser.',
+    metaDescription: 'Crop PDF margins online for free. Trim white borders, remove printer bleed marks, and resize pages with complete client-side privacy.',
     keywords: ['crop pdf', 'trim pdf margins', 'cut pdf borders', 'crop pdf pages'],
   },
   {
@@ -406,7 +406,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'edit',
     isImplemented: true,
     metaTitle: 'Flatten PDF Online Free | PDFKitFree',
-    metaDescription: 'Flatten fillable PDF forms online for free so the answers can no longer be edited. Private, in your browser.',
+    metaDescription: 'Flatten interactive fillable PDF forms and annotations online for free. Lock form fields and signatures permanently into non-editable pages.',
     keywords: ['flatten pdf', 'lock pdf form fields', 'flatten pdf annotations', 'make pdf read only'],
   },
 
@@ -433,7 +433,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'security',
     isImplemented: true,
     metaTitle: 'Unlock PDF Online - Remove Password Free | PDFKitFree',
-    metaDescription: 'Remove password and printing restrictions from PDF documents you are authorized to modify.',
+    metaDescription: 'Unlock password-protected PDF files online for free. Remove authorized password and printing restrictions securely in your browser with zero uploads.',
     keywords: ['unlock pdf', 'remove pdf password', 'decrypt pdf', 'unprotect pdf'],
   },
   {
@@ -458,7 +458,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'security',
     isImplemented: true,
     metaTitle: 'Validate PDF Signatures Online | PDFKitFree',
-    metaDescription: 'Inspect digital signatures, certificates, and tamper-evident metadata in signed PDF documents.',
+    metaDescription: 'Validate PDF digital signatures online for free. Inspect cryptographic certificates, ByteRange hashes, and document integrity markers in your browser.',
     keywords: ['validate pdf signature', 'verify digital signature pdf', 'check pdf certificate'],
   },
 
@@ -496,7 +496,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'other',
     isImplemented: true,
     metaTitle: 'Compare Two PDFs Online Free - See What Changed | PDFKitFree',
-    metaDescription: 'Compare two PDFs online for free and see which lines changed on each page. Text comparison in your browser, nothing uploaded.',
+    metaDescription: 'Compare two PDF documents side by side online for free. Identify text differences, revisions, and page-by-page changes securely with complete privacy.',
     keywords: ['compare pdf', 'diff pdf files', 'compare two documents', 'pdf version comparison'],
   },
   {
@@ -508,7 +508,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'other',
     isImplemented: true,
     metaTitle: 'Fill PDF Forms Online Free | PDFKitFree',
-    metaDescription: 'Fill interactive PDF forms, questionnaires, and applications online without installing software.',
+    metaDescription: 'Fill interactive PDF forms, questionnaires, and applications online for free. Complete form fields and checkboxes securely without software installation.',
     keywords: ['fill pdf form', 'fillable pdf online', 'pdf form filler', 'complete pdf forms'],
   },
   {

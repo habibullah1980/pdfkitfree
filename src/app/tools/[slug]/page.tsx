@@ -10,6 +10,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ToolDispatcher } from '@/components/ToolDispatcher';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
 import { getToolIconConfig } from '@/lib/tool-icons';
+import { getClusterByToolSlug, getSiblingToolsInCluster, TOOL_CLUSTERS } from '@/lib/tool-clusters';
 
 interface ToolPageProps {
   params: {
@@ -60,6 +61,8 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
     .filter((t): t is typeof tool => Boolean(t))
     .slice(0, 4);
   const relatedBlog = seoData.relatedBlogSlug ? getBlogPostBySlug(seoData.relatedBlogSlug) : undefined;
+  const currentCluster = getClusterByToolSlug(tool.slug);
+  const clusterSiblings = getSiblingToolsInCluster(tool.slug);
 
   // Schema.org WebApplication structured data
   const jsonLd = {
@@ -270,6 +273,81 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
                 </Link>
               </div>
             )}
+
+            {/* Sibling Tools in Same Category Cluster */}
+            {currentCluster && clusterSiblings.length > 0 && (
+              <div className="mt-8 pt-8 border-t border-slate-100">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                  <div>
+                    <h3 className="text-lg font-bold text-ink">
+                      More {currentCluster.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500">
+                      Explore related browser utilities in this category:
+                    </p>
+                  </div>
+                  <Link
+                    href={`/tools#${currentCluster.id}`}
+                    className="text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline inline-flex items-center gap-1"
+                  >
+                    View all in {currentCluster.shortName} &rarr;
+                  </Link>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {clusterSiblings.map((sib) => (
+                    <Link
+                      key={sib.slug}
+                      href={`/tools/${sib.slug}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-brand-500 hover:bg-white hover:text-brand-600 transition"
+                    >
+                      <span>{sib.title}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Cross-link between Sign Tool and Legal Compliance Guide */}
+            {tool.slug === 'sign-pdf' && (
+              <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold text-teal-900">
+                    Electronic Signature Legality & Compliance
+                  </p>
+                  <p className="text-xs text-teal-700">
+                    Learn how PDFKitFree client-side electronic signatures comply with ESIGN Act & UETA standards.
+                  </p>
+                </div>
+                <Link
+                  href="/sign-pdf"
+                  className="inline-flex items-center gap-1 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800 transition flex-shrink-0"
+                >
+                  Read Compliance Guide &rarr;
+                </Link>
+              </div>
+            )}
+
+            {/* Category Cluster Jump Links */}
+            <div className="mt-8 pt-6 border-t border-slate-100">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+                Browse PDF Categories
+              </p>
+              <div className="flex flex-wrap gap-2 text-xs">
+                {TOOL_CLUSTERS.map((c) => (
+                  <Link
+                    key={c.id}
+                    href={`/tools#${c.id}`}
+                    className={`rounded-md px-2.5 py-1 font-medium transition ${
+                      c.id === currentCluster?.id
+                        ? 'bg-brand-50 text-brand-700 font-semibold border border-brand-200'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                  >
+                    {c.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

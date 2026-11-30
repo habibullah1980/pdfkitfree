@@ -34,7 +34,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'merge-pdf',
     primaryToolName: 'Merge PDF Online',
-    relatedToolSlugs: ['split-pdf', 'organize-pdf', 'compress-pdf', 'add-page-numbers'],
+    relatedToolSlugs: ['split-pdf', 'organize-pdf', 'word-to-pdf', 'excel-to-pdf', 'jpg-to-pdf', 'compare-pdf'],
     content: [
       'Whether you are preparing a multi-part mortgage application, consolidating monthly accounting statements, or packaging a portfolio for a prospective client, having separate, fragmented PDF files creates unnecessary confusion.',
       'Historically, combining multiple PDFs required expensive desktop software licenses or uploading sensitive personal documents to third-party web servers with questionable data retention policies.',
@@ -92,7 +92,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Technical Team',
     primaryToolSlug: 'compress-pdf',
     primaryToolName: 'Compress PDF Online',
-    relatedToolSlugs: ['merge-pdf', 'optimize-web-pdf', 'split-pdf', 'video-compressor'],
+    relatedToolSlugs: ['optimize-web-pdf', 'repair-pdf', 'powerpoint-to-pdf', 'pdf-to-powerpoint', 'compress-pdf'],
     content: [
       'Almost everyone has encountered the frustrating email error: "Attachment size exceeds the maximum allowed limit." Most popular email providers, including Gmail, Microsoft Outlook, and Yahoo, cap attachments at 20MB to 25MB, while corporate enterprise servers frequently restrict files to 10MB.',
       'Oversized PDFs are typically caused by uncompressed high-resolution images, duplicated embedded font subsets, or redundant PDF metadata streams accumulated across revisions.',
@@ -150,7 +150,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'split-pdf',
     primaryToolName: 'Split PDF Online',
-    relatedToolSlugs: ['merge-pdf', 'remove-pages', 'extract-pages', 'organize-pdf'],
+    relatedToolSlugs: ['extract-pages', 'remove-pages', 'extract-images', 'pdf-to-jpg'],
     content: [
       'Large PDF documents frequently bundle together content that needs to go to different people. A 50-page legal agreement may only require sharing the final execution signature pages with a vendor, or a bulk scanner batch may contain dozens of unrelated invoices that must be filed separately.',
       'Splitting a PDF lets you isolate the exact pages you need while discarding unnecessary bulk.',
@@ -209,7 +209,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Security Team',
     primaryToolSlug: 'merge-pdf',
     primaryToolName: 'Merge PDF Online',
-    relatedToolSlugs: ['protect-pdf', 'redact-pdf', 'split-pdf'],
+    relatedToolSlugs: ['protect-pdf', 'unlock-pdf', 'redact-pdf', 'html-to-pdf', 'validate-signature'],
     content: [
       'Every time you upload a financial statement, legal contract, or medical report to a typical online PDF converter, that document is transmitted over the internet and processed on a cloud server.',
       'Even if a service promises immediate file deletion, temporary storage, cache logs, and potential multi-tenant leakage remain valid compliance and security concerns under GDPR, HIPAA, and CCPA standards.',
@@ -238,7 +238,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Legal Operations Team',
     primaryToolSlug: 'sign-pdf',
     primaryToolName: 'Sign PDF Online',
-    relatedToolSlugs: ['nda-esign', 'protect-pdf', 'validate-signature'],
+    relatedToolSlugs: ['sign-pdf', 'validate-signature', 'protect-pdf', 'flatten-pdf'],
     content: [
       'In the modern business landscape, paperless document execution is not merely a convenience—it is an operational requirement. The US ESIGN Act (2000) and the EU eIDAS regulation provide clear legal standing for digital execution of agreements.',
       'Key elements required for enforceable electronic signatures include demonstrated intent to sign, explicit consent to do business electronically, clear attribution to the signatory, and preservation of document integrity after signing.',
@@ -266,7 +266,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Product Productivity Team',
     primaryToolSlug: 'organize-pdf',
     primaryToolName: 'Organize PDF Pages',
-    relatedToolSlugs: ['merge-pdf', 'split-pdf', 'rotate-pdf'],
+    relatedToolSlugs: ['organize-pdf', 'rotate-pdf', 'crop-pdf', 'add-page-numbers', 'add-watermark'],
     content: [
       'Consolidating multiple project deliverables into a unified deliverable keeps stakeholders aligned and ensures no critical pages get lost in email threads.',
       'When merging PDF documents, verify consistent page sizing and orientations before finalizing. Using an interactive merge preview lets you easily reorder files before generating the final combined asset.',
@@ -284,7 +284,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'compress-pdf',
     primaryToolName: 'Compress PDF',
-    relatedToolSlugs: ['jpg-to-pdf', 'split-pdf', 'remove-pages'],
+    relatedToolSlugs: ['compress-pdf', 'optimize-web-pdf', 'repair-pdf', 'jpg-to-pdf'],
     content: [
       'Many online application forms set a strict upload limit, often 100 KB, 200 KB or 500 KB per document. A phone scan of a single page can easily be 2 to 5 MB, so the upload fails.',
       'The good news is that most of that size is the scanned image, not the text. Shrinking the image carefully gets almost any one or two page scan under 100 KB while keeping it readable.',
@@ -331,7 +331,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'ocr-pdf',
     primaryToolName: 'OCR PDF',
-    relatedToolSlugs: ['pdf-to-word', 'compress-pdf', 'merge-pdf'],
+    relatedToolSlugs: ['ocr-pdf', 'extract-text', 'pdf-to-word', 'pdf-to-excel', 'pdf-to-pdfa'],
     content: [
       'When you scan a contract or a book chapter, the PDF holds an image of each page. Pressing Ctrl+F finds nothing, and you cannot copy a sentence into an email.',
       'Optical character recognition (OCR) reads the letters in those images and adds an invisible text layer on top of each page. The PDF looks exactly the same, but now you can search, select and copy the text.',
@@ -376,7 +376,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'redact-pdf',
     primaryToolName: 'Redact PDF',
-    relatedToolSlugs: ['protect-pdf', 'flatten-pdf', 'compress-pdf'],
+    relatedToolSlugs: ['redact-pdf', 'flatten-pdf', 'protect-pdf', 'add-text-pdf', 'annotate-pdf'],
     content: [
       'Every year, court filings and company reports leak private details because someone covered text with a black rectangle. The rectangle hides the words on screen, but the text is still in the file and can be copied out.',
       'Proper redaction removes the content itself. PDFKitFree does this by turning each redacted page into a flattened image with the covered areas blacked out, so there is no hidden text left to recover.',
@@ -415,7 +415,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'sign-pdf',
     primaryToolName: 'Sign PDF',
-    relatedToolSlugs: ['merge-pdf', 'compress-pdf', 'protect-pdf'],
+    relatedToolSlugs: ['sign-pdf', 'fill-pdf-form', 'add-image-pdf', 'protect-pdf'],
     content: [
       'Someone emails you a form to sign and you are away from your desk. Printing, signing, scanning and emailing it back takes ages. You can do the whole thing on your phone instead.',
     ],
@@ -453,7 +453,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'compress-pdf',
     primaryToolName: 'Video Compressor',
     primaryToolHref: '/compress-video-to/25mb',
-    relatedToolSlugs: ['compress-pdf', 'merge-pdf'],
+    relatedToolSlugs: ['compress-pdf', 'optimize-web-pdf', 'repair-pdf'],
     content: [
       'A one minute video from a modern phone is often 100 MB or more. That is far over what email and most chat apps accept, so the upload fails or the app squeezes it into a blurry mess.',
       'You can do better by compressing it yourself to just under the limit. That way you choose the size and keep as much quality as the limit allows.',
@@ -503,7 +503,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'jpg-to-pdf',
     primaryToolName: 'Compress Image to 50 KB',
     primaryToolHref: '/compress-image-to/50kb',
-    relatedToolSlugs: ['jpg-to-pdf', 'compress-pdf'],
+    relatedToolSlugs: ['jpg-to-pdf', 'png-to-pdf', 'pdf-to-jpg', 'pdf-to-png'],
     content: [
       'Visa forms, exam registrations, job portals and government services often ask for a passport photo or signature under a tiny size such as 20 KB or 50 KB. A photo straight from a phone is usually 2 to 5 MB.',
       'The trick is to lower the JPG quality before you shrink the picture, because a small drop in quality is almost invisible while smaller dimensions are not.',
@@ -544,7 +544,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'sign-pdf',
     primaryToolName: 'NDA & eSign',
     primaryToolHref: '/nda-esign',
-    relatedToolSlugs: ['sign-pdf', 'fill-pdf-form', 'protect-pdf'],
+    relatedToolSlugs: ['sign-pdf', 'validate-signature', 'fill-pdf-form', 'protect-pdf'],
     content: [
       'A non-disclosure agreement (NDA) is a short contract in which one or both sides promise to keep shared information confidential. Startups use them before pitching, companies use them with contractors, and freelancers use them with clients.',
       'This guide explains the two common types and how to prepare and sign one online. It is general information, not legal advice; for anything high-stakes, ask a lawyer in your country.',

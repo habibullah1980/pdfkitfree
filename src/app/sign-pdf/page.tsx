@@ -13,14 +13,14 @@ import {
 export const metadata: Metadata = {
   title: { absolute: 'How to Sign a PDF Online Free (eSignature Guide) | PDFKitFree' },
   description:
-    'Sign PDF documents online for free with legal electronic signatures. Create signatures, sign NDAs, vendor contracts, and agreements privately in your browser.',
+    'Complete guide to legally binding electronic signatures and browser-based PDF signing. Compliant with ESIGN and UETA standards with 100% client-side privacy.',
   alternates: {
     canonical: '/sign-pdf',
   },
   openGraph: {
     title: 'How to Sign a PDF Online Free (eSignature Guide) | PDFKitFree',
     description:
-      'Fast, legally binding electronic signatures. 100% private browser-based document signing.',
+      'Fast, legally binding electronic signatures. 100% private browser-based document signing and legal compliance guide.',
     url: 'https://www.pdfkitfree.online/sign-pdf',
     type: 'website',
   },
@@ -49,6 +49,13 @@ export default function SignPdfPage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
+              href="/tools/sign-pdf"
+              className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-teal-700 transition"
+            >
+              <span>Launch Sign PDF Tool</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
               href="/nda-generator"
               className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-brand-700 transition"
             >
@@ -56,10 +63,10 @@ export default function SignPdfPage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/tools/merge-pdf"
+              href="/tools/validate-signature"
               className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 hover:bg-slate-50 transition"
             >
-              <span>Try Merge Tool</span>
+              <span>Validate a Signature</span>
             </Link>
           </div>
         </div>
