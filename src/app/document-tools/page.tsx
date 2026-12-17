@@ -8,7 +8,7 @@ export default function DocumentToolsHubPage() {
   return (
     <CategoryHubLayout
       hub={hub}
-      upcomingNote="Dedicated browser-side Office and EPUB viewers are scheduled for M3. Meanwhile, use the cross-linked PDF, Word, Excel, PowerPoint, and NDA tools above."
+      upcomingNote="Dedicated browser-side Office and EPUB viewers are scheduled for an upcoming release. Meanwhile, use the cross-linked PDF, Word, Excel, PowerPoint, and NDA tools above."
     />
   );
 }

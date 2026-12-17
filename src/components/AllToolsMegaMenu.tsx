@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, LayoutGrid, Search, X } from 'lucide-react';
 import { CATEGORY_HUBS } from '@/lib/category-hubs';
-import { getToolsForCategory, searchPlatformTools } from '@/lib/platform-tools';
+import { getAllPlatformTools, getToolsForCategory, searchPlatformTools } from '@/lib/platform-tools';
 
 interface AllToolsMegaMenuProps {
   onNavigate?: () => void;
@@ -17,6 +17,9 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const modalInputRef = useRef<HTMLInputElement | null>(null);
+  const searchTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const totalTools = getAllPlatformTools().length;
 
   const filteredTools = useMemo(() => searchPlatformTools(query).slice(0, 18), [query]);
 
@@ -28,13 +31,40 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
     }
     function handleKey(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        const target = e.target as HTMLElement | null;
+        const isTyping =
+          target &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.tagName === 'SELECT' ||
+            target.isContentEditable);
+        if (isTyping && !searchOpen) return;
         e.preventDefault();
         setOpen(false);
         setSearchOpen((prev) => !prev);
       }
       if (e.key === 'Escape') {
         setOpen(false);
-        setSearchOpen(false);
+        if (searchOpen) {
+          setSearchOpen(false);
+          setTimeout(() => searchTriggerRef.current?.focus(), 0);
+        }
+      }
+      if (e.key === 'Tab' && searchOpen && modalRef.current) {
+        const focusable = modalRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled])'
+        );
+        if (focusable.length > 0) {
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       }
     }
     document.addEventListener('mousedown', handleOutside);
@@ -43,7 +73,7 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('keydown', handleKey);
     };
-  }, []);
+  }, [searchOpen]);
 
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 0);
@@ -78,6 +108,7 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
         </button>
 
         <button
+          ref={searchTriggerRef}
           type="button"
           onClick={() => {
             setOpen(false);
@@ -105,7 +136,7 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter 67+ browser-side tools (JSON, hash, markdown, OCR, video...)"
+                placeholder={`Filter ${totalTools} browser-side tools (JSON, hash, markdown, OCR, video...)`}
                 aria-label="Filter tools"
                 className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-slate-400"
               />
@@ -143,7 +174,7 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
               </div>
             ) : (
               <div className="grid grid-cols-5 gap-4">
-                {CATEGORY_HUBS.map((hub) => {
+                {CATEGORY_HUBS.filter((hub) => getToolsForCategory(hub.id).length > 0).map((hub) => {
                   const topTools = getToolsForCategory(hub.id).slice(0, 4);
                   return (
                     <div key={hub.id} className="min-w-0">
@@ -185,6 +216,7 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
           onClick={() => setSearchOpen(false)}
         >
           <div
+            ref={modalRef}
             className="w-full max-w-2xl rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
@@ -195,8 +227,8 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search all 67 tools..."
-                aria-label="Search all 67 tools"
+                placeholder={`Search all ${totalTools} tools...`}
+                aria-label={`Search all ${totalTools} tools`}
                 className="w-full bg-transparent text-base text-ink outline-none placeholder:text-slate-400"
               />
               <button

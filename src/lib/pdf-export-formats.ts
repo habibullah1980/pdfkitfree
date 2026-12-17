@@ -56,31 +56,55 @@ export function rowsToCsv(rows: string[][]): string {
 
 function parseCellValue(raw: string): string | number {
   const trimmed = raw.trim();
+  // H1: Preserve leading-zero IDs (e.g. "00123") and >15-digit numbers as strings
+  if (/^0\d/.test(trimmed)) return raw;
   if (/^-?\d+(\.\d+)?$/.test(trimmed)) {
+    const digitsOnly = trimmed.replace(/[-.]/g, '');
+    if (digitsOnly.length > 15) return raw;
     const num = Number(trimmed);
     if (Number.isFinite(num)) return num;
   }
   return raw;
 }
 
+function stripXmlControlChars(value: string): string {
+  return value.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+}
+
+export function sanitizeWorksheetName(name: string): string {
+  const cleaned = stripXmlControlChars(name)
+    .replace(/[\[\]:*?/\\]/g, ' ')
+    .trim()
+    .slice(0, 31);
+  return cleaned || 'PDF Data';
+}
+
 /**
- * Builds a native .xlsx workbook using lazy-loaded ExcelJS, with a lightweight JSZip
- * fallback if ExcelJS fails to load in a constrained browser environment.
+ * Builds a native .xlsx workbook using lazy-loaded ExcelJS.
+ * Does NOT silently hide ExcelJS failures unless allowZipFallback is explicitly enabled.
  */
-export async function rowsToXlsxBuffer(rows: string[][], sheetName = 'PDF Data'): Promise<Uint8Array> {
+export async function rowsToXlsxBuffer(
+  rows: string[][],
+  sheetName = 'PDF Data',
+  opts: { allowZipFallback?: boolean } = {}
+): Promise<Uint8Array> {
+  const safeSheet = sanitizeWorksheetName(sheetName);
   try {
     const ExcelJS = await import('exceljs');
     const WorkbookCtor = ExcelJS.Workbook ?? ExcelJS.default?.Workbook;
     if (!WorkbookCtor) throw new Error('ExcelJS Workbook constructor unavailable');
     const workbook = new WorkbookCtor();
-    const sheet = workbook.addWorksheet(sheetName.slice(0, 31));
+    const sheet = workbook.addWorksheet(safeSheet);
     for (const row of rows) {
-      sheet.addRow(row.map(parseCellValue));
+      sheet.addRow(row.map((cell) => parseCellValue(stripXmlControlChars(cell))));
     }
     const buf = await workbook.xlsx.writeBuffer();
     return new Uint8Array(buf as ArrayBuffer);
-  } catch {
-    return buildMinimalXlsxWithZip(rows, sheetName);
+  } catch (err) {
+    if (opts.allowZipFallback) {
+      return buildMinimalXlsxWithZip(rows, safeSheet);
+    }
+    throw err instanceof Error ? err : new Error(String(err));
   }
 }
 

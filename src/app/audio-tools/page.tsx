@@ -8,7 +8,7 @@ export default function AudioToolsHubPage() {
   return (
     <CategoryHubLayout
       hub={hub}
-      upcomingNote="Dedicated browser-side audio cutters, joiners, and format converters are scheduled for M3."
+      upcomingNote="Dedicated browser-side audio cutters, joiners, and format converters are scheduled for an upcoming release."
     />
   );
 }

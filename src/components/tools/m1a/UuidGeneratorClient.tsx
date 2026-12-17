@@ -1,13 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
-import { generateCryptoTokens, type TokenKind } from '@/lib/m1a-utils';
+import React, { useEffect, useState } from 'react';
+import { generateCryptoTokens, type TokenKind } from '@/lib/m1a/uuid';
 
 export function UuidGeneratorClient() {
   const [kind, setKind] = useState<TokenKind>('uuid-v4');
   const [count, setCount] = useState(5);
-  const [tokens, setTokens] = useState<string[]>(() => generateCryptoTokens('uuid-v4', 5));
+  // B5: Start empty during static prerender; generate initial UUIDs only after client hydration.
+  const [tokens, setTokens] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setTokens(generateCryptoTokens('uuid-v4', 5));
+  }, []);
 
   const handleGenerate = () => {
     setError(null);
@@ -21,7 +26,7 @@ export function UuidGeneratorClient() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <select value={kind} onChange={(e) => setKind(e.target.value as TokenKind)} className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+        <select aria-label="Token format" value={kind} onChange={(e) => setKind(e.target.value as TokenKind)} className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
           <option value="uuid-v4">UUID v4 (Random)</option>
           <option value="uuid-v7">UUID v7 (Time-Ordered)</option>
           <option value="nanoid">Nano ID (21 chars)</option>
@@ -41,12 +46,14 @@ export function UuidGeneratorClient() {
         </button>
         <span className="ml-auto text-xs text-ink-muted">Max batch: 10,000</span>
       </div>
-      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
+      {error && <p role="alert" aria-live="polite" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
       <textarea
         readOnly
         value={tokens.join('\n')}
         rows={10}
+        aria-live="polite"
         aria-label="Generated tokens"
+        placeholder="Generating fresh tokens in browser..."
         className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs outline-none"
       />
     </div>

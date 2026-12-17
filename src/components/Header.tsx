@@ -9,7 +9,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { AllToolsMegaMenu } from '@/components/AllToolsMegaMenu';
 import { NAV_ITEMS, isMenu, type NavMenu } from '@/lib/nav-menus';
 import { CATEGORY_HUBS } from '@/lib/category-hubs';
-import { searchPlatformTools } from '@/lib/platform-tools';
+import { getAllPlatformTools, searchPlatformTools } from '@/lib/platform-tools';
 import { 
   Menu, 
   X, 
@@ -305,7 +305,7 @@ export function Header() {
               type="search"
               value={mobileSearch}
               onChange={(e) => setMobileSearch(e.target.value)}
-              placeholder="Search all 67 tools..."
+              placeholder={`Search all ${getAllPlatformTools().length} tools...`}
               aria-label="Search all tools"
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-ink outline-none focus:border-brand-600"
             />

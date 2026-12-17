@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { formatJsonText } from '@/lib/m1a-utils';
+import { formatJsonText } from '@/lib/m1a/json';
 
 export function JsonToolkitClient() {
   const [input, setInput] = useState('{\n  "z": 1,\n  "a": "hello"\n}');
@@ -31,7 +31,7 @@ export function JsonToolkitClient() {
         </button>
         <span className="ml-auto self-center text-xs text-ink-muted">Limit: 25 MB UTF-8</span>
       </div>
-      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
+      {error && <p role="alert" aria-live="polite" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <textarea
           value={input}

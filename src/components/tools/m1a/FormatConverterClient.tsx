@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { convertDataFormat, type DataFormat } from '@/lib/m1a-utils';
+import { convertDataFormat, type DataFormat } from '@/lib/m1a/format-converter';
 
 export function FormatConverterClient() {
   const [from, setFrom] = useState<DataFormat>('json');
@@ -43,7 +43,7 @@ export function FormatConverterClient() {
         </button>
         <span className="ml-auto text-xs text-ink-muted">Limit: 10 MB &bull; XXE disabled</span>
       </div>
-      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
+      {error && <p role="alert" aria-live="polite" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={14} aria-label="Source format input" className="w-full rounded-2xl border border-slate-200 p-3 font-mono text-xs outline-none focus:border-brand-600" />
         <textarea value={output} readOnly rows={14} aria-label="Converted format output" className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs outline-none" />

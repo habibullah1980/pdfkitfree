@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { assertByteLimit, M1A_LIMITS } from '@/lib/m1a-utils';
+import { assertByteLimit, M1A_LIMITS } from '@/lib/m1a/limits';
 
 type Lang = 'babel' | 'typescript' | 'html' | 'css' | 'markdown' | 'json';
 
@@ -51,7 +51,7 @@ export function CodeFormatterClient() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold">
+        <select aria-label="Source language" value={lang} onChange={(e) => setLang(e.target.value as Lang)} className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold">
           <option value="typescript">TypeScript</option>
           <option value="babel">JavaScript</option>
           <option value="json">JSON</option>
@@ -64,7 +64,7 @@ export function CodeFormatterClient() {
         </button>
         <span className="ml-auto text-xs text-ink-muted">Limit: 2 MB &bull; Lazy-loaded Prettier</span>
       </div>
-      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
+      {error && <p role="alert" aria-live="polite" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={14} aria-label="Code input" className="w-full rounded-2xl border border-slate-200 p-3 font-mono text-xs outline-none focus:border-brand-600" />
         <textarea value={output} readOnly rows={14} aria-label="Formatted code output" className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs outline-none" />

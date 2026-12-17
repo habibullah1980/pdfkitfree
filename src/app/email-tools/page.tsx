@@ -8,7 +8,7 @@ export default function EmailToolsHubPage() {
   return (
     <CategoryHubLayout
       hub={hub}
-      upcomingNote="Browser-side EML/MSG viewers and email header analyzers are scheduled for M5."
+      upcomingNote="Browser-side EML/MSG viewers and email header analyzers are scheduled for an upcoming release."
     />
   );
 }

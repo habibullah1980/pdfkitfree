@@ -145,12 +145,19 @@ export function OcrPdfTool() {
             canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Canvas export failed.'))), 'image/png')
           );
           const pngImage = await out.embedPng(new Uint8Array(await pngBlob.arrayBuffer()));
-          const page = out.addPage([canvas.width, canvas.height]);
-          page.drawImage(pngImage, { x: 0, y: 0, width: canvas.width, height: canvas.height });
+          // Convert pixel dimensions to standard PDF points (96 DPI -> 72 pt/in), fitting max 595x842 if oversized
+          const rawPtW = (canvas.width * 72) / 96;
+          const rawPtH = (canvas.height * 72) / 96;
+          const fitScale = Math.min(1, 595.28 / rawPtW, 841.89 / rawPtH);
+          const pageW = Math.max(1, rawPtW * fitScale);
+          const pageH = Math.max(1, rawPtH * fitScale);
+          const pxPerPt = canvas.width / pageW;
+          const page = out.addPage([pageW, pageH]);
+          page.drawImage(pngImage, { x: 0, y: 0, width: pageW, height: pageH });
           const placements = placeWords(
             words,
-            (x, y) => [x, canvas.height - y],
-            1,
+            (x, y) => [x / pxPerPt, pageH - y / pxPerPt],
+            pxPerPt,
             0,
             (txt, sz) => font.widthOfTextAtSize(txt, sz),
             supported

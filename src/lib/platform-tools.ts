@@ -175,7 +175,7 @@ const EXISTING_ESIGN_AI_TOOLS: PlatformToolDefinition[] = [
     id: 'sign-pdf-standalone',
     slug: 'sign-pdf',
     href: '/sign-pdf',
-    title: 'Sign PDF Online',
+    title: 'Sign PDF Workspace',
     shortDescription: 'Draw, type, or upload your signature and place it on any PDF page.',
     category: 'pdf',
     secondaryCategories: ['document'],

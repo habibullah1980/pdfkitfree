@@ -8,7 +8,7 @@ export default function DesignToolsHubPage() {
   return (
     <CategoryHubLayout
       hub={hub}
-      upcomingNote="Additional design utilities (SVG Optimizer, Barcode Generator, and Image Watermark) are scheduled for M2."
+      upcomingNote="Additional design utilities (SVG Optimizer, Barcode Generator, and Image Watermark) are scheduled for an upcoming release."
     />
   );
 }

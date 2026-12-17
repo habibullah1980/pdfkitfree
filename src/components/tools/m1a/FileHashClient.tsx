@@ -68,7 +68,7 @@ export function FileHashClient() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <input type="file" onChange={(e) => startHash(e.target.files?.[0] ?? null)} className="text-xs" />
+        <input type="file" aria-label="Select file to hash" onChange={(e) => startHash(e.target.files?.[0] ?? null)} className="text-xs" />
         {busy && (
           <button type="button" onClick={cancelHash} className="rounded-full bg-red-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-red-700">
             Cancel
@@ -98,7 +98,7 @@ export function FileHashClient() {
       {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
 
       {hashes && (
-        <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs">
+        <div aria-live="polite" className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs">
           <div><strong className="text-ink">MD5:</strong> <span className="break-all">{hashes.md5}</span></div>
           <div><strong className="text-ink">SHA-256:</strong> <span className="break-all">{hashes.sha256}</span></div>
           <div><strong className="text-ink">SHA-512:</strong> <span className="break-all">{hashes.sha512}</span></div>

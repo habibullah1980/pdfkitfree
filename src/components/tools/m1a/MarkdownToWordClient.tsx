@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { markdownToDocxBytes } from '@/lib/m1a-utils';
+import { markdownToDocxBlob } from '@/lib/m1a/markdown-to-word';
 
 export function MarkdownToWordClient() {
-  const [md, setMd] = useState('# Project Brief\n\n## Summary\n\n- Client-side conversion\n- Clean Word `.docx` output\n');
+  const [md, setMd] = useState('# Project Brief\n\n## Summary\n\n- **Client-side** conversion\n- Clean Word `.docx` output\n\n| Feature | Status |\n|---|---|\n| Tables | Supported |\n| Lists | Supported |\n');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -12,10 +12,7 @@ export function MarkdownToWordClient() {
     setError(null);
     setBusy(true);
     try {
-      const bytes = await markdownToDocxBytes(md);
-      const blob = new Blob([new Uint8Array(bytes)], {
-        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      });
+      const blob = await markdownToDocxBlob(md);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -35,9 +32,9 @@ export function MarkdownToWordClient() {
         <button type="button" onClick={handleExport} disabled={busy} className="rounded-full bg-brand-600 px-5 py-2 text-xs font-bold text-white hover:bg-brand-700 disabled:opacity-50">
           {busy ? 'Building .docx...' : 'Download Word (.docx)'}
         </button>
-        <span className="ml-auto text-xs text-ink-muted">Limit: 5 MB &bull; Standard Markdown headings, lists &amp; code</span>
+        <span className="ml-auto text-xs text-ink-muted">Limit: 5 MB &bull; Headings, tables, lists, links &amp; code blocks</span>
       </div>
-      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
+      {error && <p role="alert" aria-live="polite" className="rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700">{error}</p>}
       <textarea
         value={md}
         onChange={(e) => setMd(e.target.value)}
