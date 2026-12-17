@@ -7,6 +7,7 @@ import { openPdfDocument } from '@/lib/pdfjs-client';
 import { drawInvisibleText, placeWords, type OcrWord } from '@/lib/ocr-text-layer';
 
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 50 * 1024 * 1024;
 const MAX_PAGES = 200;
 const TARGET_DPI = 300;
 const MAX_RENDER_SIDE = 4200; // keeps memory in check on large pages
@@ -82,15 +83,24 @@ export function OcrPdfTool() {
     [result]
   );
 
+  const isImageFile = (f: File) =>
+    /^image\/(jpeg|jpg|png|webp)$/i.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name);
+
   const chooseFile = (f: File | null) => {
     if (!f) return;
     setError(null);
     setResult(null);
-    if (!f.type.includes('pdf') && !f.name.toLowerCase().endsWith('.pdf')) {
-      setError('Please choose a PDF file.');
+    const isPdf = f.type.includes('pdf') || f.name.toLowerCase().endsWith('.pdf');
+    const isImg = isImageFile(f);
+    if (!isPdf && !isImg) {
+      setError('Please choose a PDF or image file (.jpg, .png, .webp).');
       return;
     }
-    if (f.size > MAX_FILE_BYTES) {
+    if (isImg && f.size > MAX_IMAGE_BYTES) {
+      setError('Image files must be 50 MB or smaller.');
+      return;
+    }
+    if (isPdf && f.size > MAX_FILE_BYTES) {
       setError('This file is larger than 100 MB. Please split it first.');
       return;
     }
@@ -105,6 +115,70 @@ export function OcrPdfTool() {
     let worker: TesseractWorker | null = null;
     let pdf: Awaited<ReturnType<typeof openPdfDocument>> | null = null;
     try {
+      if (isImageFile(file)) {
+        setStatus('Loading image & OCR engine…');
+        const imgUrl = URL.createObjectURL(file);
+        try {
+          const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = () => reject(new Error('Could not decode the selected image.'));
+            el.src = imgUrl;
+          });
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, MAX_RENDER_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+          canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('Browser canvas unavailable.');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          worker = await createOcrWorker((p) => setStatus(`Recognizing image text… ${Math.round(p * 100)}%`));
+          const { data } = await worker.recognize(canvas, {}, { blocks: true });
+          const { words, confidences } = collectWords(data.blocks);
+          const out = await PDFDocument.create();
+          const font = await out.embedFont(StandardFonts.Helvetica);
+          const supported = new Set(font.getCharacterSet());
+          const pngBlob = await new Promise<Blob>((resolve, reject) =>
+            canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Canvas export failed.'))), 'image/png')
+          );
+          const pngImage = await out.embedPng(new Uint8Array(await pngBlob.arrayBuffer()));
+          const page = out.addPage([canvas.width, canvas.height]);
+          page.drawImage(pngImage, { x: 0, y: 0, width: canvas.width, height: canvas.height });
+          const placements = placeWords(
+            words,
+            (x, y) => [x, canvas.height - y],
+            1,
+            0,
+            (txt, sz) => font.widthOfTextAtSize(txt, sz),
+            supported
+          );
+          drawInvisibleText(page, font, placements);
+
+          const pdfBytes = await out.save({ useObjectStreams: true });
+          const text = (data.text || '').trim() + '\n';
+          const base = file.name.replace(/\.[^/.]+$/, '');
+          setResult({
+            pdfUrl: URL.createObjectURL(new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' })),
+            pdfName: `${base}-searchable.pdf`,
+            textUrl: URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })),
+            textName: `${base}-ocr.txt`,
+            text,
+            pagesOcred: 1,
+            pagesSkipped: 0,
+            words: words.length,
+            confidence: confidences.length
+              ? Math.round(confidences.reduce((a, b) => a + b, 0) / confidences.length)
+              : null,
+          });
+          return;
+        } finally {
+          URL.revokeObjectURL(imgUrl);
+        }
+      }
+
       const bytes = new Uint8Array(await file.arrayBuffer());
       setStatus('Opening PDF…');
       pdf = await openPdfDocument(bytes);
@@ -226,21 +300,21 @@ export function OcrPdfTool() {
           <div className="mb-4 rounded-full bg-brand-600 p-3 text-white">
             <ScanText className="h-7 w-7" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900">Choose a scanned PDF</h3>
+          <h3 className="text-xl font-bold text-slate-900">Choose a scanned PDF or image</h3>
           <p className="mt-2 max-w-md text-sm text-slate-600">
-            Text is recognised in your browser. Your file is not uploaded anywhere. English text, up to {MAX_PAGES} pages.
+            Text is recognised in your browser. Your file is not uploaded anywhere. Supports PDF (up to {MAX_PAGES} pages) and JPG, PNG, or WebP images.
           </p>
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
           >
-            <Upload className="h-4 w-4" /> Select PDF
+            <Upload className="h-4 w-4" /> Select PDF or Image
           </button>
           <input
             ref={inputRef}
             type="file"
-            accept="application/pdf,.pdf"
+            accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
             className="hidden"
             onChange={(e) => chooseFile(e.target.files?.[0] ?? null)}
           />

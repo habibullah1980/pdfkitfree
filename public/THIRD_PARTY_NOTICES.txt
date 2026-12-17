@@ -1,0 +1,36 @@
+PDFKitFree — Third-Party Open Source Software Notices
+=========================================================
+
+This file lists third-party open-source packages bundled or used in the browser by PDFKitFree, along with their licenses and dual-license elections.
+
+1. Dual-License Elections
+-------------------------
+- dompurify@3.5.1 (licensed under "MPL-2.0 OR Apache-2.0"): PDFKitFree elects Apache-2.0.
+- jszip@3.10.2 (licensed under "MIT OR GPL-3.0-or-later"): PDFKitFree elects MIT.
+
+2. M1-A Runtime Packages (Pinned Versions)
+------------------------------------------
+- cron-parser@5.10.7 — MIT License
+- cronstrue@3.70.0 — MIT License
+- diff@9.0.0 — BSD-3-Clause License (Copyright (c) 2009-2015, Kevin Decker; do not use author's name to endorse derivative products)
+- docx@9.17.0 — MIT License
+- dompurify@3.5.1 — Apache-2.0 License (elected over MPL-2.0)
+- exceljs@4.4.0 — MIT License
+- fast-xml-parser@5.12.1 — MIT License
+- hash-wasm@4.13.0 — MIT License
+- js-yaml@5.6.0 — MIT License (includes CLI-only argparse@3.0.4 under PSF-2.0, unused in browser)
+- marked@18.4.2 — MIT License
+- papaparse@5.7.2 — MIT License
+- prettier@3.10.3 — MIT License
+- turndown@7.2.5 — MIT License
+- turndown-plugin-gfm@1.0.2 — MIT License
+
+3. Existing Bundled Runtime Assets & Libraries
+----------------------------------------------
+- pdfjs-dist@3.11.174 — Apache-2.0 License (Mozilla PDF.js)
+- tesseract.js@7.0.0 & @tesseract.js-data/eng@1.0.0 — Apache-2.0 License
+- pdf-lib — MIT License
+- jszip@3.10.2 — MIT License (elected over GPL-3.0-or-later)
+- lucide-react — ISC License
+- qrcode — MIT License
+- gifenc — MIT License

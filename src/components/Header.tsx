@@ -6,7 +6,10 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { Logo } from '@/components/brand/Logo';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { AllToolsMegaMenu } from '@/components/AllToolsMegaMenu';
 import { NAV_ITEMS, isMenu, type NavMenu } from '@/lib/nav-menus';
+import { CATEGORY_HUBS } from '@/lib/category-hubs';
+import { searchPlatformTools } from '@/lib/platform-tools';
 import { 
   Menu, 
   X, 
@@ -25,6 +28,7 @@ export function Header() {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileSearch, setMobileSearch] = useState('');
   const navRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
   const { user, isAuthenticated, logout } = useAuth();
@@ -150,6 +154,7 @@ export function Header() {
               </Link>
             )
           )}
+          <AllToolsMegaMenu />
         </nav>
 
         {/* Desktop Auth & CTA */}
@@ -295,6 +300,45 @@ export function Header() {
       {/* Mobile menu dropdown */}
       {mobileMenuOpen && (
         <div className="border-b border-slate-200 bg-white px-4 pt-2 pb-6 xl:hidden">
+          <div className="mb-3">
+            <input
+              type="search"
+              value={mobileSearch}
+              onChange={(e) => setMobileSearch(e.target.value)}
+              placeholder="Search all 67 tools..."
+              aria-label="Search all tools"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-ink outline-none focus:border-brand-600"
+            />
+            {mobileSearch.trim() && (
+              <div className="mt-2 max-h-56 space-y-1 overflow-y-auto rounded-xl border border-slate-100 bg-slate-50 p-2">
+                {searchPlatformTools(mobileSearch).slice(0, 10).map((tool) => (
+                  <Link
+                    key={tool.id}
+                    href={tool.href}
+                    onClick={() => {
+                      setMobileSearch('');
+                      setMobileMenuOpen(false);
+                    }}
+                    className="block rounded-lg px-2.5 py-1.5 text-sm font-semibold text-slate-800 hover:bg-white"
+                  >
+                    {tool.title}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="mb-2 flex flex-wrap gap-1.5">
+            {CATEGORY_HUBS.filter((h) => h.indexable).map((hub) => (
+              <Link
+                key={hub.id}
+                href={`/${hub.slug}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-600"
+              >
+                {hub.shortName}
+              </Link>
+            ))}
+          </div>
           <div className="space-y-1">
             {NAV_ITEMS.map((item) =>
               isMenu(item) ? (

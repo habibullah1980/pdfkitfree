@@ -1,0 +1,871 @@
+{
+  "capturedAt": "2026-12-17T18:43:56.039Z",
+  "baseUrl": "http://127.0.0.1:3099",
+  "totalUrls": 96,
+  "entries": [
+    {
+      "path": "/",
+      "status": 200,
+      "location": null,
+      "title": "Free PDF Tools Online: Merge, Compress, Sign & Convert | PDFKitFree",
+      "description": "38 free PDF tools that run in your browser: merge, compress, split, sign, convert to Word or JPG, OCR and more. No sign-up, no watermark, nothing uploaded.",
+      "canonical": "https://www.pdfkitfree.online",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools",
+      "status": 200,
+      "location": null,
+      "title": "Free Online PDF Tools & Utilities | PDFKitFree",
+      "description": "Browse our comprehensive suite of 38 client-side PDF utilities. Convert, edit, organize, protect, optimize, and sign documents securely in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "location": null,
+      "title": "Pricing Plans - Free & Pro PDF Tools | PDFKitFree",
+      "description": "Transparent pricing for individuals and teams. Use core PDF tools 100% free with client-side privacy, or upgrade to Pro for batch processing and AI document chat.",
+      "canonical": "https://www.pdfkitfree.online/pricing",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/ai",
+      "status": 200,
+      "location": null,
+      "title": "AI PDF Document Assistant & Chat | PDFKitFree",
+      "description": "Private AI document assistant. Ask questions, extract key terms, summarize lengthy contracts, and compare PDF revisions securely with zero cloud storage.",
+      "canonical": "https://www.pdfkitfree.online/ai",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/video-compressor",
+      "status": 200,
+      "location": null,
+      "title": "Video Compressor Online Free - Compress MP4, MOV & WebM | PDFKitFree",
+      "description": "Free online video compressor with no watermark. Shrink MP4, MOV, WebM and phone videos for email, Discord and WhatsApp. Most videos are compressed right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/video-compressor",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/nda-esign",
+      "status": 200,
+      "location": null,
+      "title": "Free NDA Template & eSign - Create a Mutual NDA Online | PDFKitFree",
+      "description": "Generate one-way or mutual non-disclosure agreements from editable templates and sign them electronically. Free account required.",
+      "canonical": "https://www.pdfkitfree.online/nda-esign",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/sign-pdf",
+      "status": 200,
+      "location": null,
+      "title": "How to Sign a PDF Online Free (eSignature Guide) | PDFKitFree",
+      "description": "Complete guide to legally binding electronic signatures and browser-based PDF signing. Compliant with ESIGN and UETA standards with 100% client-side privacy.",
+      "canonical": "https://www.pdfkitfree.online/sign-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/qr-code-generator",
+      "status": 200,
+      "location": null,
+      "title": "Free QR Code Generator: No Sign-up, Never Expires | PDFKitFree",
+      "description": "Make a QR code for a website, Wi-Fi, text, email or phone number. Download PNG or SVG. Free, no sign-up, codes never expire and scans are not tracked.",
+      "canonical": "https://www.pdfkitfree.online/qr-code-generator",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/heic-to-jpg",
+      "status": 200,
+      "location": null,
+      "title": "HEIC to JPG Converter: Free, Batch, No Upload | PDFKitFree",
+      "description": "Convert iPhone HEIC photos to JPG for free. Convert up to 50 at once and download a zip. Photos are converted in your browser and never uploaded.",
+      "canonical": "https://www.pdfkitfree.online/heic-to-jpg",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/heic-to-png",
+      "status": 200,
+      "location": null,
+      "title": "HEIC to PNG Converter: Free, Batch, No Upload | PDFKitFree",
+      "description": "Convert iPhone HEIC photos to PNG for free. Convert up to 50 at once and download a zip. Photos are converted in your browser and never uploaded.",
+      "canonical": "https://www.pdfkitfree.online/heic-to-png",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/resize-image",
+      "status": 200,
+      "location": null,
+      "title": "Resize Image Online Free: Pixels, Percent, Instagram Sizes | PDFKitFree",
+      "description": "Resize a photo to exact pixels, a percentage, or Instagram, YouTube and passport sizes. Works with JPG, PNG, WebP and iPhone HEIC. Free and never uploaded.",
+      "canonical": "https://www.pdfkitfree.online/resize-image",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/video-to-mp3",
+      "status": 200,
+      "location": null,
+      "title": "Video to MP3 Converter: Free, No Upload | PDFKitFree",
+      "description": "Extract the audio from an MP4, MOV or WebM video and save it as MP3. Free, no sign-up, and the video is converted in your browser, never uploaded.",
+      "canonical": "https://www.pdfkitfree.online/video-to-mp3",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/video-to-gif",
+      "status": 200,
+      "location": null,
+      "title": "Video to GIF Maker: Free, No Watermark | PDFKitFree",
+      "description": "Turn a clip from an MP4, MOV or WebM video into an animated GIF. Choose the start, length, size and smoothness. Free, no watermark, nothing uploaded.",
+      "canonical": "https://www.pdfkitfree.online/video-to-gif",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/nda-generator",
+      "status": 200,
+      "location": null,
+      "title": "Sign an NDA PDF Online Free - Upload & eSign | PDFKitFree",
+      "description": "Upload your NDA or any agreement as a PDF, draw or type your signature, place it on the page and download the signed copy. Free, right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/nda-generator",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "location": null,
+      "title": "PDF Security & Document Guides | PDFKitFree Blog",
+      "description": "Articles and best practices on PDF security, digital signatures, legal frameworks (ESIGN, eIDAS), and browser-based document productivity.",
+      "canonical": "https://www.pdfkitfree.online/blog",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "location": null,
+      "title": "About Us - Fast & Private PDF Tools | PDFKitFree",
+      "description": "Learn about the mission, engineering philosophy, and privacy-first architecture behind PDFKitFree. We build client-side document productivity tools where your files stay on your device.",
+      "canonical": "https://www.pdfkitfree.online/about",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "location": null,
+      "title": "Contact Support & Feedback | PDFKitFree",
+      "description": "Get in touch with the PDFKitFree engineering and customer support team. Submit feature requests, questions, or enterprise inquiries.",
+      "canonical": "https://www.pdfkitfree.online/contact",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "location": null,
+      "title": "Privacy Policy & Data Protection | PDFKitFree",
+      "description": "Comprehensive privacy policy for PDFKitFree. Understand our client-side processing model, Google AdSense & Analytics disclosures, cookie usage, document ownership, and user privacy rights under GDPR and CCPA.",
+      "canonical": "https://www.pdfkitfree.online/privacy",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "location": null,
+      "title": "Terms of Service | PDFKitFree",
+      "description": "Terms and conditions governing the use of the PDFKitFree online document tools, video compressor, and electronic signature utilities. Learn about document ownership, acceptable use, and service boundaries.",
+      "canonical": "https://www.pdfkitfree.online/terms",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/merge-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Merge PDF Online Free - Combine PDF Files | PDFKitFree",
+      "description": "Merge PDF files online for free. Combine multiple PDFs into one document in any order, right in your browser. No sign-up, no watermark, nothing uploaded.",
+      "canonical": "https://www.pdfkitfree.online/tools/merge-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/split-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Split PDF Online - Extract Pages Free | PDFKitFree",
+      "description": "Split PDF files online by page ranges or into individual pages. 100% free, fast, and processed locally in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/split-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/remove-pages",
+      "status": 200,
+      "location": null,
+      "title": "Remove Pages from PDF Online Free | PDFKitFree",
+      "description": "Delete pages from your PDF document online for free. Fast, client-side, and completely secure.",
+      "canonical": "https://www.pdfkitfree.online/tools/remove-pages",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/extract-pages",
+      "status": 200,
+      "location": null,
+      "title": "Extract PDF Pages Online - Free & Secure | PDFKitFree",
+      "description": "Extract specific pages from a PDF file online. Choose page ranges and save as a new PDF locally in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/extract-pages",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/organize-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Organize & Reorder PDF Pages Online | PDFKitFree",
+      "description": "Reorder PDF pages online for free. Move pages with simple arrows on each thumbnail, right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/organize-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/rotate-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Rotate PDF Pages Online Free | PDFKitFree",
+      "description": "Rotate PDF pages 90°, 180° or 270° online for free. The file is rotated in your browser and never uploaded.",
+      "canonical": "https://www.pdfkitfree.online/tools/rotate-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/add-page-numbers",
+      "status": 200,
+      "location": null,
+      "title": "Add Page Numbers to PDF Online | PDFKitFree",
+      "description": "Number PDF pages easily. Choose numbering style, positioning (top, bottom, center), and typography with client-side privacy.",
+      "canonical": "https://www.pdfkitfree.online/tools/add-page-numbers",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/compress-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF Online Free - Reduce PDF File Size | PDFKitFree",
+      "description": "Compress PDF files online for free. Shrink scanned and photo-heavy PDFs while text stays sharp. No sign-up, no watermark, and the file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/tools/compress-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/repair-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Repair Corrupted PDF Online Free | PDFKitFree",
+      "description": "Fix damaged or unreadable PDF files. Salvage readable pages and repair document structure directly in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/repair-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/optimize-web-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Optimize PDF for Web Viewing | PDFKitFree",
+      "description": "Clean up and slim down PDF structure for faster opening in browsers and on phones. Free and private, in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/optimize-web-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/jpg-to-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Convert JPG to PDF Online Free | PDFKitFree",
+      "description": "Convert JPG and JPEG images into a high-quality PDF document. Fast, private, and 100% client-side in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/jpg-to-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/png-to-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Convert PNG to PDF Online Free | PDFKitFree",
+      "description": "Convert PNG images to PDF online for free. Combine multiple PNG files into one PDF document privately.",
+      "canonical": "https://www.pdfkitfree.online/tools/png-to-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/word-to-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Convert Word to PDF Online Free | PDFKitFree",
+      "description": "Convert Word DOCX files to PDF online for free. Text, headings and tables are kept, and the file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/tools/word-to-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/excel-to-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Convert Excel to PDF Online | PDFKitFree",
+      "description": "Convert Excel spreadsheets (.xlsx, .csv) into clean, printable PDF tables online for free. Transform sheets into documents with client-side privacy.",
+      "canonical": "https://www.pdfkitfree.online/tools/excel-to-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/powerpoint-to-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Convert PowerPoint to PDF Online | PDFKitFree",
+      "description": "Convert PowerPoint PPTX slides to PDF online for free. Save slides as high-resolution PDF pages in seconds with 100% browser-based privacy.",
+      "canonical": "https://www.pdfkitfree.online/tools/powerpoint-to-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/html-to-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Convert HTML to PDF Online | PDFKitFree",
+      "description": "Convert HTML source code and styled web pages into clean, printable PDF documents directly in your browser. Fast, private, and preserves layout.",
+      "canonical": "https://www.pdfkitfree.online/tools/html-to-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/pdf-to-jpg",
+      "status": 200,
+      "location": null,
+      "title": "Convert PDF to JPG Online - High Quality | PDFKitFree",
+      "description": "Extract PDF pages as high-resolution JPG images. Download single images or a consolidated ZIP file for free.",
+      "canonical": "https://www.pdfkitfree.online/tools/pdf-to-jpg",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/pdf-to-png",
+      "status": 200,
+      "location": null,
+      "title": "Convert PDF to PNG Online - Lossless Quality | PDFKitFree",
+      "description": "Extract PDF pages as crisp PNG images online for free. Download individually or as a complete ZIP archive.",
+      "canonical": "https://www.pdfkitfree.online/tools/pdf-to-png",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/pdf-to-word",
+      "status": 200,
+      "location": null,
+      "title": "Convert PDF to Word Online Free | PDFKitFree",
+      "description": "Convert PDF files into editable Word documents online for free. Fast text extraction with complete browser privacy.",
+      "canonical": "https://www.pdfkitfree.online/tools/pdf-to-word",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/pdf-to-excel",
+      "status": 200,
+      "location": null,
+      "title": "Convert PDF to Excel Online Free | PDFKitFree",
+      "description": "Convert PDF tables to Excel-ready CSV online for free. Rows and columns are rebuilt from the PDF text, privately in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/pdf-to-excel",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/pdf-to-powerpoint",
+      "status": 200,
+      "location": null,
+      "title": "Convert PDF to PowerPoint Online | PDFKitFree",
+      "description": "Convert PDF to PowerPoint (.pptx) online for free. Each page becomes a slide, ready to present or add notes to.",
+      "canonical": "https://www.pdfkitfree.online/tools/pdf-to-powerpoint",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/pdf-to-pdfa",
+      "status": 200,
+      "location": null,
+      "title": "Convert PDF to PDF/A Online Free | PDFKitFree",
+      "description": "Prepare PDF/A-2b archival copies online for free. Adds PDF/A metadata and an sRGB colour profile, and warns about fonts that are not embedded.",
+      "canonical": "https://www.pdfkitfree.online/tools/pdf-to-pdfa",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/add-text-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Add Text to PDF Online Free | PDFKitFree",
+      "description": "Add custom text, notes, and annotations to any PDF document online for free. Customize font size, color, and placement with 100% browser privacy.",
+      "canonical": "https://www.pdfkitfree.online/tools/add-text-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/add-image-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Add Image to PDF Online | PDFKitFree",
+      "description": "Add images, corporate logos, or official stamps to your PDF documents online for free. Position, resize, and place graphics on any page privately.",
+      "canonical": "https://www.pdfkitfree.online/tools/add-image-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/annotate-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Annotate PDF Online Free - Add Comments & Notes | PDFKitFree",
+      "description": "Add comments and sticky notes to PDF files online for free. Real PDF comments that show in Acrobat, Preview and browsers.",
+      "canonical": "https://www.pdfkitfree.online/tools/annotate-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/add-watermark",
+      "status": 200,
+      "location": null,
+      "title": "Add Watermark to PDF Online Free | PDFKitFree",
+      "description": "Add a text watermark to every page of a PDF online for free. Choose the text and opacity, privately in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/add-watermark",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/crop-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Crop PDF Online - Trim Margins Free | PDFKitFree",
+      "description": "Crop PDF margins online for free. Trim white borders, remove printer bleed marks, and resize pages with complete client-side privacy.",
+      "canonical": "https://www.pdfkitfree.online/tools/crop-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/flatten-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Flatten PDF Online Free | PDFKitFree",
+      "description": "Flatten interactive fillable PDF forms and annotations online for free. Lock form fields and signatures permanently into non-editable pages.",
+      "canonical": "https://www.pdfkitfree.online/tools/flatten-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/protect-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Protect PDF with Password Online Free | PDFKitFree",
+      "description": "Password protect your sensitive PDF files with secure client-side encryption. 100% private in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/protect-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/unlock-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Unlock PDF Online - Remove Password Free | PDFKitFree",
+      "description": "Unlock password-protected PDF files online for free. Remove authorized password and printing restrictions securely in your browser with zero uploads.",
+      "canonical": "https://www.pdfkitfree.online/tools/unlock-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/redact-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Redact PDF Online - Sanitize Sensitive Content | PDFKitFree",
+      "description": "Permanently black out and redact sensitive text and numbers from PDF documents with zero server uploads.",
+      "canonical": "https://www.pdfkitfree.online/tools/redact-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/validate-signature",
+      "status": 200,
+      "location": null,
+      "title": "Validate PDF Signatures Online | PDFKitFree",
+      "description": "Validate PDF digital signatures online for free. Inspect cryptographic certificates, ByteRange hashes, and document integrity markers in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/validate-signature",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/extract-text",
+      "status": 200,
+      "location": null,
+      "title": "Extract Text from PDF Online Free | PDFKitFree",
+      "description": "Extract raw text from PDF files online. Searchable, clean copy ready to paste into documents or note-taking apps.",
+      "canonical": "https://www.pdfkitfree.online/tools/extract-text",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/extract-images",
+      "status": 200,
+      "location": null,
+      "title": "Extract Images from PDF Online | PDFKitFree",
+      "description": "Extract all pictures and photos embedded in a PDF document. Download high-resolution images individually or in a ZIP archive.",
+      "canonical": "https://www.pdfkitfree.online/tools/extract-images",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/compare-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Compare Two PDFs Online Free - See What Changed | PDFKitFree",
+      "description": "Compare two PDF documents side by side online for free. Identify text differences, revisions, and page-by-page changes securely with complete privacy.",
+      "canonical": "https://www.pdfkitfree.online/tools/compare-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/fill-pdf-form",
+      "status": 200,
+      "location": null,
+      "title": "Fill PDF Forms Online Free | PDFKitFree",
+      "description": "Fill interactive PDF forms, questionnaires, and applications online for free. Complete form fields and checkboxes securely without software installation.",
+      "canonical": "https://www.pdfkitfree.online/tools/fill-pdf-form",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/ocr-pdf",
+      "status": 200,
+      "location": null,
+      "title": "OCR PDF Online - Convert Scanned PDF to Text | PDFKitFree",
+      "description": "Run OCR on scanned PDF documents. Turn unselectable scanned images into searchable text directly in your browser.",
+      "canonical": "https://www.pdfkitfree.online/tools/ocr-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/sign-pdf",
+      "status": 200,
+      "location": null,
+      "title": "Sign PDF Online Free - Add Your Signature to a PDF | PDFKitFree",
+      "description": "Draw, type or upload your signature and place it on any PDF. Free, no account needed, and the document stays on your device.",
+      "canonical": "https://www.pdfkitfree.online/tools/sign-pdf",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-pdf-to/20kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF to 20 KB Online Free | PDFKitFree",
+      "description": "Reduce a PDF to under 20 KB for signature scans and tiny attachments on government portals. Free, no sign-up, and your file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-pdf-to/20kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-pdf-to/50kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF to 50 KB Online Free | PDFKitFree",
+      "description": "Reduce a PDF to under 50 KB for online application forms that only accept very small files. Free, no sign-up, and your file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-pdf-to/50kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-pdf-to/100kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF to 100 KB Online Free | PDFKitFree",
+      "description": "Reduce a PDF to under 100 KB for job portals, exam registrations and ID document uploads. Free, no sign-up, and your file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-pdf-to/100kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-pdf-to/150kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF to 150 KB Online Free | PDFKitFree",
+      "description": "Reduce a PDF to under 150 KB for certificates and mark sheets on admission portals. Free, no sign-up, and your file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-pdf-to/150kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-pdf-to/200kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF to 200 KB Online Free | PDFKitFree",
+      "description": "Reduce a PDF to under 200 KB for university applications and visa document uploads. Free, no sign-up, and your file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-pdf-to/200kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-pdf-to/300kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF to 300 KB Online Free | PDFKitFree",
+      "description": "Reduce a PDF to under 300 KB for scanned forms with a few pages. Free, no sign-up, and your file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-pdf-to/300kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-pdf-to/500kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF to 500 KB Online Free | PDFKitFree",
+      "description": "Reduce a PDF to under 500 KB for CVs with photos, invoices and multi-page scans. Free, no sign-up, and your file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-pdf-to/500kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-pdf-to/1mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF to 1 MB Online Free | PDFKitFree",
+      "description": "Reduce a PDF to under 1 MB for email attachments and HR systems with a 1 MB cap. Free, no sign-up, and your file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-pdf-to/1mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-pdf-to/2mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF to 2 MB Online Free | PDFKitFree",
+      "description": "Reduce a PDF to under 2 MB for reports and brochures with many photos. Free, no sign-up, and your file never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-pdf-to/2mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-video-to/5mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Video to 5 MB Online Free (MP4, MOV) | PDFKitFree",
+      "description": "Shrink a video to under 5 MB for website forms and support tickets with small upload limits. Free, no watermark, no sign-up. Most videos are compressed right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/compress-video-to/5mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-video-to/8mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Video to 8 MB Online Free (MP4, MOV) | PDFKitFree",
+      "description": "Shrink a video to under 8 MB for chat apps and older Discord upload limits. Free, no watermark, no sign-up. Most videos are compressed right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/compress-video-to/8mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-video-to/10mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Video to 10 MB Online Free (MP4, MOV) | PDFKitFree",
+      "description": "Shrink a video to under 10 MB for Discord, Slack and chat apps with a 10 MB cap. Free, no watermark, no sign-up. Most videos are compressed right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/compress-video-to/10mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-video-to/16mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Video to 16 MB Online Free (MP4, MOV) | PDFKitFree",
+      "description": "Shrink a video to under 16 MB for messaging apps and phones with limited data. Free, no watermark, no sign-up. Most videos are compressed right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/compress-video-to/16mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-video-to/20mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Video to 20 MB Online Free (MP4, MOV) | PDFKitFree",
+      "description": "Shrink a video to under 20 MB for email services with a 20 MB attachment limit. Free, no watermark, no sign-up. Most videos are compressed right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/compress-video-to/20mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-video-to/25mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Video to 25 MB Online Free (MP4, MOV) | PDFKitFree",
+      "description": "Shrink a video to under 25 MB for Gmail and other email attachments. Free, no watermark, no sign-up. Most videos are compressed right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/compress-video-to/25mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-video-to/50mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Video to 50 MB Online Free (MP4, MOV) | PDFKitFree",
+      "description": "Shrink a video to under 50 MB for course portals, job applications and cloud forms. Free, no watermark, no sign-up. Most videos are compressed right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/compress-video-to/50mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-video-to/100mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Video to 100 MB Online Free (MP4, MOV) | PDFKitFree",
+      "description": "Shrink a video to under 100 MB for large uploads, portfolios and shared drives. Free, no watermark, no sign-up. Most videos are compressed right in your browser.",
+      "canonical": "https://www.pdfkitfree.online/compress-video-to/100mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-image-to/10kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Image to 10 KB Online Free (JPG, PNG) | PDFKitFree",
+      "description": "Reduce a photo or image to under 10 KB for signature images on online application forms. Free, instant, and the image never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-image-to/10kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-image-to/20kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Image to 20 KB Online Free (JPG, PNG) | PDFKitFree",
+      "description": "Reduce a photo or image to under 20 KB for passport photos and signatures on application portals. Free, instant, and the image never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-image-to/20kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-image-to/30kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Image to 30 KB Online Free (JPG, PNG) | PDFKitFree",
+      "description": "Reduce a photo or image to under 30 KB for exam and visa application photo uploads. Free, instant, and the image never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-image-to/30kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-image-to/50kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Image to 50 KB Online Free (JPG, PNG) | PDFKitFree",
+      "description": "Reduce a photo or image to under 50 KB for ID photos and profile pictures on job sites. Free, instant, and the image never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-image-to/50kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-image-to/100kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Image to 100 KB Online Free (JPG, PNG) | PDFKitFree",
+      "description": "Reduce a photo or image to under 100 KB for online forms, profile photos and email signatures. Free, instant, and the image never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-image-to/100kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-image-to/200kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Image to 200 KB Online Free (JPG, PNG) | PDFKitFree",
+      "description": "Reduce a photo or image to under 200 KB for product photos and fast-loading web pages. Free, instant, and the image never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-image-to/200kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-image-to/500kb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Image to 500 KB Online Free (JPG, PNG) | PDFKitFree",
+      "description": "Reduce a photo or image to under 500 KB for blog images and marketplace listings. Free, instant, and the image never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-image-to/500kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/compress-image-to/1mb",
+      "status": 200,
+      "location": null,
+      "title": "Compress Image to 1 MB Online Free (JPG, PNG) | PDFKitFree",
+      "description": "Reduce a photo or image to under 1 MB for sharing phone photos by email or chat. Free, instant, and the image never leaves your device.",
+      "canonical": "https://www.pdfkitfree.online/compress-image-to/1mb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-merge-pdf-files-online",
+      "status": 200,
+      "location": null,
+      "title": "How to Merge PDF Files Online Guide | PDFKitFree",
+      "description": "Learn how to combine multiple PDF documents, receipts, and reports into a single organized file in seconds—completely client-side with zero server uploads.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-merge-pdf-files-online",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-compress-pdf-for-email",
+      "status": 200,
+      "location": null,
+      "title": "Compress PDF for Email Attachments | PDFKitFree",
+      "description": "Overcoming email file size limits: Discover how to shrink oversized PDF documents to under 10MB or 25MB while preserving crisp text and layout.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-compress-pdf-for-email",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-split-pdf-pages",
+      "status": 200,
+      "location": null,
+      "title": "How to Split PDF Pages Online Guide | PDFKitFree",
+      "description": "Learn how to extract specific page ranges, separate bulk scanner batches, or isolate single pages from large PDF files without compromising privacy.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-split-pdf-pages",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/why-client-side-pdf-tools-are-safer",
+      "status": 200,
+      "location": null,
+      "title": "Why Client-Side PDF Tools Are Safer | PDFKitFree",
+      "description": "Traditional web-based PDF editors upload your sensitive legal contracts, tax forms, and IDs to remote servers. Learn how client-side WebAssembly keeps your data on your device.",
+      "canonical": "https://www.pdfkitfree.online/blog/why-client-side-pdf-tools-are-safer",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/electronic-signature-legality-guide",
+      "status": 200,
+      "location": null,
+      "title": "Electronic Signature Legality Guide (ESIGN) | PDFKitFree",
+      "description": "Understanding the legal framework behind electronic signatures, audit trails, and document tamper-evidence in the United States and the European Union.",
+      "canonical": "https://www.pdfkitfree.online/blog/electronic-signature-legality-guide",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-organize-and-merge-pdf-files-efficiently",
+      "status": 200,
+      "location": null,
+      "title": "Organize & Merge Large PDFs Efficiently | PDFKitFree",
+      "description": "Step-by-step best practices for combining presentations, invoices, receipts, and multi-chapter reports without quality degradation.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-organize-and-merge-pdf-files-efficiently",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-compress-pdf-to-100kb",
+      "status": 200,
+      "location": null,
+      "title": "How to Compress PDF to 100 KB for Online Forms | PDFKitFree",
+      "description": "Job portals, exam boards and visa sites often reject files over 100 KB or 200 KB. Here is how to get your PDF under the limit without blurry text.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-compress-pdf-to-100kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-make-scanned-pdf-searchable",
+      "status": 200,
+      "location": null,
+      "title": "Make a Scanned PDF Searchable with Free OCR | PDFKitFree",
+      "description": "A scanned PDF is just pictures of pages, so you cannot search or copy its text. OCR fixes that. Here is how to do it for free without uploading the file.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-make-scanned-pdf-searchable",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-redact-a-pdf-properly",
+      "status": 200,
+      "location": null,
+      "title": "How to Redact a PDF Properly, Free | PDFKitFree",
+      "description": "Drawing a black box over text is not redaction: the words are often still there underneath. Here is how to remove sensitive information for real.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-redact-a-pdf-properly",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-sign-pdf-on-phone",
+      "status": 200,
+      "location": null,
+      "title": "How to Sign a PDF on iPhone or Android, Free | PDFKitFree",
+      "description": "No printer, no scanner, no app to install. Sign a PDF with your finger on iPhone or Android in under a minute.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-sign-pdf-on-phone",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-compress-a-video-for-email",
+      "status": 200,
+      "location": null,
+      "title": "How to Compress a Video for Email & Discord Free | PDFKitFree",
+      "description": "Gmail stops attachments at 25 MB and chat apps have their own limits. Here is how to shrink a phone video to fit, without a watermark or an app.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-compress-a-video-for-email",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-compress-an-image-to-50kb",
+      "status": 200,
+      "location": null,
+      "title": "How to Compress Image to 50 KB or 20 KB Free | PDFKitFree",
+      "description": "Application forms around the world ask for photos and signatures under 20 KB, 50 KB or 100 KB. Here is how to hit the limit and still look sharp.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-compress-an-image-to-50kb",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-create-and-sign-an-nda-online",
+      "status": 200,
+      "location": null,
+      "title": "How to Create & Sign an NDA Online Free (Template) | PDFKitFree",
+      "description": "A non-disclosure agreement protects ideas you share with freelancers, partners or investors. Here is how to create one from a template and sign it online.",
+      "canonical": "https://www.pdfkitfree.online/blog/how-to-create-and-sign-an-nda-online",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/remove-pdf-pages",
+      "status": 308,
+      "location": "/tools/remove-pages",
+      "title": null,
+      "description": null,
+      "canonical": null,
+      "robots": null
+    }
+  ]
+}

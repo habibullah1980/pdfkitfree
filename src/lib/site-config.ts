@@ -49,6 +49,7 @@ export const SITE_CONFIG = {
       { label: 'Privacy Policy', href: '/privacy' },
       { label: 'Terms of Service', href: '/terms' },
       { label: 'Security Overview', href: '/about#security' },
+      { label: 'Third-Party Notices', href: '/THIRD_PARTY_NOTICES.txt' },
     ],
   },
 };

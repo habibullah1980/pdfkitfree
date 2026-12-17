@@ -3,6 +3,8 @@ import { TOOLS } from '@/lib/tools';
 import { BLOG_POSTS } from '@/lib/blog-data';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { SIZE_TARGETS, VIDEO_SIZE_TARGETS, IMAGE_SIZE_TARGETS } from '@/lib/size-targets';
+import { getIndexableNewCategoryHubs } from '@/lib/category-hubs';
+import { getImplementedM1ATools } from '@/lib/platform-tools';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
@@ -55,5 +57,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...toolPages, ...sizePages, ...blogPages];
+  const hubPages = getIndexableNewCategoryHubs().map((hub) => ({
+    url: `${baseUrl}/${hub.slug}`,
+    lastModified: currentDate,
+    changeFrequency: 'weekly' as const,
+    priority: 0.85,
+  }));
+
+  const m1aToolPages = getImplementedM1ATools().map((tool) => ({
+    url: `${baseUrl}${tool.href}`,
+    lastModified: currentDate,
+    changeFrequency: 'weekly' as const,
+    priority: 0.85,
+  }));
+
+  return [...staticPages, ...toolPages, ...hubPages, ...m1aToolPages, ...sizePages, ...blogPages];
 }
