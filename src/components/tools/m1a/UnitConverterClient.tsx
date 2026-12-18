@@ -46,7 +46,28 @@ export function UnitConverterClient() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Converter category">
+      <div
+        className="flex flex-wrap gap-2"
+        role="tablist"
+        aria-label="Converter category"
+        onKeyDown={(e) => {
+          const modes: Mode[] = ['length', 'weight', 'temperature', 'data', 'base'];
+          const idx = modes.indexOf(mode);
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            handleModeChange(modes[(idx + 1) % modes.length]);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            handleModeChange(modes[(idx - 1 + modes.length) % modes.length]);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            handleModeChange(modes[0]);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            handleModeChange(modes[modes.length - 1]);
+          }
+        }}
+      >
         {(
           [
             ['length', 'Length'],
@@ -60,6 +81,7 @@ export function UnitConverterClient() {
             key={id}
             type="button"
             role="tab"
+            tabIndex={mode === id ? 0 : -1}
             aria-selected={mode === id}
             onClick={() => handleModeChange(id)}
             className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${

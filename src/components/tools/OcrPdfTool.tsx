@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { AlertCircle, CheckCircle, Copy, Download, FileText, Loader2, ScanText, Trash2, Upload } from 'lucide-react';
 import { openPdfDocument } from '@/lib/pdfjs-client';
-import { drawInvisibleText, placeWords, type OcrWord } from '@/lib/ocr-text-layer';
+import { computeImagePdfPageLayout, drawInvisibleText, placeWords, type OcrWord } from '@/lib/ocr-text-layer';
 
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 50 * 1024 * 1024;
@@ -145,13 +145,7 @@ export function OcrPdfTool() {
             canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Canvas export failed.'))), 'image/png')
           );
           const pngImage = await out.embedPng(new Uint8Array(await pngBlob.arrayBuffer()));
-          // Convert pixel dimensions to standard PDF points (96 DPI -> 72 pt/in), fitting max 595x842 if oversized
-          const rawPtW = (canvas.width * 72) / 96;
-          const rawPtH = (canvas.height * 72) / 96;
-          const fitScale = Math.min(1, 595.28 / rawPtW, 841.89 / rawPtH);
-          const pageW = Math.max(1, rawPtW * fitScale);
-          const pageH = Math.max(1, rawPtH * fitScale);
-          const pxPerPt = canvas.width / pageW;
+          const { pageW, pageH, pxPerPt } = computeImagePdfPageLayout(canvas.width, canvas.height);
           const page = out.addPage([pageW, pageH]);
           page.drawImage(pngImage, { x: 0, y: 0, width: pageW, height: pageH });
           const placements = placeWords(

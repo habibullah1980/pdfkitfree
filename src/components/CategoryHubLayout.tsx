@@ -49,7 +49,7 @@ export function CategoryHubLayout({ hub, upcomingNote }: CategoryHubLayoutProps)
           </div>
         ) : (
           <div className="rounded-3xl border border-slate-200 bg-slate-50 p-8 text-center dark:border-white/10 dark:bg-white/5">
-            <h2 className="text-lg font-bold text-ink">Scheduled for Upcoming Milestone</h2>
+            <h2 className="text-lg font-bold text-ink">Coming Soon</h2>
             <p className="mt-2 text-sm text-ink-muted">
               {upcomingNote || 'Dedicated browser-side tools for this category are scheduled for upcoming releases.'}
             </p>

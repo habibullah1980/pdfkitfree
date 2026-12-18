@@ -138,11 +138,19 @@ export async function generateInvoicePdfBytes(
     y -= 14;
   }
 
+  const drawRight = (targetPage: PDFPage, text: string, rightX: number, yPos: number, size: number, f: PDFFont) => {
+    const w = f.widthOfTextAtSize(text, size);
+    targetPage.drawText(text, { x: Math.max(300, rightX - w), y: yPos, size, font: f });
+  };
+
+  const fmtMoney = (n: number) =>
+    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+
   const drawTableHeader = (targetPage: PDFPage, startY: number) => {
     targetPage.drawText('Description', { x: 50, y: startY, size: 10, font: bold });
-    targetPage.drawText('Qty', { x: 340, y: startY, size: 10, font: bold });
-    targetPage.drawText('Unit Price', { x: 400, y: startY, size: 10, font: bold });
-    targetPage.drawText('Total', { x: 490, y: startY, size: 10, font: bold });
+    drawRight(targetPage, 'Qty', 370, startY, 10, bold);
+    drawRight(targetPage, 'Unit Price', 455, startY, 10, bold);
+    drawRight(targetPage, 'Total', 545, startY, 10, bold);
     return startY - 16;
   };
 
@@ -153,7 +161,7 @@ export async function generateInvoicePdfBytes(
   for (const item of payload.items) {
     const lineTotal = item.quantity * item.unitPrice;
     subtotal += lineTotal;
-    const descLines = wrapTextLines(clean(item.description), 46);
+    const descLines = wrapTextLines(clean(item.description), 44);
     const neededHeight = descLines.length * 14 + 6;
     if (y - neededHeight < MARGIN_BOTTOM) {
       page = doc.addPage([PAGE_W, PAGE_H]);
@@ -162,9 +170,9 @@ export async function generateInvoicePdfBytes(
     descLines.forEach((line, idx) => {
       page.drawText(line, { x: 50, y: y - idx * 14, size: 10, font });
     });
-    page.drawText(String(item.quantity), { x: 340, y, size: 10, font });
-    page.drawText(clean(`${payload.currency} ${item.unitPrice.toFixed(2)}`), { x: 400, y, size: 10, font });
-    page.drawText(clean(`${payload.currency} ${lineTotal.toFixed(2)}`), { x: 490, y, size: 10, font });
+    drawRight(page, String(item.quantity), 370, y, 10, font);
+    drawRight(page, clean(`${payload.currency} ${fmtMoney(item.unitPrice)}`), 455, y, 10, font);
+    drawRight(page, clean(`${payload.currency} ${fmtMoney(lineTotal)}`), 545, y, 10, font);
     y -= neededHeight;
   }
 
@@ -176,11 +184,11 @@ export async function generateInvoicePdfBytes(
   const tax = subtotal * (payload.taxPercent / 100);
   const total = subtotal + tax;
   y -= 12;
-  page.drawText(clean(`Subtotal: ${payload.currency} ${subtotal.toFixed(2)}`), { x: 390, y, size: 10, font });
+  drawRight(page, clean(`Subtotal: ${payload.currency} ${fmtMoney(subtotal)}`), 545, y, 10, font);
   y -= 16;
-  page.drawText(clean(`Tax (${payload.taxPercent}%): ${payload.currency} ${tax.toFixed(2)}`), { x: 390, y, size: 10, font });
+  drawRight(page, clean(`Tax (${payload.taxPercent}%): ${payload.currency} ${fmtMoney(tax)}`), 545, y, 10, font);
   y -= 18;
-  page.drawText(clean(`Total: ${payload.currency} ${total.toFixed(2)}`), { x: 390, y, size: 12, font: bold });
+  drawRight(page, clean(`Total: ${payload.currency} ${fmtMoney(total)}`), 545, y, 12, bold);
 
   if (payload.notes) {
     y -= 28;

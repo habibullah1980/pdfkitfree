@@ -1,4 +1,8 @@
 export function neutralizeCsvCell(value: string): string {
+  // Do not prefix legitimate numeric values (e.g. -5, -42.5, +12) with an apostrophe
+  if (/^-?\d+(\.\d+)?$/.test(value.trim())) {
+    return value;
+  }
   if (/^[=+\-@\t\r]/.test(value)) {
     return `'${value}`;
   }

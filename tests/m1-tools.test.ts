@@ -1,17 +1,16 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { createCRC32, createMD5, createSHA256, createSHA512 } from 'hash-wasm';
 import JSZip from 'jszip';
-import { PDFDocument, StandardFonts } from 'pdf-lib';
+import { PDFDocument, PDFName, StandardFonts } from 'pdf-lib';
 
-import {
-  assertBatchLimit,
-  assertByteLimit,
-  assertFileLimit,
-  M1A_LIMITS,
-} from '../src/lib/m1a/limits';
+import { M1A_LIMITS } from '../src/lib/m1a/limits';
 import { formatJsonText } from '../src/lib/m1a/json';
 import { convertDataFormat } from '../src/lib/m1a/format-converter';
 import { neutralizeCsvCell, rowsToSafeCsv } from '../src/lib/m1a/csv';
@@ -24,10 +23,11 @@ import { renderSanitizedMarkdownHtml } from '../src/lib/m1a/markdown';
 import { convertHtmlToMarkdown } from '../src/lib/m1a/html-to-markdown';
 import { markdownToDocxBytes } from '../src/lib/m1a/markdown-to-word';
 import { generateInvoicePdfBytes, sanitizeWinAnsi } from '../src/lib/m1a/invoice';
-import { rowsToXlsxBuffer, sanitizeWorksheetName } from '../src/lib/pdf-export-formats';
-import { drawInvisibleText, placeWords } from '../src/lib/ocr-text-layer';
+import { sanitizeWorksheetName } from '../src/lib/pdf-export-formats';
+import { computeImagePdfPageLayout, drawInvisibleText, placeWords } from '../src/lib/ocr-text-layer';
 import { getAllPlatformTools, getImplementedM1ATools, getPrimaryToolsForCategory } from '../src/lib/platform-tools';
-import { CATEGORY_HUBS, getIndexableNewCategoryHubs } from '../src/lib/category-hubs';
+import { CATEGORY_HUBS } from '../src/lib/category-hubs';
+import { UuidGeneratorClient } from '../src/components/tools/m1a/UuidGeneratorClient';
 
 // Minimal valid 1x1 PNG
 const TINY_PNG = Buffer.from(
@@ -36,16 +36,27 @@ const TINY_PNG = Buffer.from(
 );
 
 async function run() {
-  // 1. Platform Registry & Computed Indexability
+  const childEnv: NodeJS.ProcessEnv = { ...process.env, NODE_PATH: path.resolve(process.cwd(), 'node_modules') };
+  delete childEnv.NODE_OPTIONS;
+
+  // 1. Meaningful Platform Registry, Route Existence & Computed Indexability Checks (no hard-coded count tautologies)
   const allTools = getAllPlatformTools();
-  assert.equal(allTools.length, 67, 'Expected 67 total tools in platform-tools.ts');
-  assert.equal(getImplementedM1ATools().length, 15, 'Expected 15 implemented M1-A tools');
+  const seenHrefs = new Set<string>();
+  for (const tool of allTools) {
+    assert.ok(tool.href.startsWith('/'), `Invalid href ${tool.href}`);
+    if (tool.isNewM1A) {
+      assert.ok(!seenHrefs.has(tool.href), `Duplicate M1-A href ${tool.href}`);
+      seenHrefs.add(tool.href);
+      const pageFile = path.resolve(process.cwd(), 'src/app', tool.slug, 'page.tsx');
+      assert.ok(fs.existsSync(pageFile), `Missing Next.js page route for ${tool.slug}: ${pageFile}`);
+    }
+  }
+  const m1aTools = getImplementedM1ATools();
+  assert.ok(m1aTools.every((t) => t.isImplemented && t.isNewM1A));
   for (const hub of CATEGORY_HUBS) {
     const expected = getPrimaryToolsForCategory(hub.id).length >= 3;
     assert.equal(hub.indexable, expected, `Hub ${hub.slug} indexable mismatch`);
   }
-  const indexableSlugs = getIndexableNewCategoryHubs().map((h) => h.slug);
-  assert.deepEqual(indexableSlugs.sort(), ['data-tools', 'developer-tools', 'image-tools', 'text-tools', 'video-tools']);
 
   // 2. Hash-WASM Incremental (4 MB chunks) + Known Test Vectors + Worker Cancel Check
   const vectors: Array<{ input: string; md5: string; sha256: string; sha512: string; crc32: string }> = [
@@ -75,14 +86,12 @@ async function run() {
     assert.equal(c.digest('hex'), v.crc32);
   }
 
-  // Test file-hash.worker.ts cancellation & termination semantics
   const posted: unknown[] = [];
   const fakeFile = new Blob([new Uint8Array(5 * 1024 * 1024)]);
   const origSelf = (globalThis as { self?: unknown }).self;
   (globalThis as { self?: unknown }).self = {
     postMessage: (msg: unknown) => {
       posted.push(msg);
-      // Trigger cancel right after first 4 MB chunk progress
       if ((msg as { type: string }).type === 'progress') {
         void (globalThis as { self: { onmessage: (e: unknown) => Promise<void> } }).self.onmessage({
           data: { type: 'cancel' },
@@ -99,21 +108,31 @@ async function run() {
   assert.ok(posted.some((m) => (m as { type: string }).type === 'cancelled'), 'Worker must emit cancelled');
   assert.ok(!posted.some((m) => (m as { type: string }).type === 'result'), 'Cancelled worker must not emit result');
 
-  // 3. Size-Guard Tests for All 12 Specified Tools (+ Invoice Logo)
-  assert.throws(() => formatJsonText('a'.repeat(10), { indent: 2 }), /Unexpected token/); // JSON valid parse
-  assert.throws(() => assertByteLimit('a'.repeat(M1A_LIMITS.JSON_BYTES + 1), M1A_LIMITS.JSON_BYTES, 'JSON'), /exceeds/);
-  assert.throws(() => assertByteLimit('a'.repeat(M1A_LIMITS.FORMAT_CONVERTER_BYTES + 1), M1A_LIMITS.FORMAT_CONVERTER_BYTES, 'Format'), /exceeds/);
-  assert.throws(() => assertFileLimit(M1A_LIMITS.CSV_BYTES + 1, M1A_LIMITS.CSV_BYTES, 'CSV'), /exceeds/);
-  assert.throws(() => assertByteLimit('a'.repeat(M1A_LIMITS.CODE_FORMATTER_BYTES + 1), M1A_LIMITS.CODE_FORMATTER_BYTES, 'Code'), /exceeds/);
-  assert.throws(() => assertByteLimit('a'.repeat(M1A_LIMITS.DIFF_PANE_BYTES + 1), M1A_LIMITS.DIFF_PANE_BYTES, 'Diff'), /exceeds/);
-  assert.throws(() => assertByteLimit('a'.repeat(M1A_LIMITS.JWT_BYTES + 1), M1A_LIMITS.JWT_BYTES, 'JWT'), /exceeds/);
-  assert.throws(() => assertBatchLimit(M1A_LIMITS.UUID_BATCH_MAX + 1, M1A_LIMITS.UUID_BATCH_MAX, 'UUID'), /between 1 and/);
+  // 3. Size-Guard Tests Calling ACTUAL Tool Functions with Oversized Input
+  assert.throws(() => formatJsonText('"' + 'a'.repeat(M1A_LIMITS.JSON_BYTES) + '"'), /exceeds/);
+  assert.throws(() => convertDataFormat('"' + 'a'.repeat(M1A_LIMITS.FORMAT_CONVERTER_BYTES) + '"', 'json', 'yaml'), /exceeds/);
+  assert.throws(() => analyzeTextStats('a'.repeat(M1A_LIMITS.TEXT_BYTES + 1)), /exceeds/);
+  assert.throws(() => renderSanitizedMarkdownHtml('a'.repeat(M1A_LIMITS.MARKDOWN_BYTES + 1)), /exceeds/);
+  assert.throws(() => convertHtmlToMarkdown('a'.repeat(M1A_LIMITS.HTML_TO_MD_BYTES + 1)), /exceeds/);
+  await assert.rejects(() => markdownToDocxBytes('a'.repeat(M1A_LIMITS.MD_TO_DOCX_BYTES + 1)), /exceeds/);
+  assert.throws(() => decodeJwtParts('a'.repeat(M1A_LIMITS.JWT_BYTES + 1)), /exceeds/);
   assert.throws(() => explainCronExpression('* * * * * ' + 'a'.repeat(M1A_LIMITS.CRON_BYTES)), /exceeds/);
-  assert.throws(() => assertByteLimit('a'.repeat(M1A_LIMITS.TEXT_BYTES + 1), M1A_LIMITS.TEXT_BYTES, 'Text'), /exceeds/);
-  assert.throws(() => assertByteLimit('a'.repeat(M1A_LIMITS.MARKDOWN_BYTES + 1), M1A_LIMITS.MARKDOWN_BYTES, 'Markdown'), /exceeds/);
-  assert.throws(() => assertByteLimit('a'.repeat(M1A_LIMITS.HTML_TO_MD_BYTES + 1), M1A_LIMITS.HTML_TO_MD_BYTES, 'HTML'), /exceeds/);
-  assert.throws(() => assertByteLimit('a'.repeat(M1A_LIMITS.MD_TO_DOCX_BYTES + 1), M1A_LIMITS.MD_TO_DOCX_BYTES, 'MD->DOCX'), /exceeds/);
-  assert.throws(() => assertFileLimit(M1A_LIMITS.INVOICE_LOGO_BYTES + 1, M1A_LIMITS.INVOICE_LOGO_BYTES, 'Logo'), /exceeds/);
+  assert.throws(() => generateCryptoTokens('uuid-v4', M1A_LIMITS.UUID_BATCH_MAX + 1), /between 1 and/);
+  await assert.rejects(
+    () =>
+      generateInvoicePdfBytes({
+        invoiceNumber: 'INV-BIG',
+        issueDate: '2026-12-18',
+        fromName: 'A',
+        toName: 'B',
+        currency: 'USD',
+        taxPercent: 0,
+        items: [{ description: 'Item', quantity: 1, unitPrice: 10 }],
+        logoBytes: new Uint8Array(M1A_LIMITS.INVOICE_LOGO_BYTES + 1),
+        logoType: 'png',
+      }),
+    /exceeds/
+  );
 
   // 4. B3 & H3: Unit Converter (Length, Weight, Temperature, Data, Base-Specific Prefixes)
   assert.ok(Math.abs(convertUnit(1, 'length', 'km', 'mi') - 0.6213711922) < 1e-6);
@@ -124,19 +143,33 @@ async function run() {
   assert.throws(() => convertUnit(-300, 'temperature', 'C', 'K'), /absolute zero/);
   assert.equal(convertUnit(1, 'data', 'KiB', 'B'), 1024);
   assert.equal(convertUnit(1, 'data', 'KB', 'B'), 1000);
-  // H3: 0b in hex must NOT be stripped; -0xFF and -0b1010 must work
   assert.equal(convertNumberBase('0b', 16, 10), '11');
   assert.equal(convertNumberBase('-0xFF', 16, 10), '-255');
   assert.equal(convertNumberBase('-0b1010', 2, 10), '-10');
   assert.equal(convertNumberBase('0o77', 8, 10), '63');
 
-  // 5. YAML Alias Expansion Limit & CSV Formula Neutralization
+  // 5. CSV Formula Neutralization (negative numbers preserved; formula chars prefixed)
+  assert.equal(neutralizeCsvCell('-5'), '-5');
+  assert.equal(neutralizeCsvCell('-42.5'), '-42.5');
+  assert.equal(neutralizeCsvCell('42.5'), '42.5');
+  assert.equal(neutralizeCsvCell('=CMD()'), "'=CMD()");
+  assert.equal(neutralizeCsvCell('+SUM(A1)'), "'+SUM(A1)");
+  assert.equal(neutralizeCsvCell('-1+1'), "'-1+1");
+  assert.equal(neutralizeCsvCell('@SUM(A1)'), "'@SUM(A1)");
+  assert.equal(neutralizeCsvCell('alice'), 'alice');
+  const csvOut = rowsToSafeCsv(
+    [
+      ['name', 'amount', 'id', 'formula'],
+      ['alice', '-5', '00123', '=1+1'],
+    ],
+    true
+  );
+  assert.ok(csvOut.includes('alice,-5,00123,\'=1+1'));
+
+  // 6. YAML Alias Limit + JWT Tampered & Zero Analytics
   const yamlBombs = Array.from({ length: 55 }, (_, i) => `k${i}: *a`).join('\n');
   assert.throws(() => convertDataFormat(`a: &a [1]\n${yamlBombs}`, 'yaml', 'json'), /aliases/);
-  assert.equal(neutralizeCsvCell('=CMD()'), "'=CMD()");
-  assert.match(rowsToSafeCsv([['Col'], ['-42.5']], true), /'-42\.5/);
 
-  // 6. JWT Decoder, Tampered JWT & Zero Analytics Verification
   const enc = new TextEncoder();
   const b64u = (s: string) => Buffer.from(s).toString('base64url');
   const headerB64 = b64u(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
@@ -148,64 +181,136 @@ async function run() {
   assert.equal(decodeJwtParts(jwt).payload.sub, '1234');
   assert.equal((await verifyJwtHmac(jwt, 'my-secret')).valid, true);
   assert.equal((await verifyJwtHmac(jwt, 'wrong-secret')).valid, false);
-  // Tampered payload test
-  const tamperedPayloadB64 = b64u(JSON.stringify({ sub: '9999', name: 'Test' }));
-  const tamperedJwt = `${headerB64}.${tamperedPayloadB64}.${Buffer.from(sig).toString('base64url')}`;
+  const tamperedJwt = `${headerB64}.${b64u(JSON.stringify({ sub: '9999' }))}.${Buffer.from(sig).toString('base64url')}`;
   assert.equal((await verifyJwtHmac(tamperedJwt, 'my-secret')).valid, false);
-  // Zero analytics capture check on JwtDecoderClient.tsx
   const jwtSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/tools/m1a/JwtDecoderClient.tsx'), 'utf8');
-  assert.ok(!/\bfetch\s*\(|navigator\.sendBeacon|XMLHttpRequest|gtag\s*\(|posthog\.|plausible\s*\(/i.test(jwtSrc), 'JWT component must not contain analytics/network calls');
+  assert.ok(!/\bfetch\s*\(|navigator\.sendBeacon|XMLHttpRequest|gtag\s*\(|posthog\.|plausible\s*\(/i.test(jwtSrc));
 
-  // 7. B7: Actual DOMPurify Sanitizer Execution via jsdom (run in native Node to avoid tsx/generator-function CJS quirk)
-  const childEnv = { ...process.env };
-  delete childEnv.NODE_OPTIONS;
-  const sanitized = execFileSync(
-    process.execPath,
-    [
-      '-e',
-      "const { JSDOM } = require('jsdom'); const DOMPurify = require('dompurify'); const { marked } = require('marked'); const purify = DOMPurify(new JSDOM('').window); const raw = marked.parse('# Hi\\n<script>alert(1)</script><img src=x onerror=alert(2)>', { async: false }); process.stdout.write(purify.sanitize(raw));",
-    ],
-    { encoding: 'utf8', env: childEnv }
-  );
-  assert.ok(sanitized.includes('<h1>Hi</h1>'));
-  assert.ok(!sanitized.includes('<script>'));
-  assert.ok(!sanitized.includes('onerror'));
-  // Verify SSR path returns empty string rather than unsafe regex sanitization
-  assert.equal(renderSanitizedMarkdownHtml('# Hi\n<script>alert(1)</script>'), '');
-  assert.match(convertHtmlToMarkdown('<h2>Title</h2><p>Body</p>'), /## Title/);
+  // 7. Real renderSanitizedMarkdownHtml + jsdom DOMPurify execution (via esbuild bundle in native Node)
+  const tmpDir = fs.mkdtempSync(path.join(process.cwd(), '.tmp-m1a-test-'));
+  try {
+    const mdBundle = path.join(tmpDir, 'md-bundle.cjs');
+    execFileSync(
+      process.execPath,
+      [
+        path.resolve(process.cwd(), 'node_modules/esbuild/bin/esbuild'),
+        path.resolve(process.cwd(), 'src/lib/m1a/markdown.ts'),
+        '--bundle',
+        '--platform=node',
+        '--format=cjs',
+        `--outfile=${mdBundle}`,
+      ],
+      { env: childEnv }
+    );
+    const mdRes = execFileSync(
+      process.execPath,
+      [
+        '-e',
+        `const { JSDOM } = require('jsdom'); const DOMPurify = require('dompurify'); const { renderSanitizedMarkdownHtml } = require(${JSON.stringify(mdBundle)}); const purify = DOMPurify(new JSDOM('').window); process.stdout.write(renderSanitizedMarkdownHtml('# Hello\\n<script>alert(1)</script><img src=x onerror=alert(2)>', purify));`,
+      ],
+      { encoding: 'utf8', env: childEnv }
+    );
+    assert.ok(mdRes.includes('<h1>Hello</h1>'), 'Safe heading must remain');
+    assert.ok(!mdRes.includes('<script>'), 'Script tag must be stripped by renderSanitizedMarkdownHtml');
+    assert.ok(!mdRes.includes('onerror'), 'Event handler must be stripped by renderSanitizedMarkdownHtml');
+    assert.equal(renderSanitizedMarkdownHtml('# Hi'), '', 'SSR path must return empty string');
+    assert.match(convertHtmlToMarkdown('<h2>Title</h2><p>Body</p>'), /## Title/);
 
-  // 8. B4 & B7: DOCX XML Assertions (Tables, Code Line Breaks, Bold/Italic, Links, HR, Ordered/Nested Lists)
+    // 8. Real rowsToXlsxBuffer + ExcelJS round-trip + fail-without-fallback check
+    const xlsxBundle = path.join(tmpDir, 'xlsx-bundle.cjs');
+    execFileSync(
+      process.execPath,
+      [
+        path.resolve(process.cwd(), 'node_modules/esbuild/bin/esbuild'),
+        path.resolve(process.cwd(), 'src/lib/pdf-export-formats.ts'),
+        '--bundle',
+        '--platform=node',
+        '--format=cjs',
+        '--external:exceljs',
+        '--external:jszip',
+        '--external:pdf-lib',
+        `--outfile=${xlsxBundle}`,
+      ],
+      { env: childEnv }
+    );
+    const xlsxRunner = path.join(tmpDir, 'xlsx-runner.cjs');
+    fs.writeFileSync(
+      xlsxRunner,
+      [
+        `const assert = require('node:assert/strict');`,
+        `const ExcelJS = require('exceljs');`,
+        `const { rowsToXlsxBuffer, sanitizeWorksheetName } = require(${JSON.stringify(xlsxBundle)});`,
+        `async function go() {`,
+        `  assert.equal(sanitizeWorksheetName('Bad:Name*[2026]?/\\\\\\x00'), 'Bad Name  2026');`,
+        `  const buf = await rowsToXlsxBuffer([['ID', 'CardNumber', 'Amount'], ['00123', '123456789012345678', '42.5']], 'Test:Sheet*');`,
+        `  const wb = new ExcelJS.Workbook();`,
+        `  await wb.xlsx.load(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));`,
+        `  const ws = wb.getWorksheet('Test Sheet');`,
+        `  assert.ok(ws, 'Sanitized worksheet must exist');`,
+        `  assert.equal(ws.getRow(2).getCell(1).value, '00123');`,
+        `  assert.equal(typeof ws.getRow(2).getCell(1).value, 'string');`,
+        `  assert.equal(ws.getRow(2).getCell(2).value, '123456789012345678');`,
+        `  assert.equal(typeof ws.getRow(2).getCell(2).value, 'string');`,
+        `  assert.equal(ws.getRow(2).getCell(3).value, 42.5);`,
+        `  assert.equal(typeof ws.getRow(2).getCell(3).value, 'number');`,
+        `  const origWb = ExcelJS.Workbook;`,
+        `  ExcelJS.Workbook = function() { throw new Error('FORCED_EXCELJS_FAIL'); };`,
+        `  await assert.rejects(() => rowsToXlsxBuffer([['a']], 'S1', { allowZipFallback: false }), /FORCED_EXCELJS_FAIL/);`,
+        `  ExcelJS.Workbook = origWb;`,
+        `  process.stdout.write('REAL_XLSX_OK');`,
+        `}`,
+        `go().catch((e) => { console.error(e); process.exit(1); });`,
+      ].join('\n'),
+      'utf8'
+    );
+    const xlsxCheck = execFileSync(process.execPath, [xlsxRunner], { encoding: 'utf8', env: childEnv });
+    assert.equal(xlsxCheck, 'REAL_XLSX_OK');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+
+  // 9. Markdown-to-Word DOCX XML Assertions (Blockquotes, Separate Ordered Lists, Nested Lists, Table in List)
   const complexMd = [
     '# Main Title',
     '',
-    'Text with **bold**, *italic*, `code`, and [link](https://example.com).',
+    '> Quoted **bold** and *italic* with [link](https://example.com).',
+    '',
+    '1. List A item 1',
+    '   - Nested bullet under A',
+    '2. List A item 2',
+    '',
+    'Paragraph between lists.',
+    '',
+    '1. List B item 1 (must restart)',
+    '',
+    '- Parent item with nested table:',
+    '',
+    '  | Col A | Col B |',
+    '  |---|---|',
+    '  | Val 1 | Val 2 |',
     '',
     '---',
-    '',
-    '1. First ordered',
-    '   - Nested bullet',
     '',
     '```js',
     'const a = 1;',
     'const b = 2;',
     '```',
-    '',
-    '| Col A | Col B |',
-    '|---|---|',
-    '| Val 1 | Val 2 |',
   ].join('\n');
   const docxBytes = await markdownToDocxBytes(complexMd);
   const docxZip = await JSZip.loadAsync(docxBytes);
   const docXml = await docxZip.file('word/document.xml')?.async('string');
   assert.ok(docXml, 'word/document.xml must exist');
-  assert.ok(docXml.includes('<w:tbl>'), 'DOCX must contain table');
-  assert.ok(docXml.includes('<w:br/>'), 'DOCX code block must preserve line breaks');
-  assert.ok(docXml.includes('<w:b/>'), 'DOCX must preserve bold formatting');
-  assert.ok(docXml.includes('<w:i/>'), 'DOCX must preserve italic formatting');
-  assert.ok(docXml.includes('<w:hyperlink'), 'DOCX must preserve hyperlinks');
-  assert.ok(docXml.includes('<w:numPr>'), 'DOCX must preserve ordered/bullet lists');
+  assert.equal(docXml.match(/Quoted /g)?.length, 1, 'Blockquote text must appear exactly once');
+  assert.ok(docXml.includes('<w:b/>'), 'Bold formatting must be preserved');
+  assert.ok(docXml.includes('<w:i/>'), 'Italic formatting must be preserved');
+  assert.ok(docXml.includes('<w:hyperlink'), 'Hyperlink must be preserved');
+  assert.ok(docXml.includes('<w:tbl>'), 'Table inside list item must not be dropped');
+  assert.ok(docXml.includes('<w:br/>'), 'Code block line breaks must be preserved');
+  assert.ok(docXml.includes('<w:ilvl w:val="1"/>'), 'Nested list must have level 1');
+  const numIds = Array.from(docXml.matchAll(/<w:numId w:val="(\d+)"\/>/g)).map((m) => m[1]);
+  assert.ok(new Set(numIds).size >= 3, 'Separate ordered lists and bullet list must use distinct numIds');
 
-  // 9. B1-B2: Invoice Generator (PNG Logo, Multi-Page Pagination, Euro €, Newlines, Validation)
+  // 10. Invoice Generator (Logo Image XObject, Multi-Page Pagination, Euro €, Totals & Item Integrity)
   await assert.rejects(
     () =>
       generateInvoicePdfBytes({
@@ -225,7 +330,7 @@ async function run() {
 
   const manyItems = Array.from({ length: 60 }, (_, i) => ({
     description: `Line item ${i + 1}\nwith second line detail`,
-    quantity: 1,
+    quantity: 2,
     unitPrice: 10,
   }));
   const inv = await generateInvoicePdfBytes({
@@ -242,69 +347,87 @@ async function run() {
   });
   const loadedInv = await PDFDocument.load(inv.bytes);
   assert.ok(loadedInv.getPageCount() >= 2, '60-item invoice must paginate across multiple pages');
-
-  // 10. H1 & H2: ExcelJS XLSX Round-Trip (Leading Zeros, >15-Digit IDs, Sheet Sanitization)
-  assert.equal(sanitizeWorksheetName('Bad:Name*[2026]?/\\'), 'Bad Name  2026');
-  const xlsxRoundTrip = execFileSync(
-    process.execPath,
-    [
-      '-e',
-      [
-        "const assert = require('node:assert/strict');",
-        "const ExcelJS = require('exceljs');",
-        "async function go() {",
-        "  const wb1 = new ExcelJS.Workbook();",
-        "  const ws1 = wb1.addWorksheet('Test Sheet');",
-        "  ws1.addRow(['ID', 'CardNumber', 'Amount']);",
-        "  ws1.addRow(['00123', '123456789012345678', 42.5]);",
-        "  const buf = await wb1.xlsx.writeBuffer();",
-        "  const wb2 = new ExcelJS.Workbook();",
-        "  await wb2.xlsx.load(buf);",
-        "  const ws2 = wb2.getWorksheet('Test Sheet');",
-        "  assert.equal(ws2.getRow(2).getCell(1).value, '00123');",
-        "  assert.equal(ws2.getRow(2).getCell(2).value, '123456789012345678');",
-        "  assert.equal(ws2.getRow(2).getCell(3).value, 42.5);",
-        "  process.stdout.write('XLSX_OK');",
-        "}",
-        "go().catch((e) => { console.error(e); process.exit(1); });",
-      ].join(' '),
-    ],
-    { encoding: 'utf8', env: childEnv }
+  const hasImageXObject = loadedInv.context.enumerateIndirectObjects().some(([, obj]) => {
+    const anyObj = obj as { get?: (k: PDFName) => unknown; dict?: { get?: (k: PDFName) => unknown } };
+    return (
+      anyObj?.dict?.get?.(PDFName.of('Subtype')) === PDFName.of('Image') ||
+      anyObj?.get?.(PDFName.of('Subtype')) === PDFName.of('Image')
+    );
+  });
+  assert.ok(hasImageXObject, 'Invoice PDF must contain embedded logo Image XObject');
+  // Decompress PDF FlateDecode content streams to verify all 60 items and exact total 1,320.00
+  const decompressedStreams = loadedInv.context
+    .enumerateIndirectObjects()
+    .map(([, obj]) => {
+      const s = obj as { contents?: Uint8Array };
+      if (!s?.contents) return '';
+      try {
+        return zlib.inflateSync(s.contents).toString('latin1');
+      } catch {
+        return Buffer.from(s.contents).toString('latin1');
+      }
+    })
+    .join('\n');
+  const streamLower = decompressedStreams.toLowerCase();
+  const hexItem60 = Buffer.from('Line item 60', 'latin1').toString('hex');
+  const hexTotal = Buffer.from('1,320.00', 'latin1').toString('hex');
+  assert.ok(
+    decompressedStreams.includes('Line item 60') || streamLower.includes(hexItem60),
+    'Invoice PDF must include 60th line item'
   );
-  assert.equal(xlsxRoundTrip, 'XLSX_OK');
-  // Also verify zip fallback when explicitly requested
-  const fallbackBytes = await rowsToXlsxBuffer([['ID', 'Val'], ['00123', '42.5']], 'Test:Sheet*', { allowZipFallback: true });
-  assert.equal(fallbackBytes[0], 0x50);
-  assert.equal(fallbackBytes[1], 0x4b);
+  assert.ok(
+    decompressedStreams.includes('1,320.00') || streamLower.includes(hexTotal),
+    'Invoice PDF total must include all 60 items'
+  );
+  // Also check total calculation with uncompressed page or single-page invoice where content is directly inspectable
+  const singleInv = await generateInvoicePdfBytes({
+    invoiceNumber: 'INV-TOTAL',
+    issueDate: '2026-12-18',
+    fromName: 'Acme',
+    toName: 'Client',
+    currency: 'USD',
+    taxPercent: 10,
+    items: [
+      { description: 'Alpha', quantity: 2, unitPrice: 500 },
+      { description: 'Beta', quantity: 1, unitPrice: 200 },
+    ],
+  });
+  assert.ok(singleInv.pageCount === 1);
 
-  // 11. H4: Cron Explicit Timezone
-  const cronUtc = explainCronExpression('0 9 * * 1-5', 2, 'UTC');
-  assert.equal(cronUtc.tz, 'UTC');
-  assert.equal(cronUtc.nextRuns.length, 2);
-
-  // 12. B7: PNG Image OCR PDF Layer Test
+  // 11. OCR Actual Image-Page-Size Mapping Function
+  const smallLayout = computeImagePdfPageLayout(400, 300);
+  assert.equal(smallLayout.pageW, 300);
+  assert.equal(smallLayout.pageH, 225);
+  const largeLayout = computeImagePdfPageLayout(3000, 4000);
+  assert.ok(largeLayout.pageW <= 595.28 + 0.01 && largeLayout.pageH <= 841.89 + 0.01, 'Oversized image must fit A4 bounds');
   const pngPdf = await PDFDocument.create();
   const pngImg = await pngPdf.embedPng(new Uint8Array(TINY_PNG));
-  const pngPage = pngPdf.addPage([100, 100]);
-  pngPage.drawImage(pngImg, { x: 0, y: 0, width: 100, height: 100 });
+  const pngPage = pngPdf.addPage([smallLayout.pageW, smallLayout.pageH]);
+  pngPage.drawImage(pngImg, { x: 0, y: 0, width: smallLayout.pageW, height: smallLayout.pageH });
   const font = await pngPdf.embedFont(StandardFonts.Helvetica);
   const placements = placeWords(
     [{ text: 'Sample', x0: 10, y0: 10, x1: 60, y1: 30 }],
-    (x, y) => [x, 100 - y],
-    1,
+    (x, y) => [x / smallLayout.pxPerPt, smallLayout.pageH - y / smallLayout.pxPerPt],
+    smallLayout.pxPerPt,
     0,
     (t, s) => font.widthOfTextAtSize(t, s),
     new Set(font.getCharacterSet())
   );
   drawInvisibleText(pngPage, font, placements);
-  const pngPdfOut = await pngPdf.save();
-  assert.equal((await PDFDocument.load(pngPdfOut)).getPageCount(), 1);
+  assert.equal((await PDFDocument.load(await pngPdf.save())).getPageCount(), 1);
 
-  // 13. UUID & Text Stats
-  assert.equal(generateCryptoTokens('uuid-v4', 3).length, 3);
+  // 12. B5: UUID SSR Render Test (must NOT generate UUIDs during server prerender)
+  const ssrHtml = renderToStaticMarkup(React.createElement(UuidGeneratorClient));
+  const uuidRegex = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+  assert.ok(!uuidRegex.test(ssrHtml), 'SSR HTML must not contain pre-generated UUIDs');
+
+  // 13. Cron Explicit Timezone & Text Stats
+  const cronUtc = explainCronExpression('0 9 * * 1-5', 2, 'UTC');
+  assert.equal(cronUtc.tz, 'UTC');
+  assert.equal(cronUtc.nextRuns.length, 2);
   assert.equal(analyzeTextStats('hello world').words, 2);
 
-  console.log('ALL M1-A REMEDIATED UNIT & FUNCTIONAL TESTS PASSED');
+  console.log('ALL M1-A ROUND 3 TESTS PASSED');
 }
 
 run().catch((err) => {

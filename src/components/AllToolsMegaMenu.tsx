@@ -23,6 +23,11 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
 
   const filteredTools = useMemo(() => searchPlatformTools(query).slice(0, 18), [query]);
 
+  const closeModal = () => {
+    setSearchOpen(false);
+    setTimeout(() => searchTriggerRef.current?.focus(), 0);
+  };
+
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
@@ -41,13 +46,16 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
         if (isTyping && !searchOpen) return;
         e.preventDefault();
         setOpen(false);
-        setSearchOpen((prev) => !prev);
+        if (searchOpen) {
+          closeModal();
+        } else {
+          setSearchOpen(true);
+        }
       }
       if (e.key === 'Escape') {
         setOpen(false);
         if (searchOpen) {
-          setSearchOpen(false);
-          setTimeout(() => searchTriggerRef.current?.focus(), 0);
+          closeModal();
         }
       }
       if (e.key === 'Tab' && searchOpen && modalRef.current) {
@@ -92,7 +100,15 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
 
   return (
     <>
-      <div ref={containerRef} className="relative flex items-center gap-1">
+      <div
+        ref={containerRef}
+        onBlur={(e) => {
+          if (open && !containerRef.current?.contains(e.relatedTarget as Node | null)) {
+            setOpen(false);
+          }
+        }}
+        className="relative flex items-center gap-1"
+      >
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
@@ -213,7 +229,7 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
           aria-modal="true"
           aria-label="Search all tools"
           className="fixed inset-0 z-[100] flex items-start justify-center bg-slate-900/50 p-4 pt-20 backdrop-blur-sm"
-          onClick={() => setSearchOpen(false)}
+          onClick={closeModal}
         >
           <div
             ref={modalRef}
@@ -233,7 +249,7 @@ export function AllToolsMegaMenu({ onNavigate }: AllToolsMegaMenuProps) {
               />
               <button
                 type="button"
-                onClick={() => setSearchOpen(false)}
+                onClick={closeModal}
                 aria-label="Close search"
                 className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
               >

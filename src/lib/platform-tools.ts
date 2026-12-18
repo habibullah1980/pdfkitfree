@@ -26,6 +26,8 @@ export interface PlatformToolDefinition {
   isPrimary: boolean;
   /** True for the 15 net-new M1-A tools so sitemap.ts derives them programmatically. */
   isNewM1A?: boolean;
+  /** True to omit from global search results when another entry covers the same tool name. */
+  excludeFromSearch?: boolean;
   badge?: string;
 }
 
@@ -182,6 +184,7 @@ const EXISTING_ESIGN_AI_TOOLS: PlatformToolDefinition[] = [
     keywords: ['sign', 'pdf', 'signature', 'esign'],
     isImplemented: true,
     isPrimary: true,
+    excludeFromSearch: true,
   },
   {
     id: 'nda-esign',
@@ -294,11 +297,11 @@ const M1A_NEW_TOOLS: PlatformToolDefinition[] = [
     id: 'diff-toolkit',
     slug: 'diff-toolkit',
     href: '/diff-toolkit',
-    title: 'Text & JSON Diff Checker',
-    shortDescription: 'Compare two text or JSON snippets side-by-side with line and word highlights.',
+    title: 'Text Diff Checker',
+    shortDescription: 'Compare two text snippets side-by-side with line-level additions and deletions.',
     category: 'developer',
     secondaryCategories: ['text'],
-    keywords: ['diff', 'compare', 'text', 'json', 'merge', 'changes'],
+    keywords: ['diff', 'compare', 'text', 'changes'],
     isImplemented: true,
     isPrimary: true,
     isNewM1A: true,
@@ -456,8 +459,9 @@ export function getImplementedM1ATools(): PlatformToolDefinition[] {
 
 export function searchPlatformTools(query: string): PlatformToolDefinition[] {
   const q = query.trim().toLowerCase();
-  if (!q) return PLATFORM_TOOLS;
-  return PLATFORM_TOOLS.filter(
+  const searchable = PLATFORM_TOOLS.filter((t) => !t.excludeFromSearch);
+  if (!q) return searchable;
+  return searchable.filter(
     (t) =>
       t.title.toLowerCase().includes(q) ||
       t.shortDescription.toLowerCase().includes(q) ||

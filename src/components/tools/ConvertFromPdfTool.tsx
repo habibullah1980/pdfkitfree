@@ -233,7 +233,11 @@ export function ConvertFromPdfTool({ targetFormat, imageFormat = 'jpg' }: Conver
       }
     } catch (err: unknown) {
       const error = err as Error;
-      setErrorMessage(`Conversion failed: ${error.message}`);
+      if (targetFormat === 'excel' && excelFormat === 'xlsx') {
+        setErrorMessage(`Excel (.xlsx) export failed (${error.message}). Try switching to CSV (.csv) above and converting again.`);
+      } else {
+        setErrorMessage(`Conversion failed: ${error.message}`);
+      }
     } finally {
       setIsProcessing(false);
     }

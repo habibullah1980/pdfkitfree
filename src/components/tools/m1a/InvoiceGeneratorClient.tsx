@@ -4,6 +4,14 @@ import React, { useEffect, useState } from 'react';
 import { assertFileLimit, M1A_LIMITS } from '@/lib/m1a/limits';
 import { generateInvoicePdfBytes, type InvoiceLineItem } from '@/lib/m1a/invoice';
 
+function getLocalDateString(): string {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 export function InvoiceGeneratorClient() {
   const [invoiceNumber, setInvoiceNumber] = useState('INV-1001');
   const [issueDate, setIssueDate] = useState('');
@@ -20,7 +28,7 @@ export function InvoiceGeneratorClient() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setIssueDate(new Date().toISOString().slice(0, 10));
+    setIssueDate(getLocalDateString());
   }, []);
 
   const handleLogoSelect = async (file: File | null) => {
@@ -56,7 +64,7 @@ export function InvoiceGeneratorClient() {
     try {
       const { bytes, hadUnsupportedChars } = await generateInvoicePdfBytes({
         invoiceNumber,
-        issueDate: issueDate || new Date().toISOString().slice(0, 10),
+        issueDate: issueDate || getLocalDateString(),
         fromName,
         toName,
         currency,

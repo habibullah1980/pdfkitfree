@@ -17,6 +17,10 @@ import {
 } from 'docx';
 import { assertByteLimit, M1A_LIMITS } from './limits';
 
+interface BuildCtx {
+  orderedListRefs: string[];
+}
+
 function inlineTokensToChildren(
   tokens: Token[] | undefined,
   style: { bold?: boolean; italics?: boolean; strike?: boolean } = {}
@@ -68,9 +72,19 @@ function inlineTokensToChildren(
   return children;
 }
 
-function listTokensToParagraphs(listTok: Tokens.List, depth = 0): Paragraph[] {
-  const out: Paragraph[] = [];
+function listTokensToDocxElements(
+  listTok: Tokens.List,
+  ctx: BuildCtx,
+  depth = 0,
+  inheritedOrderedRef?: string
+): Array<Paragraph | Table> {
+  const out: Array<Paragraph | Table> = [];
   const level = Math.min(8, depth);
+  let orderedRef = inheritedOrderedRef;
+  if (listTok.ordered && !orderedRef) {
+    orderedRef = `ordered-list-${ctx.orderedListRefs.length + 1}`;
+    ctx.orderedListRefs.push(orderedRef);
+  }
 
   for (const item of listTok.items) {
     const inlineRuns: ParagraphChild[] = [];
@@ -90,24 +104,29 @@ function listTokensToParagraphs(listTok: Tokens.List, depth = 0): Paragraph[] {
     out.push(
       new Paragraph({
         children: inlineRuns.length > 0 ? inlineRuns : [new TextRun(item.text)],
-        ...(listTok.ordered
-          ? { numbering: { reference: 'ordered-list', level } }
+        ...(listTok.ordered && orderedRef
+          ? { numbering: { reference: orderedRef, level } }
           : { bullet: { level } }),
       })
     );
 
     for (const nested of nestedBlocks) {
       if (nested.type === 'list') {
-        out.push(...listTokensToParagraphs(nested as Tokens.List, depth + 1));
+        out.push(...listTokensToDocxElements(nested as Tokens.List, ctx, depth + 1, orderedRef));
       } else {
-        out.push(...blockTokenToDocxElements(nested).filter((el): el is Paragraph => el instanceof Paragraph));
+        // Preserve tables and other block elements nested inside list items
+        out.push(...blockTokenToDocxElements(nested, ctx));
       }
     }
   }
   return out;
 }
 
-function blockTokenToDocxElements(tok: Token): Array<Paragraph | Table> {
+function blockTokenToDocxElements(
+  tok: Token,
+  ctx: BuildCtx,
+  quoteStyle: { italics?: boolean; indentLeft?: number } = {}
+): Array<Paragraph | Table> {
   if (tok.type === 'space') return [];
 
   if (tok.type === 'heading') {
@@ -123,13 +142,19 @@ function blockTokenToDocxElements(tok: Token): Array<Paragraph | Table> {
     return [
       new Paragraph({
         heading: levels[Math.min(5, Math.max(0, h.depth - 1))],
-        children: inlineTokensToChildren(h.tokens),
+        children: inlineTokensToChildren(h.tokens, { italics: quoteStyle.italics }),
+        ...(quoteStyle.indentLeft ? { indent: { left: quoteStyle.indentLeft } } : {}),
       }),
     ];
   }
 
   if (tok.type === 'paragraph') {
-    return [new Paragraph({ children: inlineTokensToChildren((tok as Tokens.Paragraph).tokens) })];
+    return [
+      new Paragraph({
+        children: inlineTokensToChildren((tok as Tokens.Paragraph).tokens, { italics: quoteStyle.italics }),
+        ...(quoteStyle.indentLeft ? { indent: { left: quoteStyle.indentLeft } } : {}),
+      }),
+    ];
   }
 
   if (tok.type === 'code') {
@@ -144,6 +169,7 @@ function blockTokenToDocxElements(tok: Token): Array<Paragraph | Table> {
         children: runs,
         shading: { fill: 'F1F5F9' },
         spacing: { before: 120, after: 120 },
+        ...(quoteStyle.indentLeft ? { indent: { left: quoteStyle.indentLeft } } : {}),
       }),
     ];
   }
@@ -158,20 +184,14 @@ function blockTokenToDocxElements(tok: Token): Array<Paragraph | Table> {
   }
 
   if (tok.type === 'list') {
-    return listTokensToParagraphs(tok as Tokens.List, 0);
+    return listTokensToDocxElements(tok as Tokens.List, ctx, 0);
   }
 
   if (tok.type === 'blockquote') {
     const bq = tok as Tokens.Blockquote;
-    const inner = bq.tokens.flatMap(blockTokenToDocxElements);
-    if (inner.length > 0) {
-      return inner.map((el) =>
-        el instanceof Paragraph
-          ? new Paragraph({
-              children: [new TextRun({ text: bq.text, italics: true })],
-              indent: { left: 720 },
-            })
-          : el
+    if (bq.tokens && bq.tokens.length > 0) {
+      return bq.tokens.flatMap((child) =>
+        blockTokenToDocxElements(child, ctx, { italics: true, indentLeft: 720 })
       );
     }
     return [
@@ -213,7 +233,6 @@ function blockTokenToDocxElements(tok: Token): Array<Paragraph | Table> {
     ];
   }
 
-  // Never silently drop unsupported/raw tokens
   const fallback = 'text' in tok && typeof tok.text === 'string' ? tok.text : 'raw' in tok ? String(tok.raw) : '';
   return fallback.trim() ? [new Paragraph({ children: [new TextRun(fallback)] })] : [];
 }
@@ -221,22 +240,21 @@ function blockTokenToDocxElements(tok: Token): Array<Paragraph | Table> {
 function buildDocxDocument(md: string): Document {
   assertByteLimit(md, M1A_LIMITS.MD_TO_DOCX_BYTES, 'Markdown input');
   const tokens = marked.lexer(md);
-  const children = tokens.flatMap(blockTokenToDocxElements);
+  const ctx: BuildCtx = { orderedListRefs: [] };
+  const children = tokens.flatMap((tok) => blockTokenToDocxElements(tok, ctx));
 
   return new Document({
     numbering: {
-      config: [
-        {
-          reference: 'ordered-list',
-          levels: Array.from({ length: 9 }, (_, level) => ({
-            level,
-            format: LevelFormat.DECIMAL,
-            text: `%${level + 1}.`,
-            alignment: AlignmentType.START,
-            style: { paragraph: { indent: { left: (level + 1) * 360, hanging: 240 } } },
-          })),
-        },
-      ],
+      config: ctx.orderedListRefs.map((ref) => ({
+        reference: ref,
+        levels: Array.from({ length: 9 }, (_, level) => ({
+          level,
+          format: LevelFormat.DECIMAL,
+          text: `%${level + 1}.`,
+          alignment: AlignmentType.START,
+          style: { paragraph: { indent: { left: (level + 1) * 360, hanging: 240 } } },
+        })),
+      })),
     },
     sections: [
       {

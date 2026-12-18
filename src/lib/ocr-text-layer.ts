@@ -95,3 +95,17 @@ export function drawInvisibleText(page: PDFPage, font: PDFFont, words: PlacedWor
   ops.push(endText(), popGraphicsState());
   node.addContentStream(context.register(context.contentStream(ops)));
 }
+
+/** Converts image pixel dimensions (96 DPI) to A4-bounded PDF point dimensions. */
+export function computeImagePdfPageLayout(
+  imgWidthPx: number,
+  imgHeightPx: number
+): { pageW: number; pageH: number; pxPerPt: number } {
+  const rawPtW = (imgWidthPx * 72) / 96;
+  const rawPtH = (imgHeightPx * 72) / 96;
+  const fitScale = Math.min(1, 595.28 / rawPtW, 841.89 / rawPtH);
+  const pageW = Math.max(1, rawPtW * fitScale);
+  const pageH = Math.max(1, rawPtH * fitScale);
+  const pxPerPt = imgWidthPx / pageW;
+  return { pageW, pageH, pxPerPt };
+}
