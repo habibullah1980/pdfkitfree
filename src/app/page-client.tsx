@@ -2,26 +2,32 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { TOOLS, TOOL_CATEGORIES } from '@/lib/tools';
+import { getNavCategory } from '@/lib/nav-categories';
+import { getPopularTools, getToolsByCategory, getTotalToolCount, searchTools } from '@/lib/platform-tools';
 import { ToolCard } from '@/components/ToolCard';
 import Image from 'next/image';
 import heroPhoto from '@/assets/hero-office.jpg';
 import { DemoVideo } from '@/components/landing/DemoVideo';
-import { EXTRA_TOOLS } from '@/lib/extra-tools';
 import { FolderOpen, Lock, Minimize2, Monitor, Search, ShieldCheck, Upload, Zap, Download, Video } from 'lucide-react';
 
-const POPULAR = ['compress-pdf', 'merge-pdf', 'pdf-to-word', 'sign-pdf'];
+/** Colour dot for each PDF group filter. */
+const GROUP_DOTS = ['bg-[#6C61EE]', 'bg-[#2CC59A]', 'bg-[#FFC83D]', 'bg-[#FF8A65]', 'bg-[#A78BFA]', 'bg-[#5B7BFF]', 'bg-[#38BDF8]'];
+const PDF_GROUPS = getNavCategory('pdf').groups;
+const PDF_TOOLS = getToolsByCategory('pdf');
 
-/** Colour dot for each category filter, matching the tool card tints. */
-const CATEGORY_DOT: Record<string, string> = {
-  organize: 'bg-[#6C61EE]',
-  optimize: 'bg-[#2CC59A]',
-  'convert-to': 'bg-[#FFC83D]',
-  'convert-from': 'bg-[#FF8A65]',
-  edit: 'bg-[#A78BFA]',
-  security: 'bg-[#5B7BFF]',
-  other: 'bg-[#38BDF8]',
-};
+/** "More free tools": 3 video, 3 image, 1 developer, 1 text. */
+const MORE_TOOLS = [
+  ...getPopularTools('video', 3),
+  ...getPopularTools('image', 3),
+  ...getPopularTools('developer', 1),
+  ...getPopularTools('text', 1),
+];
+
+const POPULAR_CHIPS = [
+  ...getPopularTools('pdf', 4),
+  ...getPopularTools('video', 1),
+  ...getPopularTools('image', 1),
+];
 
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -29,24 +35,13 @@ export default function HomePage() {
   const [showAll, setShowAll] = useState(false);
   const catalogRef = useRef<HTMLElement>(null);
 
+  const query = searchQuery.trim();
+  /** While searching, every category is searched; otherwise the grid shows PDF tools by group. */
   const filteredTools = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return TOOLS.filter((tool) => {
-      const matchesSearch =
-        !q ||
-        tool.title.toLowerCase().includes(q) ||
-        tool.shortDescription.toLowerCase().includes(q) ||
-        tool.keywords.some((kw) => kw.toLowerCase().includes(q));
-      const matchesCat = selectedCategory === 'all' || tool.category === selectedCategory;
-      return matchesSearch && matchesCat;
-    });
-  }, [searchQuery, selectedCategory]);
-
-  const matchingExtras = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return EXTRA_TOOLS;
-    return EXTRA_TOOLS.filter((t) => `${t.label} ${t.description} ${t.keywords}`.toLowerCase().includes(q));
-  }, [searchQuery]);
+    if (query) return searchTools(query);
+    return PDF_TOOLS.filter((t) => selectedCategory === 'all' || t.group === selectedCategory);
+  }, [query, selectedCategory]);
+  const totalTools = getTotalToolCount();
 
   // Support links like /?q=compress (used by Google's sitelinks search box).
   useEffect(() => {
@@ -58,10 +53,8 @@ export default function HomePage() {
     }
   }, []);
 
-  const collapsed = !showAll && !searchQuery.trim() && selectedCategory === 'all';
+  const collapsed = !showAll && !query && selectedCategory === 'all';
   const visibleTools = collapsed ? filteredTools.slice(0, 8) : filteredTools;
-
-  const popularTools = POPULAR.map((slug) => TOOLS.find((t) => t.slug === slug)).filter(Boolean) as typeof TOOLS;
 
   const goToCatalog = (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,7 +90,7 @@ export default function HomePage() {
               Every PDF job, done right in your browser.
             </h1>
             <p className="max-w-[540px] text-lg leading-relaxed text-[#DCDAFF] sm:text-[19px]">
-              Merge, compress, sign, convert and read scanned pages with {TOOLS.length} free tools. Nothing to install and nothing uploaded.
+              Merge, compress, sign, convert and read scanned pages with free tools that run on your device. Nothing to install and nothing uploaded.
             </p>
             <form
               role="search"
@@ -120,17 +113,9 @@ export default function HomePage() {
             </form>
             <div className="flex flex-wrap items-center gap-2">
               <span className="mr-1 text-sm font-semibold text-[#DCDAFF]">Popular:</span>
-              {popularTools.map((t) => (
-                <Link key={t.slug} href={`/tools/${t.slug}`} className="rounded-full bg-white/15 px-3.5 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25">
-                  {t.title}
-                </Link>
-              ))}
-              {[
-                { href: '/video-compressor', label: 'Video Compressor' },
-                { href: '/qr-code-generator', label: 'QR Code' },
-              ].map((t) => (
-                <Link key={t.href} href={t.href} className="rounded-full bg-white/15 px-3.5 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25">
-                  {t.label}
+              {POPULAR_CHIPS.map((t) => (
+                <Link key={t.id} href={t.href} className="rounded-full bg-white/15 px-3.5 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25">
+                  {t.navLabel}
                 </Link>
               ))}
             </div>
@@ -164,7 +149,7 @@ export default function HomePage() {
             {[
               { icon: Monitor, title: 'Works in your browser', text: 'Chrome, Edge, Safari and Firefox' },
               { icon: Lock, title: 'Files stay on your device', text: 'PDF tools run locally, nothing is uploaded' },
-              { icon: Zap, title: `${TOOLS.length} tools, free to use`, text: 'No watermark on your files' },
+              { icon: Zap, title: `${totalTools} tools, free to use`, text: 'No watermark on your files' },
             ].map(({ icon: Icon, title, text }) => (
               <div key={title} className="flex items-center gap-3.5">
                 <Icon className="h-7 w-7 flex-none text-sun" strokeWidth={2} aria-hidden="true" />
@@ -187,24 +172,27 @@ export default function HomePage() {
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <h2 className="text-4xl font-extrabold text-ink sm:text-[46px]">Pick a tool and drop your file</h2>
               <p className="text-lg text-ink-soft">
-                {searchQuery ? `${filteredTools.length + matchingExtras.length} tools match “${searchQuery}”.` : 'Grouped by what you want to do.'}
+                {query ? `${filteredTools.length} tools match “${query}”.` : 'PDF tools, grouped by what you want to do.'}
               </p>
             </div>
             <div className="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
-              <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap" role="group" aria-label="Tool categories">
-                {[{ id: 'all', name: `All tools (${TOOLS.length})` }, ...TOOL_CATEGORIES.map((c) => ({ id: c.id, name: c.name.replace(' PDF', '') }))].map((cat) => (
+              <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap" role="group" aria-label="PDF tool groups">
+                {[{ id: 'all', name: `All PDF tools (${PDF_TOOLS.length})`, dot: 'bg-sun' }, ...PDF_GROUPS.map((g, i) => ({ id: g, name: g, dot: GROUP_DOTS[i % GROUP_DOTS.length] }))].map((cat) => (
                   <button
                     key={cat.id}
                     type="button"
-                    aria-pressed={selectedCategory === cat.id}
-                    onClick={() => setSelectedCategory(cat.id)}
+                    aria-pressed={!query && selectedCategory === cat.id}
+                    onClick={() => {
+                      setSearchQuery('');
+                      setSelectedCategory(cat.id);
+                    }}
                     className={`pk-cat inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border-[1.5px] px-4 text-sm font-bold transition ${
-                      selectedCategory === cat.id
+                      !query && selectedCategory === cat.id
                         ? 'border-ink bg-ink text-white'
                         : 'border-[#ECEBF8] bg-white text-ink-soft hover:border-brand-600 hover:text-ink'
                     }`}
                   >
-                    <span className={`h-2.5 w-2.5 rounded-full ${CATEGORY_DOT[cat.id] ?? 'bg-sun'}`} aria-hidden="true" />
+                    <span className={`h-2.5 w-2.5 rounded-full ${cat.dot}`} aria-hidden="true" />
                     {cat.name}
                   </button>
                 ))}
@@ -215,7 +203,7 @@ export default function HomePage() {
           {filteredTools.length > 0 ? (
             <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
               {visibleTools.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} />
+                <ToolCard key={tool.id} tool={tool} href={tool.href} label={tool.navLabel} />
               ))}
             </div>
           ) : null}
@@ -226,41 +214,29 @@ export default function HomePage() {
                 onClick={() => setShowAll(true)}
                 className="min-h-[48px] rounded-full border-[1.5px] border-[#D9D7F2] px-7 font-bold text-ink transition hover:border-brand-600 hover:text-brand-600"
               >
-                Show all {TOOLS.length} tools
+                Show all {PDF_TOOLS.length} PDF tools
               </button>
             </div>
           ) : null}
-          {matchingExtras.length > 0 && (
-            <div id="video-image-tools" className="mt-14 scroll-mt-24">
+          {!query && (
+            <div id="more-free-tools" className="mt-14 scroll-mt-24">
               <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-                <h3 className="text-2xl font-extrabold text-ink sm:text-3xl">Video, image &amp; QR tools</h3>
-                <p className="text-ink-soft">Free, no sign-up, and your files stay on your device.</p>
+                <h3 className="text-2xl font-extrabold text-ink sm:text-3xl">More free tools</h3>
+                <Link href="/all-tools" className="font-bold text-brand-600 hover:underline">
+                  See all {totalTools} tools →
+                </Link>
               </div>
-              <ul className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
-                {matchingExtras.map(({ href, label, description, icon: Icon, group }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="group flex h-full items-start gap-4 rounded-3xl border-[1.5px] border-[#ECEBF8] bg-white p-5 transition hover:-translate-y-0.5 hover:border-brand-600 hover:shadow-lg"
-                    >
-                      <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">{group}</span>
-                        <span className="block text-lg font-bold text-ink group-hover:text-brand-600">{label}</span>
-                        <span className="mt-1 block text-sm leading-relaxed text-ink-muted">{description}</span>
-                      </span>
-                    </Link>
-                  </li>
+              <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+                {MORE_TOOLS.map((tool) => (
+                  <ToolCard key={tool.id} tool={tool} href={tool.href} label={tool.navLabel} />
                 ))}
-              </ul>
+              </div>
             </div>
           )}
-          {filteredTools.length === 0 && matchingExtras.length === 0 && (
+          {filteredTools.length === 0 && (
             <div className="rounded-3xl border-2 border-dashed border-[#DCD9FF] p-12 text-center">
               <FolderOpen className="mx-auto h-12 w-12 text-brand-400" aria-hidden="true" />
-              <p className="mt-4 text-lg font-bold text-ink">No tool matches “{searchQuery}”</p>
+              <p className="mt-4 text-lg font-bold text-ink">No tool matches “{query}”</p>
               <p className="mt-1 text-ink-muted">Try a word like merge, sign, split or compress.</p>
               <button
                 type="button"

@@ -32,11 +32,11 @@ export default function NotFound() {
             <span>Return Home</span>
           </Link>
           <Link
-            href="/tools"
+            href="/all-tools"
             className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
           >
             <Wrench className="h-4 w-4" />
-            <span>Browse All 38 Tools</span>
+            <span>Browse all tools</span>
           </Link>
         </div>
 

@@ -1,14 +1,16 @@
-/** Cross-links shown at the bottom of the standalone image and QR tool pages. */
-export const IMAGE_TOOL_LINKS = [
-  { href: '/qr-code-generator', label: 'QR code generator' },
-  { href: '/heic-to-jpg', label: 'HEIC to JPG' },
-  { href: '/heic-to-png', label: 'HEIC to PNG' },
-  { href: '/resize-image', label: 'Resize image' },
-  { href: '/compress-image-to/50kb', label: 'Compress image to 50 KB' },
-  { href: '/tools/jpg-to-pdf', label: 'JPG to PDF' },
-  { href: '/video-to-mp3', label: 'Video to MP3' },
-  { href: '/video-to-gif', label: 'Video to GIF' },
-  { href: '/video-compressor', label: 'Video compressor' },
-];
+import { getAvailableTools, getToolPagePath, type NavCategoryId } from '@/lib/platform-tools';
+import { getNavCategory } from '@/lib/nav-categories';
 
-export const otherImageTools = (self: string) => IMAGE_TOOL_LINKS.filter((l) => l.href !== self);
+/**
+ * Cross-links at the bottom of the standalone video, image and QR tool pages:
+ * the other tools of the page's own category, then a link to its hub.
+ */
+export function otherImageTools(self: string): { href: string; label: string }[] {
+  const own = getAvailableTools().find((t) => getToolPagePath(t) === self || t.href === self);
+  const category: NavCategoryId = own?.category ?? 'image';
+  const siblings = getAvailableTools()
+    .filter((t) => t.category === category && t.id !== own?.id)
+    .map((t) => ({ href: t.href, label: t.navLabel }));
+  const hub = getNavCategory(category);
+  return hub.hubHref ? [...siblings, { href: hub.hubHref, label: `All ${hub.label.toLowerCase()} tools` }] : siblings;
+}

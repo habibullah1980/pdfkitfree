@@ -6,7 +6,7 @@ import { ShieldCheck, Cpu, Lock, ArrowRight, HeartHandshake, Eye, Layers } from 
 export const metadata: Metadata = {
   title: { absolute: 'About Us - Fast & Private PDF Tools | PDFKitFree' },
   description:
-    'Learn about the mission, engineering philosophy, and privacy-first architecture behind PDFKitFree. We build client-side document productivity tools where your files stay on your device.',
+    'The mission and privacy-first design behind PDFKitFree: free document, video and image tools that run in your browser, so your files stay on your device.',
   alternates: {
     canonical: '/about',
   },
@@ -96,7 +96,7 @@ export default function AboutPage() {
             <span>How PDFKitFree Is Sustained</span>
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            PDFKitFree is an independent web application maintained by passionate software engineers focused on browser-first utility software. To keep our 38+ core PDF tools completely free and accessible to students, freelancers, and businesses worldwide without paywalls, our operational infrastructure is funded through:
+            PDFKitFree is an independent web application maintained by passionate software engineers focused on browser-first utility software. To keep our core PDF tools completely free and accessible to students, freelancers, and businesses worldwide without paywalls, our operational infrastructure is funded through:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
             <div className="rounded-lg border border-slate-100 bg-slate-50 p-4">
@@ -158,10 +158,10 @@ export default function AboutPage() {
             </p>
           </div>
           <Link
-            href="/tools"
+            href="/all-tools"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-brand-900 shadow hover:bg-slate-50 transition flex-shrink-0"
           >
-            <span>Browse All 38 Tools</span>
+            <span>Browse all tools</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
