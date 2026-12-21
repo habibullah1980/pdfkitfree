@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 import { NAV_CATEGORIES } from '@/lib/nav-categories';
+import { textPrimary, textSecondary } from '@/components/nav/styles';
 import { getAvailableTools, searchTools, type NavCategoryId } from '@/lib/platform-tools';
 
 type Filter = 'all' | NavCategoryId;
@@ -54,19 +55,19 @@ export function AllToolsDirectory() {
 
   return (
     <div className="mt-8">
-      <div className="sticky top-[60px] z-20 -mx-4 border-b border-slate-200 bg-white/95 px-4 pb-4 pt-3 backdrop-blur lg:top-[68px] sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className="sticky top-[60px] z-20 -mx-4 border-b border-[#ECEBF8] bg-[#FFFFFF]/95 px-4 pb-4 pt-3 backdrop-blur dark:border-[#33306A] dark:bg-[#100F24]/95 lg:top-[68px] sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <label htmlFor="all-tools-search" className="sr-only">
           Search all tools
         </label>
-        <div className="flex h-12 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 focus-within:border-brand-600">
-          <Search className="h-5 w-5 flex-none text-slate-500" aria-hidden="true" />
+        <div className="flex h-12 items-center gap-3 rounded-xl border border-[#ECEBF8] bg-[#F7F7FC] px-3 focus-within:border-[#4B3FE4] dark:border-[#33306A] dark:bg-[#1C1A3D] dark:focus-within:border-[#A9A2FF]">
+          <Search className={`h-5 w-5 flex-none ${textSecondary}`} aria-hidden="true" />
           <input
             id="all-tools-search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search tools: compress, merge, JSON, HEIC…"
-            className="h-full min-w-0 flex-1 bg-transparent text-base text-ink outline-none"
+            className={`pk-search-input h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[#5A5880] dark:bg-transparent dark:placeholder:text-[#B6B4DC] ${textPrimary}`}
           />
         </div>
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
@@ -78,15 +79,15 @@ export function AllToolsDirectory() {
               onClick={() => setFilter(chip.id)}
               className={`pk-cat inline-flex min-h-[40px] items-center rounded-full border-[1.5px] px-4 text-sm font-bold transition ${
                 filter === chip.id
-                  ? 'border-ink bg-ink text-white'
-                  : 'border-[#ECEBF8] text-ink-soft hover:border-brand-600 hover:text-ink'
+                  ? 'border-[#1B1A3A] bg-[#1B1A3A] text-[#FFFFFF] dark:border-[#A9A2FF] dark:bg-[#A9A2FF] dark:text-[#100F24]'
+                  : 'border-[#ECEBF8] bg-transparent text-[#1B1A3A] hover:border-[#4B3FE4] dark:border-[#33306A] dark:text-[#EEEDFF] dark:hover:border-[#A9A2FF]'
               }`}
             >
               {chip.label}
             </button>
           ))}
         </div>
-        <p className="mt-3 text-sm text-ink-muted" aria-live="polite">
+        <p className={`mt-3 text-sm font-semibold ${textSecondary}`} aria-live="polite">
           {shown} {shown === 1 ? 'tool' : 'tools'}
           {query.trim() ? ` match “${query.trim()}”` : ''}
         </p>
