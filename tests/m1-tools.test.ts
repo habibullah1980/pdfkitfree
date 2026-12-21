@@ -25,7 +25,7 @@ import { markdownToDocxBytes } from '../src/lib/m1a/markdown-to-word';
 import { generateInvoicePdfBytes, sanitizeWinAnsi } from '../src/lib/m1a/invoice';
 import { sanitizeWorksheetName } from '../src/lib/pdf-export-formats';
 import { computeImagePdfPageLayout, drawInvisibleText, placeWords } from '../src/lib/ocr-text-layer';
-import { getAllPlatformTools, getImplementedM1ATools, getPrimaryToolsForCategory } from '../src/lib/platform-tools';
+import { getAllPlatformTools, getImplementedM1ATools, getCategoryCount } from '../src/lib/platform-tools';
 import { CATEGORY_HUBS } from '../src/lib/category-hubs';
 import { UuidGeneratorClient } from '../src/components/tools/m1a/UuidGeneratorClient';
 
@@ -54,7 +54,7 @@ async function run() {
   const m1aTools = getImplementedM1ATools();
   assert.ok(m1aTools.every((t) => t.isImplemented && t.isNewM1A));
   for (const hub of CATEGORY_HUBS) {
-    const expected = getPrimaryToolsForCategory(hub.id).length >= 3;
+    const expected = getCategoryCount(hub.id) >= 3;
     assert.equal(hub.indexable, expected, `Hub ${hub.slug} indexable mismatch`);
   }
 

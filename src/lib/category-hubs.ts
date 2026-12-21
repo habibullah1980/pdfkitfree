@@ -1,133 +1,106 @@
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { getPrimaryToolsForCategory, type PlatformCategoryId } from '@/lib/platform-tools';
+import { getCategoryCount, type NavCategoryId } from '@/lib/platform-tools';
+import { getNavCategory, type NavCategory } from '@/lib/nav-categories';
 
-export interface CategoryHubConfig {
-  id: PlatformCategoryId;
+export interface CategoryHubDefinition {
+  id: Exclude<NavCategoryId, 'esign'>;
+  /** Route without the leading slash. */
   slug: string;
+  /** H1 and breadcrumb label (from NAV_CATEGORIES). */
   name: string;
+  /** Menu label (from NAV_CATEGORIES). */
   shortName: string;
+  /** Intro paragraph under the H1. */
   description: string;
   metaTitle: string;
   metaDescription: string;
-  tintClass: string;
-}
-
-export interface CategoryHubDefinition extends CategoryHubConfig {
-  /** Computed directly from platform-tools.ts (>= 3 primary tools). */
+  category: NavCategory;
+  /** Computed from the registry (>= 3 tools). */
   indexable: boolean;
-  primaryToolCount: number;
+  toolCount: number;
+  /** Size landing routes shown as chips on the hub. */
+  sizeRoute?: 'compress-pdf-to' | 'compress-video-to' | 'compress-image-to';
+  /** The hub's best blog guides (slugs in blog-data.ts). */
+  guideSlugs: string[];
 }
 
-const HUB_CONFIGS: CategoryHubConfig[] = [
+interface HubConfig {
+  id: CategoryHubDefinition['id'];
+  description: string;
+  metaTitle: (count: number) => string;
+  metaDescription: string;
+  sizeRoute?: CategoryHubDefinition['sizeRoute'];
+  guideSlugs: string[];
+}
+
+const HUB_CONFIGS: HubConfig[] = [
   {
     id: 'pdf',
-    slug: 'tools',
-    name: 'PDF Tools',
-    shortName: 'PDF',
-    description: '38 fast, browser-side PDF utilities to merge, split, compress, convert, edit, OCR, and sign PDFs.',
-    metaTitle: 'Free Online PDF Tools & Utilities | PDFKitFree',
-    metaDescription: 'Browse our comprehensive suite of 38 client-side PDF utilities.',
-    tintClass: 'bg-[#EEEDFF] text-[#4B3FE4]',
+    description:
+      'Free PDF tools that run in your browser: merge, split, compress, convert, edit, protect, OCR and sign PDFs without uploading them.',
+    metaTitle: (n) => `Free Online PDF Tools – ${n} PDF Utilities | PDFKitFree`,
+    metaDescription:
+      'Merge, split, compress, convert, edit, sign and OCR PDFs in your browser. Free PDF tools with no sign-up, no watermark and no file uploads. Pick a tool.',
+    sizeRoute: 'compress-pdf-to',
+    guideSlugs: ['how-to-compress-pdf-to-100kb', 'how-to-merge-pdf-files-online', 'how-to-make-scanned-pdf-searchable'],
   },
   {
     id: 'video',
-    slug: 'video-tools',
-    name: 'Online Video Tools',
-    shortName: 'Video',
-    description: 'Compress MP4/MOV/WebM videos, extract MP3 audio, and turn clips into looping GIFs directly in your browser.',
-    metaTitle: 'Free Online Video Tools — Compress, MP3 & GIF | PDFKitFree',
-    metaDescription: 'Compress videos, extract MP3 audio, and create animated GIFs privately in your browser with zero uploads.',
-    tintClass: 'bg-[#FFE6DD] text-[#C2410C]',
+    description:
+      'Compress MP4, MOV and WebM videos, pull MP3 audio out of a clip, and turn short videos into looping GIFs, all in your browser.',
+    metaTitle: () => 'Free Video Tools – Compress, MP3 & GIF | PDFKitFree',
+    metaDescription:
+      'Free video tools in your browser: compress MP4 and MOV files for email or WhatsApp, convert video to MP3 and make GIFs. No upload and no sign-up needed.',
+    sizeRoute: 'compress-video-to',
+    guideSlugs: ['how-to-compress-a-video-for-email'],
   },
   {
     id: 'image',
-    slug: 'image-tools',
-    name: 'Online Photo & Image Tools',
-    shortName: 'Image',
-    description: 'Convert iPhone HEIC photos to JPG or PNG, resize images to exact pixels, and hit target KB sizes.',
-    metaTitle: 'Free Online Image & Photo Tools — HEIC, Resize & Compress | PDFKitFree',
-    metaDescription: 'Convert HEIC to JPG/PNG, resize photos, and compress images in your browser with zero server uploads.',
-    tintClass: 'bg-[#DDF6EC] text-[#047857]',
+    description:
+      'Convert iPhone HEIC photos to JPG or PNG, resize images to exact pixels, shrink photos to a target size and make QR codes.',
+    metaTitle: () => 'Free Image Tools – HEIC to JPG, Resize, QR | PDFKitFree',
+    metaDescription:
+      'Free image tools: convert HEIC to JPG or PNG, resize photos, compress images to a set KB size and make QR codes. Runs in your browser, nothing uploaded.',
+    sizeRoute: 'compress-image-to',
+    guideSlugs: ['how-to-compress-an-image-to-50kb'],
   },
   {
     id: 'developer',
-    slug: 'developer-tools',
-    name: 'Online Developer & Code Tools',
-    shortName: 'Developer',
-    description: 'Format code with Prettier, diff text/JSON, decode JWTs locally, generate UUIDs, hash files, and explain cron.',
-    metaTitle: 'Free Online Developer & Code Tools | PDFKitFree',
-    metaDescription: 'Browser-side Prettier code formatter, diff checker, JWT decoder, UUID generator, streaming file hash, and cron explainer.',
-    tintClass: 'bg-[#E2E8FF] text-[#3730A3]',
-  },
-  {
-    id: 'data',
-    slug: 'data-tools',
-    name: 'Online Data, JSON & CSV Tools',
-    shortName: 'Data',
-    description: 'Format and validate JSON, convert JSON/YAML/XML, filter large CSVs, and convert units or number bases.',
-    metaTitle: 'Free Online Data, JSON & CSV Tools | PDFKitFree',
-    metaDescription: 'Format JSON, convert JSON/YAML/XML, inspect CSV files, and convert units or number bases 100% client-side.',
-    tintClass: 'bg-[#FFF1CC] text-[#B45309]',
+    description:
+      'Format and validate JSON, convert JSON, YAML and XML, view CSV files, format code, compare text, decode JWTs, generate UUIDs and check file hashes.',
+    metaTitle: () => 'Free Developer Tools – JSON, JWT, UUID | PDFKitFree',
+    metaDescription:
+      'Free developer tools: JSON formatter, YAML and XML converter, CSV viewer, code formatter, diff checker, JWT decoder and UUID generator. All in your browser.',
+    guideSlugs: [],
   },
   {
     id: 'text',
-    slug: 'text-tools',
-    name: 'Online Text, Markdown & Writing Tools',
-    shortName: 'Text',
-    description: 'Count words, transform text, edit Markdown, convert HTML to Markdown, export .docx, and build PDF invoices.',
-    metaTitle: 'Free Online Text, Markdown & Writing Tools | PDFKitFree',
-    metaDescription: 'Word counter, Markdown editor, HTML to Markdown, Markdown to Word (.docx), and PDF invoice generator in your browser.',
-    tintClass: 'bg-[#F1E9FF] text-[#6D28D9]',
-  },
-  {
-    id: 'document',
-    slug: 'document-tools',
-    name: 'Office & Document Tools',
-    shortName: 'Documents',
-    description: 'Explore Office-to-PDF converters, NDA workflows, and upcoming dedicated document viewers.',
-    metaTitle: 'Office & Document Tools | PDFKitFree',
-    metaDescription: 'Convert Word, Excel, and PowerPoint files with PDF, generate NDAs, and explore upcoming document utilities.',
-    tintClass: 'bg-[#E0F2FE] text-[#0369A1]',
-  },
-  {
-    id: 'design',
-    slug: 'design-tools',
-    name: 'Design, QR & Diagram Tools',
-    shortName: 'Design',
-    description: 'Generate custom QR codes for links, Wi-Fi, and contacts, with more design utilities coming soon.',
-    metaTitle: 'Design & QR Code Tools | PDFKitFree',
-    metaDescription: 'Create custom QR codes in your browser and explore upcoming SVG and design tools.',
-    tintClass: 'bg-[#FCE7F3] text-[#BE185D]',
-  },
-  {
-    id: 'audio',
-    slug: 'audio-tools',
-    name: 'Online Audio Tools',
-    shortName: 'Audio',
-    description: 'Extract MP3 audio from video files in your browser, with dedicated audio tools coming soon.',
-    metaTitle: 'Online Audio Tools | PDFKitFree',
-    metaDescription: 'Extract MP3 audio from videos locally in your browser.',
-    tintClass: 'bg-[#ECFCCB] text-[#3F6212]',
-  },
-  {
-    id: 'email',
-    slug: 'email-tools',
-    name: 'Email & Message Utilities',
-    shortName: 'Email',
-    description: 'Browser-side email and message inspection tools are scheduled for an upcoming release.',
-    metaTitle: 'Email & Message Utilities | PDFKitFree',
-    metaDescription: 'Upcoming privacy-first browser utilities for email and message inspection.',
-    tintClass: 'bg-[#F1F5F9] text-[#334155]',
+    description:
+      'Count words and characters, write Markdown with a live preview, convert HTML to Markdown, export Markdown to Word and create PDF invoices.',
+    metaTitle: () => 'Free Text Tools – Word Counter, Markdown | PDFKitFree',
+    metaDescription:
+      'Free text tools: word and character counter, Markdown editor, HTML to Markdown, Markdown to Word and a PDF invoice generator. Runs in your browser, free.',
+    guideSlugs: [],
   },
 ];
 
-export const CATEGORY_HUBS: CategoryHubDefinition[] = HUB_CONFIGS.map((hub) => {
-  const primaryToolCount = getPrimaryToolsForCategory(hub.id).length;
+export const CATEGORY_HUBS: CategoryHubDefinition[] = HUB_CONFIGS.map((cfg) => {
+  const category = getNavCategory(cfg.id);
+  const toolCount = getCategoryCount(cfg.id);
   return {
-    ...hub,
-    primaryToolCount,
-    indexable: primaryToolCount >= 3,
+    id: cfg.id,
+    slug: (category.hubHref ?? '/').replace(/^\//, ''),
+    name: category.hubTitle ?? category.label,
+    shortName: category.label,
+    description: cfg.description,
+    metaTitle: cfg.metaTitle(toolCount),
+    metaDescription: cfg.metaDescription,
+    category,
+    indexable: toolCount >= 3,
+    toolCount,
+    sizeRoute: cfg.sizeRoute,
+    guideSlugs: cfg.guideSlugs,
   };
 });
 
@@ -135,10 +108,11 @@ export function getCategoryHubBySlug(slug: string): CategoryHubDefinition | unde
   return CATEGORY_HUBS.find((h) => h.slug === slug);
 }
 
-export function getCategoryHubById(id: PlatformCategoryId): CategoryHubDefinition | undefined {
+export function getCategoryHubById(id: NavCategoryId): CategoryHubDefinition | undefined {
   return CATEGORY_HUBS.find((h) => h.id === id);
 }
 
+/** The four non-PDF hubs that have enough tools to be indexed. */
 export function getIndexableNewCategoryHubs(): CategoryHubDefinition[] {
   return CATEGORY_HUBS.filter((h) => h.id !== 'pdf' && h.indexable);
 }
