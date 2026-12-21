@@ -5,7 +5,7 @@ import PricingClient from './page-client';
 export const metadata: Metadata = {
   title: { absolute: 'Pricing Plans - Free & Pro PDF Tools | PDFKitFree' },
   description:
-    'Transparent pricing for individuals and teams. Use core PDF tools 100% free with client-side privacy, or upgrade to Pro for batch processing and AI document chat.',
+    'Simple pricing for individuals and teams. Core PDF tools are free and run in your browser; upgrade to Pro for batch processing and AI document chat.',
   alternates: {
     canonical: '/pricing',
   },

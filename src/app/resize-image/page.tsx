@@ -5,7 +5,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import { otherImageTools } from '@/lib/image-tool-links';
 
 const PATH = '/resize-image';
-const title = 'Resize Image Online Free: Pixels, Percent, Instagram Sizes | PDFKitFree';
+const title = 'Resize Image Online Free – Pixel & Social Sizes | PDFKitFree';
 const description =
   'Resize a photo to exact pixels, a percentage, or Instagram, YouTube and passport sizes. Works with JPG, PNG, WebP and iPhone HEIC. Free and never uploaded.';
 

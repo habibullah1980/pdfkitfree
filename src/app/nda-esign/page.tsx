@@ -3,16 +3,16 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import NdaEsignClient from './page-client';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Free NDA Template & eSign - Create a Mutual NDA Online | PDFKitFree' },
+  title: { absolute: 'Free NDA Generator & Template – Create, eSign | PDFKitFree' },
   description:
-    'Generate one-way or mutual non-disclosure agreements from editable templates and sign them electronically. Free account required.',
+    'Free NDA generator: create a one-way or mutual NDA from a template and sign it online, or upload an existing NDA to eSign. Free account required.',
   alternates: {
     canonical: '/nda-esign',
   },
   openGraph: {
-    title: 'Free NDA Template & eSign - Create a Mutual NDA Online | PDFKitFree',
+    title: 'Free NDA Generator & Template – Create, eSign | PDFKitFree',
     description:
-      'Create and eSign NDAs online from free templates.',
+      'Create a one-way or mutual NDA from a free template and sign it online.',
     url: `${SITE_CONFIG.url}/nda-esign`,
     type: 'website',
   },

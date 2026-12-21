@@ -15,14 +15,14 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Video Compressor Online Free - Compress MP4, MOV & WebM | PDFKitFree' },
+  title: { absolute: 'Free Video Compressor – Compress MP4 & MOV | PDFKitFree' },
   description:
-    'Free online video compressor with no watermark. Shrink MP4, MOV, WebM and phone videos for email, Discord and WhatsApp. Most videos are compressed right in your browser.',
+    'Free online video compressor with no watermark. Shrink MP4, MOV and WebM videos for email, Discord and WhatsApp. Most videos never leave your browser.',
   alternates: {
     canonical: '/video-compressor',
   },
   openGraph: {
-    title: 'Video Compressor Online Free - Compress MP4, MOV & WebM | PDFKitFree',
+    title: 'Free Video Compressor – Compress MP4 & MOV | PDFKitFree',
     description:
       'Fast, private client-side video compressor. Shrink video size with zero cloud uploads or privacy leaks.',
     url: 'https://www.pdfkitfree.online/video-compressor',
@@ -67,7 +67,7 @@ export default function VideoCompressorPage() {
           </div>
 
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-            Compress Videos <span className="text-brand-600">Fast & Privately</span>
+            Free Online <span className="text-brand-600">Video Compressor</span>
           </h1>
 
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">

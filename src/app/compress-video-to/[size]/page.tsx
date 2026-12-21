@@ -19,7 +19,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const t = findTarget(VIDEO_SIZE_TARGETS, params.size);
   if (!t) return { title: 'Not found' };
   const title = `Compress Video to ${t.label} Online Free (MP4, MOV) | PDFKitFree`;
-  const description = `Shrink a video to under ${t.label} for ${t.useCase}. Free, no watermark, no sign-up. Most videos are compressed right in your browser.`;
+  const description = `Shrink a video to under ${t.label} for ${t.useCase}. Free, no watermark. Most videos stay in your browser.`;
   return {
     title: { absolute: title },
     description,

@@ -5,7 +5,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import { otherImageTools } from '@/lib/image-tool-links';
 
 const PATH = '/qr-code-generator';
-const title = 'Free QR Code Generator: No Sign-up, Never Expires | PDFKitFree';
+const title = 'Free QR Code Generator – No Sign-up, No Expiry | PDFKitFree';
 const description =
   'Make a QR code for a website, Wi-Fi, text, email or phone number. Download PNG or SVG. Free, no sign-up, codes never expire and scans are not tracked.';
 

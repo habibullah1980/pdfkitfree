@@ -444,7 +444,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-to-compress-a-video-for-email',
     title: 'How to Compress a Video for Email, Discord or WhatsApp (Free)',
-    seoTitle: 'How to Compress a Video for Email & Discord Free | PDFKitFree',
+    seoTitle: 'How to Compress a Video for Email & Discord | PDFKitFree',
     excerpt: 'Gmail stops attachments at 25 MB and chat apps have their own limits. Here is how to shrink a phone video to fit, without a watermark or an app.',
     date: '2026-11-27',
     readTime: '4 min read',
@@ -535,7 +535,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-to-create-and-sign-an-nda-online',
     title: 'How to Create and Sign an NDA Online for Free',
-    seoTitle: 'How to Create & Sign an NDA Online Free (Template) | PDFKitFree',
+    seoTitle: 'How to Create & Sign an NDA Online (Free) | PDFKitFree',
     excerpt: 'A non-disclosure agreement protects ideas you share with freelancers, partners or investors. Here is how to create one from a template and sign it online.',
     date: '2026-11-27',
     readTime: '5 min read',

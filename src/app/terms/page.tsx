@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 export const metadata: Metadata = {
   title: { absolute: 'Terms of Service | PDFKitFree' },
   description:
-    'Terms and conditions governing the use of the PDFKitFree online document tools, video compressor, and electronic signature utilities. Learn about document ownership, acceptable use, and service boundaries.',
+    'Terms of use for PDFKitFree document tools, video compressor and eSignature features, covering document ownership, acceptable use and service limits.',
   alternates: {
     canonical: '/terms',
   },
