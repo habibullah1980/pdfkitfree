@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { getFooterColumns } from '../src/lib/footer-links';
+import { buildSitemap } from '../src/lib/sitemap-urls';
+import { M1A_SEO } from '../src/lib/m1a-seo';
+import { getImplementedM1ATools } from '../src/lib/platform-tools';
+
+async function main() {
+  /* Redirects for the merged categories (nav spec 7.2) */
+  const configUrl = pathToFileURL(path.join(process.cwd(), 'next.config.mjs')).href;
+  const config = (await import(configUrl)).default as { redirects: () => Promise<{ source: string; destination: string; permanent: boolean }[]> };
+  const redirects = await config.redirects();
+  const expected: Record<string, string> = {
+    '/audio-tools': '/video-tools',
+    '/design-tools': '/image-tools',
+    '/data-tools': '/developer-tools',
+    '/document-tools': '/text-tools',
+    '/email-tools': '/all-tools',
+  };
+  for (const [source, destination] of Object.entries(expected)) {
+    const r = redirects.find((x) => x.source === source);
+    assert.ok(r, `redirect missing for ${source}`);
+    assert.equal(r.destination, destination, `${source} goes to the wrong page`);
+    assert.equal(r.permanent, true, `${source} must be a 301`);
+    const page = path.join(process.cwd(), 'src', 'app', source.slice(1), 'page.tsx');
+    assert.ok(!fs.existsSync(page), `${source} still has a page, which would shadow the redirect`);
+  }
+
+  /* Footer: no link twice, AI only when enabled, Blog present */
+  for (const ai of [false, true]) {
+    const hrefs = getFooterColumns(ai).flatMap((c) => c.links.map((l) => l.href));
+    assert.equal(new Set(hrefs).size, hrefs.length, `footer has a duplicate link (aiEnabled=${ai})`);
+    assert.equal(hrefs.includes('/ai'), ai, `footer AI link wrong (aiEnabled=${ai})`);
+    assert.ok(hrefs.includes('/blog'), 'footer must link the blog');
+  }
+
+  /* Sitemap matches seo/sitemap-after-launch.xml (SEO acceptance 20) */
+  const fixture = fs.readFileSync(path.join(process.cwd(), 'tests', 'fixtures', 'sitemap-after-launch.xml'), 'utf8');
+  const want = Array.from(fixture.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]).sort();
+  const got = buildSitemap(false).map((e) => e.url).sort();
+  const missing = want.filter((u) => !got.includes(u));
+  const extra = got.filter((u) => !want.includes(u));
+  assert.deepEqual({ missing, extra }, { missing: [], extra: [] }, 'sitemap differs from the expected list');
+  assert.equal(new Set(got).size, got.length, 'sitemap has duplicate URLs');
+  const withAi = buildSitemap(true).map((e) => e.url);
+  assert.ok(withAi.some((u) => u.endsWith('/ai')), '/ai should be in the sitemap when AI is on');
+
+  /* Copy for the 15 new tools (SEO spec B2/B4) */
+  const m1 = getImplementedM1ATools().map((t) => t.slug).sort();
+  assert.deepEqual(Object.keys(M1A_SEO).sort(), m1, 'every new tool needs SEO copy, and nothing else');
+  for (const [slug, seo] of Object.entries(M1A_SEO)) {
+    assert.ok(seo.title.length <= 60, `${slug} title is ${seo.title.length} characters`);
+    assert.ok(seo.title.endsWith('| PDFKitFree'), `${slug} title must end with the brand`);
+    assert.ok(seo.description.length >= 140 && seo.description.length <= 155, `${slug} description is ${seo.description.length} characters`);
+    assert.ok(seo.faqs.length >= 4, `${slug} needs at least 4 FAQs`);
+    assert.ok(seo.faqs.some((f) => f.question === 'Is my data uploaded?'), `${slug} needs the privacy FAQ`);
+    assert.equal(seo.howTo.length, 3, `${slug} needs 3 steps`);
+  }
+
+  console.log('nav-seo-links.test.ts: all checks passed');
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

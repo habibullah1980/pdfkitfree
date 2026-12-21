@@ -51,7 +51,138 @@ export function textItemsToRows(items: PositionedText[]): string[][] {
 
 export function rowsToCsv(rows: string[][]): string {
   const esc = (c: string) => (/[",\n\r]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c);
-  return '﻿' + rows.map((r) => r.map(esc).join(',')).join('\r\n') + '\r\n';
+  return '\uFEFF' + rows.map((r) => r.map(esc).join(',')).join('\r\n') + '\r\n';
+}
+
+function parseCellValue(raw: string): string | number {
+  const trimmed = raw.trim();
+  // H1: Preserve leading-zero IDs (e.g. "00123") and >15-digit numbers as strings
+  if (/^0\d/.test(trimmed)) return raw;
+  if (/^-?\d+(\.\d+)?$/.test(trimmed)) {
+    const digitsOnly = trimmed.replace(/[-.]/g, '');
+    if (digitsOnly.length > 15) return raw;
+    const num = Number(trimmed);
+    if (Number.isFinite(num)) return num;
+  }
+  return raw;
+}
+
+function stripXmlControlChars(value: string): string {
+  return value.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+}
+
+export function sanitizeWorksheetName(name: string): string {
+  const cleaned = stripXmlControlChars(name)
+    .replace(/[\[\]:*?/\\]/g, ' ')
+    .trim()
+    .slice(0, 31);
+  return cleaned || 'PDF Data';
+}
+
+/**
+ * Builds a native .xlsx workbook using lazy-loaded ExcelJS.
+ * Does NOT silently hide ExcelJS failures unless allowZipFallback is explicitly enabled.
+ */
+export async function rowsToXlsxBuffer(
+  rows: string[][],
+  sheetName = 'PDF Data',
+  opts: { allowZipFallback?: boolean } = {}
+): Promise<Uint8Array> {
+  const safeSheet = sanitizeWorksheetName(sheetName);
+  try {
+    const ExcelJS = await import('exceljs');
+    const WorkbookCtor = ExcelJS.Workbook ?? ExcelJS.default?.Workbook;
+    if (!WorkbookCtor) throw new Error('ExcelJS Workbook constructor unavailable');
+    const workbook = new WorkbookCtor();
+    const sheet = workbook.addWorksheet(safeSheet);
+    for (const row of rows) {
+      sheet.addRow(row.map((cell) => parseCellValue(stripXmlControlChars(cell))));
+    }
+    const buf = await workbook.xlsx.writeBuffer();
+    return new Uint8Array(buf as ArrayBuffer);
+  } catch (err) {
+    if (opts.allowZipFallback) {
+      return buildMinimalXlsxWithZip(rows, safeSheet);
+    }
+    throw err instanceof Error ? err : new Error(String(err));
+  }
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function colLetters(index: number): string {
+  let n = index + 1;
+  let out = '';
+  while (n > 0) {
+    const rem = (n - 1) % 26;
+    out = String.fromCharCode(65 + rem) + out;
+    n = Math.floor((n - 1) / 26);
+  }
+  return out;
+}
+
+async function buildMinimalXlsxWithZip(rows: string[][], sheetName: string): Promise<Uint8Array> {
+  const zip = new JSZip();
+  const safeSheet = escapeXml(sheetName.slice(0, 31));
+  const rowXml = rows
+    .map((row, rIdx) => {
+      const cells = row
+        .map((cell, cIdx) => {
+          const ref = `${colLetters(cIdx)}${rIdx + 1}`;
+          const parsed = parseCellValue(cell);
+          if (typeof parsed === 'number') {
+            return `<c r="${ref}"><v>${parsed}</v></c>`;
+          }
+          return `<c r="${ref}" t="inlineStr"><is><t>${escapeXml(String(parsed))}</t></is></c>`;
+        })
+        .join('');
+      return `<row r="${rIdx + 1}">${cells}</row>`;
+    })
+    .join('');
+
+  zip.file(
+    '[Content_Types].xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '</Types>'
+  );
+  zip.file(
+    '_rels/.rels',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '</Relationships>'
+  );
+  zip.file(
+    'xl/workbook.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      `<sheets><sheet name="${safeSheet}" sheetId="1" r:id="rId1"/></sheets></workbook>`
+  );
+  zip.file(
+    'xl/_rels/workbook.xml.rels',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+      '</Relationships>'
+  );
+  zip.file(
+    'xl/worksheets/sheet1.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rowXml}</sheetData></worksheet>`
+  );
+  return zip.generateAsync({ type: 'uint8array' });
 }
 
 /* ------------------------------------------------------------------ */

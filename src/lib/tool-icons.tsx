@@ -45,6 +45,23 @@ import {
   FileSignature,
   Bot,
   MessageSquare,
+  // Video, image, developer and text tools
+  Music,
+  Film,
+  ImagePlus,
+  Maximize2,
+  Minimize2,
+  QrCode,
+  Braces,
+  ArrowLeftRight,
+  Table,
+  Ruler,
+  KeyRound,
+  Fingerprint,
+  Clock,
+  FileCode,
+  Code,
+  Receipt,
   // Fallback
   File,
   LucideIcon,
@@ -340,7 +357,48 @@ export const TOOL_ICON_MAP: Record<string, ToolIconConfig> = {
     bgClass: 'bg-indigo-50 border-indigo-100 group-hover:bg-indigo-100/70',
     label: 'AI PDF Chat icon',
   },
+  'ai-assistant': {
+    icon: Bot,
+    colorClass: 'text-indigo-600',
+    bgClass: 'bg-indigo-50 border-indigo-100 group-hover:bg-indigo-100/70',
+    label: 'AI document assistant icon',
+  },
+
+  // --- VIDEO & AUDIO ---
+  'video-to-mp3': { icon: Music, colorClass: 'text-orange-600', bgClass: 'bg-orange-50 border-orange-100', label: 'Video to MP3 icon' },
+  'video-to-gif': { icon: Film, colorClass: 'text-orange-600', bgClass: 'bg-orange-50 border-orange-100', label: 'Video to GIF icon' },
+
+  // --- IMAGE & QR ---
+  'heic-to-jpg': { icon: ImagePlus, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'HEIC to JPG icon' },
+  'heic-to-png': { icon: Images, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'HEIC to PNG icon' },
+  'resize-image': { icon: Maximize2, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Resize image icon' },
+  'compress-image': { icon: Minimize2, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Compress image icon' },
+  'qr-code-generator': { icon: QrCode, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'QR code generator icon' },
+
+  // --- DEVELOPER & DATA ---
+  'json-toolkit': { icon: Braces, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'JSON formatter icon' },
+  'format-converter': { icon: ArrowLeftRight, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'JSON, YAML and XML converter icon' },
+  'csv-toolkit': { icon: Table, colorClass: 'text-emerald-600', bgClass: 'bg-emerald-50 border-emerald-100', label: 'CSV viewer icon' },
+  'unit-converter': { icon: Ruler, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'Unit converter icon' },
+  'code-formatter': { icon: Code2, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'Code formatter icon' },
+  'diff-toolkit': { icon: GitCompare, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'Diff checker icon' },
+  'jwt-decoder': { icon: KeyRound, colorClass: 'text-amber-600', bgClass: 'bg-amber-50 border-amber-100', label: 'JWT decoder icon' },
+  'uuid-generator': { icon: Fingerprint, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'UUID generator icon' },
+  'file-hash': { icon: Hash, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'File hash checker icon' },
+  'cron-explainer': { icon: Clock, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'Cron explainer icon' },
+
+  // --- TEXT & DOCS ---
+  'text-toolkit': { icon: Type, colorClass: 'text-purple-600', bgClass: 'bg-purple-50 border-purple-100', label: 'Word counter icon' },
+  'markdown-toolkit': { icon: FileCode, colorClass: 'text-purple-600', bgClass: 'bg-purple-50 border-purple-100', label: 'Markdown editor icon' },
+  'html-to-markdown': { icon: Code, colorClass: 'text-purple-600', bgClass: 'bg-purple-50 border-purple-100', label: 'HTML to Markdown icon' },
+  'markdown-to-word': { icon: FileText, colorClass: 'text-blue-700', bgClass: 'bg-blue-50 border-blue-100', label: 'Markdown to Word icon' },
+  'invoice-generator': { icon: Receipt, colorClass: 'text-emerald-600', bgClass: 'bg-emerald-50 border-emerald-100', label: 'Invoice generator icon' },
 };
+
+/** True when a tool id has its own icon (used by the registry tests). */
+export function hasToolIcon(toolIdOrSlug: string): boolean {
+  return Boolean(TOOL_ICON_MAP[toolIdOrSlug?.toLowerCase().trim()]);
+}
 
 const DEFAULT_TOOL_ICON: ToolIconConfig = {
   icon: File,

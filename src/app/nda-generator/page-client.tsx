@@ -232,7 +232,7 @@ export default function NdaSignerPage() {
             <span>Zero Server Transmission: Document remains in browser RAM</span>
           </div>
           <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">
-            Upload & Digitally Sign NDA Document
+            Sign an NDA Online
           </h1>
           <p className="mt-2 text-base text-slate-600">
             Sign non-disclosure agreements, contracts, or consent forms with customized electronic signatures, audit stamps, and complete client-side confidentiality.

@@ -11,14 +11,16 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: { absolute: 'How to Sign a PDF Online Free (eSignature Guide) | PDFKitFree' },
+  title: { absolute: 'How to Sign a PDF Online (eSignature Guide) | PDFKitFree' },
   description:
     'Complete guide to legally binding electronic signatures and browser-based PDF signing. Compliant with ESIGN and UETA standards with 100% client-side privacy.',
   alternates: {
     canonical: '/sign-pdf',
   },
+  // A guide page; the Sign PDF tool at /tools/sign-pdf is the page to rank.
+  robots: { index: false, follow: true },
   openGraph: {
-    title: 'How to Sign a PDF Online Free (eSignature Guide) | PDFKitFree',
+    title: 'How to Sign a PDF Online (eSignature Guide) | PDFKitFree',
     description:
       'Fast, legally binding electronic signatures. 100% private browser-based document signing and legal compliance guide.',
     url: 'https://www.pdfkitfree.online/sign-pdf',
@@ -52,14 +54,14 @@ export default function SignPdfPage() {
               href="/tools/sign-pdf"
               className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-teal-700 transition"
             >
-              <span>Launch Sign PDF Tool</span>
+              <span>Open the Sign PDF tool</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/nda-generator"
+              href="/nda-esign?tab=generate"
               className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-brand-700 transition"
             >
-              <span>Generate & Sign an NDA</span>
+              <span>Create an NDA</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
@@ -175,7 +177,7 @@ export default function SignPdfPage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/nda-generator"
+                href="/nda-esign?tab=generate"
                 className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow hover:bg-teal-700 transition"
               >
                 <span>Go to NDA Generator</span>

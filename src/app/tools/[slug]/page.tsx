@@ -10,7 +10,17 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ToolDispatcher } from '@/components/ToolDispatcher';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
 import { getToolIconConfig } from '@/lib/tool-icons';
-import { getClusterByToolSlug, getSiblingToolsInCluster, TOOL_CLUSTERS } from '@/lib/tool-clusters';
+import { getToolBySlug as getRegistryTool, getToolsByCategory } from '@/lib/platform-tools';
+import { NAV_CATEGORIES, groupAnchor } from '@/lib/nav-categories';
+
+/** H1s that differ from the tool title (SEO spec B3). */
+const H1_OVERRIDES: Record<string, string> = {
+  'compress-pdf': 'Compress PDF – Free PDF Compressor',
+  'merge-pdf': 'Merge PDF Files',
+  'sign-pdf': 'Sign PDF Online',
+};
+
+const PDF_GROUPS = NAV_CATEGORIES.find((c) => c.id === 'pdf')!.groups;
 
 interface ToolPageProps {
   params: {
@@ -61,18 +71,25 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
     .filter((t): t is typeof tool => Boolean(t))
     .slice(0, 4);
   const relatedBlog = seoData.relatedBlogSlug ? getBlogPostBySlug(seoData.relatedBlogSlug) : undefined;
-  const currentCluster = getClusterByToolSlug(tool.slug);
-  const clusterSiblings = getSiblingToolsInCluster(tool.slug);
+  const reg = getRegistryTool(tool.slug);
+  const navLabel = reg?.navLabel ?? tool.title;
+  const h1 = H1_OVERRIDES[tool.slug] ?? tool.title;
+  const groupSiblings = reg
+    ? getToolsByCategory('pdf').filter(
+        (t) => t.group === reg.group && t.slug !== tool.slug && !relatedTools.some((r) => r.slug === t.slug)
+      )
+    : [];
 
   // Schema.org WebApplication structured data
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: `${tool.title} - PDFKitFree`,
+    name: navLabel,
     description: tool.shortDescription,
     url: `https://www.pdfkitfree.online/tools/${tool.slug}`,
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'All modern web browsers',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript. Works in current versions of Chrome, Edge, Firefox and Safari.',
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -114,7 +131,7 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
         <Breadcrumbs
           items={[
             { label: 'PDF Tools', href: '/tools' },
-            { label: tool.title },
+            { label: navLabel },
           ]}
         />
 
@@ -124,7 +141,7 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
             <ToolIcon className={`h-8 w-8 ${toolIcon.colorClass}`} strokeWidth={2} aria-hidden="true" />
           </span>
           <div>
-            <h1 className="text-4xl font-extrabold text-ink sm:text-5xl">{tool.title}</h1>
+            <h1 className="text-4xl font-extrabold text-ink sm:text-5xl">{h1}</h1>
             <p className="mt-2 max-w-3xl text-base text-ink-soft sm:text-lg">{tool.longDescription}</p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-teal-800 shadow-sm">
@@ -275,32 +292,25 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
             )}
 
             {/* Sibling Tools in Same Category Cluster */}
-            {currentCluster && clusterSiblings.length > 0 && (
+            {reg && groupSiblings.length > 0 && (
               <div className="mt-8 pt-8 border-t border-slate-100">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-                  <div>
-                    <h3 className="text-lg font-bold text-ink">
-                      More {currentCluster.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-500">
-                      Explore related browser utilities in this category:
-                    </p>
-                  </div>
+                  <h3 className="text-lg font-bold text-ink">More in {reg.group}</h3>
                   <Link
-                    href={`/tools#${currentCluster.id}`}
+                    href={`/tools#${groupAnchor(reg.group)}`}
                     className="text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline inline-flex items-center gap-1"
                   >
-                    View all in {currentCluster.shortName} &rarr;
+                    See the whole group &rarr;
                   </Link>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {clusterSiblings.map((sib) => (
+                  {groupSiblings.map((sib) => (
                     <Link
                       key={sib.slug}
-                      href={`/tools/${sib.slug}`}
+                      href={sib.href}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-brand-500 hover:bg-white hover:text-brand-600 transition"
                     >
-                      <span>{sib.title}</span>
+                      <span>{sib.navLabel}</span>
                     </Link>
                   ))}
                 </div>
@@ -330,20 +340,20 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
             {/* Category Cluster Jump Links */}
             <div className="mt-8 pt-6 border-t border-slate-100">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-                Browse PDF Categories
+                Browse PDF tools by task
               </p>
               <div className="flex flex-wrap gap-2 text-xs">
-                {TOOL_CLUSTERS.map((c) => (
+                {PDF_GROUPS.map((g) => (
                   <Link
-                    key={c.id}
-                    href={`/tools#${c.id}`}
+                    key={g}
+                    href={`/tools#${groupAnchor(g)}`}
                     className={`rounded-md px-2.5 py-1 font-medium transition ${
-                      c.id === currentCluster?.id
+                      g === reg?.group
                         ? 'bg-brand-50 text-brand-700 font-semibold border border-brand-200'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
-                    {c.name}
+                    {g}
                   </Link>
                 ))}
               </div>

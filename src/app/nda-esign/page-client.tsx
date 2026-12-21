@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import React, { useState, useEffect } from 'react';
 import { AuthGuard } from '@/components/AuthGuard';
 import { NdaUploadWorkspace } from '@/components/NdaUploadWorkspace';
 import { NdaGeneratorWorkspace } from '@/components/NdaGeneratorWorkspace';
@@ -196,51 +195,64 @@ function SigningHistoryTab() {
   );
 }
 
-function NdaESignContent() {
-  const searchParams = useSearchParams();
-  const defaultTab = (searchParams.get('tab') || 'upload') as TabId;
-  const [activeTab, setActiveTab] = useState<TabId>(defaultTab);
+const TABS: { id: TabId; label: string; icon: typeof Upload }[] = [
+  { id: 'generate', label: 'Create an NDA', icon: FileText },
+  { id: 'upload', label: 'Upload & sign an NDA', icon: Upload },
+  { id: 'history', label: 'My signing history', icon: History },
+];
+
+function SignedInNote() {
   const { user } = useAuth();
+  if (!user) return null;
+  return (
+    <div className="mt-3 flex items-center gap-2 text-xs text-teal-900">
+      <UserCheck className="h-4 w-4 text-teal-600" />
+      <span>
+        Signed in as <strong>{user.name}</strong>. Signing records will be saved to your account.
+      </span>
+    </div>
+  );
+}
+
+/**
+ * The heading, intro and tab labels render on the server so search engines see
+ * them; only the workspace below waits for sign-in. ?tab=generate|upload|history
+ * picks the starting tab.
+ */
+export default function NdaESignPage() {
+  const [activeTab, setActiveTab] = useState<TabId>('generate');
+
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    if (tab === 'generate' || tab === 'upload' || tab === 'history') setActiveTab(tab);
+  }, []);
 
   return (
     <div className="py-12 bg-white min-h-screen">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'NDA & eSign' }]} />
 
-        {/* Hero Header */}
         <div className="max-w-4xl mb-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 mb-3">
             <ShieldCheck className="h-4 w-4 text-teal-600" />
-            <span>Zero Server Transmission: Documents Remain in Browser RAM</span>
+            <span>Documents are prepared and signed in your browser</span>
           </div>
 
-          <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">
-            NDA & eSign Hub
-          </h1>
+          <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">Free NDA Generator &amp; eSign</h1>
           <p className="mt-2 text-base text-slate-600">
-            Upload existing NDAs for digital signing, or generate standardized one-way and mutual non-disclosure agreements from editable legal templates.
+            Create a one-way or mutual NDA from a free template, then sign it online. You can also upload an NDA you
+            already have and sign it, and keep a history of every signed document.
           </p>
-
-          {user && (
-            <div className="mt-3 flex items-center gap-2 text-xs text-teal-900">
-              <UserCheck className="h-4 w-4 text-teal-600" />
-              <span>
-                Signed in as <strong>{user.name}</strong>. Signing records will be saved to your account.
-              </span>
-            </div>
-          )}
+          <SignedInNote />
         </div>
 
-        {/* Tab Navigation */}
-        <div className="flex flex-wrap items-center gap-1 border-b border-slate-200 mb-8 overflow-x-auto pb-0">
-          {[
-            { id: 'upload' as TabId, label: 'Upload & Sign NDA', icon: Upload },
-            { id: 'generate' as TabId, label: 'Generate New NDA', icon: FileText },
-            { id: 'history' as TabId, label: 'My Signing History', icon: History },
-          ].map(({ id, label, icon: Icon }) => (
+        <div role="tablist" aria-label="NDA tools" className="flex flex-wrap items-center gap-1 border-b border-slate-200 mb-8 overflow-x-auto pb-0">
+          {TABS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
+              role="tab"
+              aria-selected={activeTab === id}
               onClick={() => setActiveTab(id)}
               className={`inline-flex items-center gap-1.5 rounded-t-lg px-4 py-2.5 text-xs font-semibold transition whitespace-nowrap -mb-px ${
                 activeTab === id
@@ -254,24 +266,15 @@ function NdaESignContent() {
           ))}
         </div>
 
-        {/* Tab Contents */}
-        {activeTab === 'upload' && <NdaUploadWorkspace />}
-        {activeTab === 'generate' && <NdaGeneratorWorkspace />}
-        {activeTab === 'history' && <SigningHistoryTab />}
+        <AuthGuard
+          title="Sign in to use the NDA generator and eSign"
+          description="Signing records are kept in your account, so you need a free account to create, sign and track NDAs."
+        >
+          {activeTab === 'upload' && <NdaUploadWorkspace />}
+          {activeTab === 'generate' && <NdaGeneratorWorkspace />}
+          {activeTab === 'history' && <SigningHistoryTab />}
+        </AuthGuard>
       </div>
     </div>
-  );
-}
-
-export default function NdaESignPage() {
-  return (
-    <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><Loader2 className="h-8 w-8 animate-spin text-brand-600" /></div>}>
-      <AuthGuard
-        title="Sign In Required to Access NDA & eSign Hub"
-        description="To protect document confidentiality and maintain secure signing audit records, you need to be authenticated before accessing the NDA signing and generation tools."
-      >
-        <NdaESignContent />
-      </AuthGuard>
-    </Suspense>
   );
 }

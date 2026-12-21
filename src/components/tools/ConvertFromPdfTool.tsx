@@ -13,7 +13,7 @@ import {
   FileText
 } from 'lucide-react';
 import { openPdfDocument } from '@/lib/pdfjs-client';
-import { buildPptxFromImages, preparePdfA, rowsToCsv, textItemsToRows } from '@/lib/pdf-export-formats';
+import { buildPptxFromImages, preparePdfA, rowsToCsv, rowsToXlsxBuffer, textItemsToRows } from '@/lib/pdf-export-formats';
 
 interface ConvertFromPdfToolProps {
   targetFormat: 'image' | 'word' | 'excel' | 'powerpoint' | 'pdfa';
@@ -26,6 +26,7 @@ export function ConvertFromPdfTool({ targetFormat, imageFormat = 'jpg' }: Conver
   const [extractedPreview, setExtractedPreview] = useState<string | null>(null);
   const [resultNote, setResultNote] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [excelFormat, setExcelFormat] = useState<'xlsx' | 'csv'>('xlsx');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [downloadName, setDownloadName] = useState<string>('converted-output.zip');
@@ -179,10 +180,20 @@ export function ConvertFromPdfTool({ targetFormat, imageFormat = 'jpg' }: Conver
         }
         const csvText = rowsToCsv(allRows);
         setExtractedPreview(csvText.slice(0, 1000));
-        const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        setDownloadUrl(url);
-        setDownloadName(`${base}-data.csv`);
+        if (excelFormat === 'xlsx') {
+          const xlsxBytes = await rowsToXlsxBuffer(allRows, base || 'PDF Data');
+          const blob = new Blob([new Uint8Array(xlsxBytes)], {
+            type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          });
+          const url = URL.createObjectURL(blob);
+          setDownloadUrl(url);
+          setDownloadName(`${base}-data.xlsx`);
+        } else {
+          const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          setDownloadUrl(url);
+          setDownloadName(`${base}-data.csv`);
+        }
       } else if (targetFormat === 'powerpoint') {
         // Render each page to an image and place it on its own slide in a real .pptx file.
         const slides: { png: Uint8Array; widthPt: number; heightPt: number }[] = [];
@@ -222,7 +233,11 @@ export function ConvertFromPdfTool({ targetFormat, imageFormat = 'jpg' }: Conver
       }
     } catch (err: unknown) {
       const error = err as Error;
-      setErrorMessage(`Conversion failed: ${error.message}`);
+      if (targetFormat === 'excel' && excelFormat === 'xlsx') {
+        setErrorMessage(`Excel (.xlsx) export failed (${error.message}). Try switching to CSV (.csv) above and converting again.`);
+      } else {
+        setErrorMessage(`Conversion failed: ${error.message}`);
+      }
     } finally {
       setIsProcessing(false);
     }
@@ -303,6 +318,29 @@ export function ConvertFromPdfTool({ targetFormat, imageFormat = 'jpg' }: Conver
             </div>
           )}
 
+          {targetFormat === 'excel' && (
+            <div className="mb-4 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setExcelFormat('xlsx')}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                  excelFormat === 'xlsx' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Excel (.xlsx)
+              </button>
+              <button
+                type="button"
+                onClick={() => setExcelFormat('csv')}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                  excelFormat === 'csv' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                CSV (.csv)
+              </button>
+            </div>
+          )}
+
           <div className="flex justify-end pt-4 border-t border-slate-100">
             <button
               type="button"
@@ -321,7 +359,7 @@ export function ConvertFromPdfTool({ targetFormat, imageFormat = 'jpg' }: Conver
                   <span>
                     {targetFormat === 'image' && (imageFormat === 'png' ? 'Export as PNG' : 'Export as JPG')}
                     {targetFormat === 'word' && 'Convert to Word (.docx)'}
-                    {targetFormat === 'excel' && 'Convert to Excel (.csv)'}
+                    {targetFormat === 'excel' && (excelFormat === 'xlsx' ? 'Convert to Excel (.xlsx)' : 'Convert to CSV (.csv)')}
                     {targetFormat === 'powerpoint' && 'Convert to PowerPoint (.pptx)'}
                     {targetFormat === 'pdfa' && 'Convert to PDF/A'}
                   </span>

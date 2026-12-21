@@ -72,6 +72,14 @@ export default function AccountSettingsPage() {
   const [billingPortalLoading, setBillingPortalLoading] = useState(false);
 
   const [activeTab, setActiveTab] = useState<'security' | 'privacy' | 'sessions' | 'billing'>('security');
+
+  // Deep links such as /settings?tab=billing (used by the account menu) open that tab.
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    if (tab === 'security' || tab === 'privacy' || tab === 'sessions' || tab === 'billing') {
+      setActiveTab(tab);
+    }
+  }, []);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

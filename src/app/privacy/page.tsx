@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 export const metadata: Metadata = {
   title: { absolute: 'Privacy Policy & Data Protection | PDFKitFree' },
   description:
-    'Comprehensive privacy policy for PDFKitFree. Understand our client-side processing model, Google AdSense & Analytics disclosures, cookie usage, document ownership, and user privacy rights under GDPR and CCPA.',
+    'PDFKitFree privacy policy: in-browser file processing, Google AdSense and Analytics disclosures, cookies, and your privacy rights under GDPR and CCPA.',
   alternates: {
     canonical: '/privacy',
   },

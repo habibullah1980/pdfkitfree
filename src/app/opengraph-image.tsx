@@ -6,5 +6,5 @@ export const size = OG_SIZE;
 export const contentType = 'image/png';
 
 export default function Image() {
-  return ogCard('Every PDF job, done right in your browser.', '38 free tools: merge, compress, sign, convert and OCR.');
+  return ogCard('Every PDF job, done right in your browser.', 'Free PDF, video, image and developer tools. Nothing uploaded.');
 }

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Figtree } from 'next/font/google';
 import './globals.css';
-import { Header } from '@/components/Header';
+import { Header } from '@/components/nav/SiteHeader';
 import { Footer } from '@/components/Footer';
 import { WebsiteChatbot } from '@/components/WebsiteChatbot';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
@@ -9,6 +9,7 @@ import { CookieConsent } from '@/components/CookieConsent';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { THEME_INIT_SCRIPT } from '@/components/ThemeToggle';
+import { isAiEnabled } from '@/lib/ai-enabled';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', weight: ['500', '700', '800'], display: 'swap' });
@@ -78,6 +79,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // Only this flag reaches the browser, never the AI key.
+  const aiEnabled = isAiEnabled();
   return (
     <html lang="en" className={`${figtree.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
@@ -88,9 +91,9 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-white text-ink antialiased font-sans">
         <GoogleAnalytics />
         <AuthProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <Header aiEnabled={aiEnabled} />
+          <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
+          <Footer aiEnabled={aiEnabled} />
           <WebsiteChatbot />
           <CookieConsent />
         </AuthProvider>
