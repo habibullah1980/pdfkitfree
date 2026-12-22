@@ -1,4 +1,5 @@
 import { getRotatedVideoDimensions, pickSupportedVideoMimeType } from '@/lib/phase2-tools';
+import { finalizeRecording } from '@/lib/webm-finalize';
 
 export interface VideoRecordOptions {
   srcUrl: string;
@@ -35,7 +36,48 @@ export function seekVideo(video: HTMLVideoElement, timeSec: number): Promise<voi
   });
 }
 
-export function loadVideoMetadata(srcUrl: string): Promise<{ duration: number; width: number; height: number }> {
+/**
+ * Recordings saved by a browser (screen and webcam captures, for example) often have no stored
+ * length, and report Infinity until the player has been sent to the end.
+ */
+function resolveDuration(video: HTMLVideoElement): Promise<number> {
+  if (Number.isFinite(video.duration)) return Promise.resolve(video.duration);
+  return new Promise((resolve) => {
+    const done = (value: number) => {
+      clearTimeout(timer);
+      video.removeEventListener('durationchange', check);
+      resolve(value);
+    };
+    const check = () => {
+      if (Number.isFinite(video.duration)) done(video.duration);
+    };
+    const timer = setTimeout(() => done(0), 10000);
+    video.addEventListener('durationchange', check);
+    video.currentTime = Number.MAX_SAFE_INTEGER;
+  });
+}
+
+/** Whether the loaded video has sound, or null when this browser gives no way to tell. */
+function detectAudioTrack(video: HTMLVideoElement): boolean | null {
+  const v = video as HTMLVideoElement & {
+    audioTracks?: { length: number };
+    mozHasAudio?: boolean;
+    captureStream?: () => MediaStream;
+  };
+  if (v.audioTracks) return v.audioTracks.length > 0;
+  if (typeof v.mozHasAudio === 'boolean') return v.mozHasAudio;
+  if (typeof v.captureStream === 'function') {
+    const stream = v.captureStream();
+    const hasAudio = stream.getAudioTracks().length > 0;
+    stream.getTracks().forEach((t) => t.stop());
+    return hasAudio;
+  }
+  return null;
+}
+
+export function loadVideoMetadata(
+  srcUrl: string
+): Promise<{ duration: number; width: number; height: number; hasAudio: boolean | null }> {
   return new Promise((resolve, reject) => {
     const v = document.createElement('video');
     v.preload = 'metadata';
@@ -47,11 +89,14 @@ export function loadVideoMetadata(srcUrl: string): Promise<{ duration: number; w
       v.removeAttribute('src');
       v.load();
     };
-    v.onloadedmetadata = () => {
+    v.onloadedmetadata = async () => {
+      const hasAudio = detectAudioTrack(v);
+      const duration = await resolveDuration(v);
       const res = {
-        duration: Number.isFinite(v.duration) ? v.duration : 0,
+        duration,
         width: v.videoWidth || 0,
         height: v.videoHeight || 0,
+        hasAudio,
       };
       cleanup();
       if (res.width <= 0 || res.height <= 0 || res.duration <= 0) {
@@ -77,11 +122,13 @@ export async function recordVideoClip(opts: VideoRecordOptions): Promise<VideoRe
     throw new Error('MediaRecorder is not supported in this browser.');
   }
   const rotation = opts.rotationDeg ?? 0;
+  // Web Audio always produces a track, so a silent source would gain an empty one.
+  const includeAudio = opts.includeAudio && (await loadVideoMetadata(opts.srcUrl)).hasAudio !== false;
   const video = document.createElement('video');
   video.preload = 'auto';
   video.playsInline = true;
   video.crossOrigin = 'anonymous';
-  video.muted = !opts.includeAudio;
+  video.muted = !includeAudio;
   video.src = opts.srcUrl;
 
   await new Promise<void>((resolve, reject) => {
@@ -114,7 +161,7 @@ export async function recordVideoClip(opts: VideoRecordOptions): Promise<VideoRe
   let audioCtx: AudioContext | null = null;
   let audioTrackCount = 0;
 
-  if (opts.includeAudio) {
+  if (includeAudio) {
     try {
       const AC =
         window.AudioContext ||
@@ -203,10 +250,11 @@ export async function recordVideoClip(opts: VideoRecordOptions): Promise<VideoRe
       );
     }
 
-    recorder.onstop = () => {
+    recorder.onstop = async () => {
       cleanup();
       if (opts.signal?.aborted) return;
-      const blob = new Blob(chunks, { type: mimeType });
+      const recording = new Blob(chunks, { type: mimeType });
+      const blob = await finalizeRecording(recording).catch(() => recording);
       opts.onProgress?.(100);
       resolve({
         blob,

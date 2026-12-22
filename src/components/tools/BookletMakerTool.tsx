@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Upload, BookOpen, Download, AlertCircle, CheckCircle, Loader2 } from 'lucide-react';
+import { countFormFields } from '@/lib/pdf-page-geometry';
 import { computeBookletPairs, createBookletPdf, validatePdfFileSelection } from '@/lib/pdf-phase1';
 
 const SHEET_PRESETS: Record<string, { label: string; wPt: number; hPt: number }> = {
@@ -14,6 +15,7 @@ const SHEET_PRESETS: Record<string, { label: string; wPt: number; hPt: number }>
 export function BookletMakerTool() {
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
+  const [fieldCount, setFieldCount] = useState(0);
   const [preset, setPreset] = useState('letter');
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -49,6 +51,7 @@ export function BookletMakerTool() {
       const doc = await PDFDocument.load(buf, { ignoreEncryption: true });
       setFile(selected);
       setPageCount(doc.getPageCount());
+      setFieldCount(countFormFields(doc));
       setDownloadName(selected.name.replace(/\.pdf$/i, '') + '-booklet.pdf');
     } catch {
       setErrorMessage('Failed to parse PDF document.');
@@ -67,8 +70,8 @@ export function BookletMakerTool() {
       const out = await createBookletPdf(buf, wPt, hPt);
       const blob = new Blob([out as BlobPart], { type: 'application/pdf' });
       setDownloadUrl(URL.createObjectURL(blob));
-    } catch {
-      setErrorMessage('Failed to generate booklet PDF.');
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : 'Failed to generate booklet PDF.');
     } finally {
       setIsProcessing(false);
     }
@@ -136,6 +139,20 @@ export function BookletMakerTool() {
               </p>
             </div>
           </div>
+
+          {fieldCount > 0 && (
+            <div
+              role="status"
+              className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>
+                <strong>This PDF has {fieldCount === 1 ? '1 form field' : `${fieldCount} form fields`}.</strong> The booklet
+                will show what is filled in now, but the fields can no longer be edited. Fill in the form first, and keep
+                your original PDF.
+              </span>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-3">
             <button

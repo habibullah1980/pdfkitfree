@@ -93,7 +93,9 @@ async function run() {
   const resizedDoc = await PDFDocument.load(resizedBytes);
   assert.equal(resizedDoc.getPageCount(), 3);
   assert.ok(Math.abs(resizedDoc.getPage(0).getWidth() - 595.28) < 0.5);
-  assert.ok(Math.abs(resizedDoc.getPage(1).getHeight() - 841.89) < 0.5);
+  // Page 2 keeps its 90 degree rotation, so its height on screen is the stored width
+  assert.equal(resizedDoc.getPage(1).getRotation().angle, 90);
+  assert.ok(Math.abs(resizedDoc.getPage(1).getWidth() - 841.89) < 0.5);
 
   // 6. Blank page detection helper + removal
   assert.equal(computeNonWhiteRatio(new Uint8ClampedArray([255, 255, 255, 255])), 0);

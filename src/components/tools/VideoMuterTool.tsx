@@ -3,10 +3,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Upload, VolumeX, Download, AlertCircle, CheckCircle, Loader2 } from 'lucide-react';
 import { baseName, formatBytes } from '@/lib/image-decode';
+import { MAX_CLIP_SEC, exceedsClipLimit } from '@/lib/phase2-tools';
 import { loadVideoMetadata, recordVideoClip } from '@/lib/video-browser';
 
 const MAX_BYTES = 500 * 1024 * 1024;
-const MAX_DURATION_SEC = 120;
 
 export function VideoMuterTool() {
   const [file, setFile] = useState<File | null>(null);
@@ -60,9 +60,9 @@ export function VideoMuterTool() {
     const url = URL.createObjectURL(selected);
     try {
       const meta = await loadVideoMetadata(url);
-      if (meta.duration > MAX_DURATION_SEC) {
+      if (exceedsClipLimit(meta.duration)) {
         URL.revokeObjectURL(url);
-        setErrorMessage(`Video duration (${meta.duration.toFixed(1)}s) exceeds the ${MAX_DURATION_SEC}s browser limit.`);
+        setErrorMessage(`Video duration (${meta.duration.toFixed(1)}s) exceeds the ${MAX_CLIP_SEC}s browser limit.`);
         return;
       }
       setFile(selected);

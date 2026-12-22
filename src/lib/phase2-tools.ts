@@ -109,11 +109,18 @@ export async function buildImageScanPdf(
 /* Group C & D: Video validation, rotation & timestamp helpers        */
 /* ------------------------------------------------------------------ */
 
+export const MAX_CLIP_SEC = 120;
+
+/** Recording runs in real time, so a clip exported at the limit comes out a few frames over it. */
+export function exceedsClipLimit(durationSec: number): boolean {
+  return durationSec > MAX_CLIP_SEC + 1;
+}
+
 export function validateTrimRange(
   startSec: number,
   endSec: number,
   durationSec: number,
-  maxClipSec = 120
+  maxClipSec = MAX_CLIP_SEC
 ): { valid: boolean; error?: string; clipDuration: number } {
   if (!Number.isFinite(durationSec) || durationSec <= 0) {
     return { valid: false, error: 'Video duration is unavailable.', clipDuration: 0 };
@@ -121,7 +128,7 @@ export function validateTrimRange(
   if (!Number.isFinite(startSec) || !Number.isFinite(endSec)) {
     return { valid: false, error: 'Start and end times must be valid numbers.', clipDuration: 0 };
   }
-  if (startSec < 0 || endSec > durationSec + 0.05) {
+  if (startSec < 0 || endSec > durationSec + 0.051) {
     return { valid: false, error: 'Trim range must stay within the video duration.', clipDuration: 0 };
   }
   const clipDuration = endSec - startSec;

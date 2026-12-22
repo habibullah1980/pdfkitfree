@@ -14,6 +14,12 @@ import {
   type PDFPage,
   type PDFEmbeddedPage,
 } from 'pdf-lib';
+import {
+  flattenFormFields,
+  getPageRotation,
+  getVisibleBox,
+  resizePagesInPlace,
+} from '@/lib/pdf-page-geometry';
 
 /* ------------------------------------------------------------------ */
 /* Shared Upload Validation (100 MB browser memory cap)               */
@@ -279,22 +285,17 @@ function drawEmbeddedPageInBox(
   boxX: number,
   boxY: number,
   boxW: number,
-  boxH: number,
-  fitMode: PageFitMode = 'fit'
+  boxH: number
 ) {
-  const { width: rawW, height: rawH } = srcPage.getSize();
-  const rot = ((srcPage.getRotation().angle % 360) + 360) % 360;
+  const { width: rawW, height: rawH } = embedded;
+  const rot = getPageRotation(srcPage);
   const swapped = rot === 90 || rot === 270;
   const visW = swapped ? rawH : rawW;
   const visH = swapped ? rawW : rawH;
 
-  let drawVisW = boxW;
-  let drawVisH = boxH;
-  if (fitMode === 'fit') {
-    const scale = Math.min(boxW / visW, boxH / visH);
-    drawVisW = visW * scale;
-    drawVisH = visH * scale;
-  }
+  const scale = Math.min(boxW / visW, boxH / visH);
+  const drawVisW = visW * scale;
+  const drawVisH = visH * scale;
 
   const destX = boxX + (boxW - drawVisW) / 2;
   const destY = boxY + (boxH - drawVisH) / 2;
@@ -336,19 +337,8 @@ export async function resizePdfPages(
   if (srcDoc.isEncrypted) {
     throw new Error('This PDF is password-protected. Please unlock it first using Unlock PDF.');
   }
-  const outDoc = await PDFDocument.create();
-  const srcPages = srcDoc.getPages();
-
-  for (const srcPage of srcPages) {
-    const outPage = outDoc.addPage([targetWidthPt, targetHeightPt]);
-    if (!srcPage.node.Contents()) {
-      continue;
-    }
-    const embedded = await outDoc.embedPage(srcPage);
-    drawEmbeddedPageInBox(outPage, embedded, srcPage, 0, 0, targetWidthPt, targetHeightPt, fitMode);
-  }
-
-  return outDoc.save();
+  await resizePagesInPlace(srcDoc, targetWidthPt, targetHeightPt, fitMode);
+  return srcDoc.save();
 }
 
 /** Returns the fraction of pixels in an RGBA buffer that are darker than whiteThreshold. */
@@ -519,6 +509,7 @@ export async function createBookletPdf(
   if (srcDoc.isEncrypted) {
     throw new Error('This PDF is password-protected. Please unlock it first using Unlock PDF.');
   }
+  await flattenFormFields(srcDoc);
   const srcPages = srcDoc.getPages();
   const pairs = computeBookletPairs(srcPages.length);
   const outDoc = await PDFDocument.create();
@@ -532,8 +523,9 @@ export async function createBookletPdf(
     if (pageIndex === null) return;
     const srcPage = srcPages[pageIndex];
     if (!srcPage || !srcPage.node.Contents()) return;
-    const embedded = await outDoc.embedPage(srcPage);
-    drawEmbeddedPageInBox(outPage, embedded, srcPage, offsetX, 0, halfW, sheetHeightPt, 'fit');
+    // Embedding only the visible box keeps cropped content hidden.
+    const embedded = await outDoc.embedPage(srcPage, getVisibleBox(srcPage));
+    drawEmbeddedPageInBox(outPage, embedded, srcPage, offsetX, 0, halfW, sheetHeightPt);
   };
 
   for (const [leftIdx, rightIdx] of pairs) {
