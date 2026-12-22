@@ -62,6 +62,14 @@ import {
   FileCode,
   Code,
   Receipt,
+  BookOpen,
+  Contrast,
+  FileMinus,
+  Paperclip,
+  Tags,
+  Camera,
+  VolumeX,
+  FilePlus2,
   // Fallback
   File,
   LucideIcon,
@@ -393,6 +401,26 @@ export const TOOL_ICON_MAP: Record<string, ToolIconConfig> = {
   'html-to-markdown': { icon: Code, colorClass: 'text-purple-600', bgClass: 'bg-purple-50 border-purple-100', label: 'HTML to Markdown icon' },
   'markdown-to-word': { icon: FileText, colorClass: 'text-blue-700', bgClass: 'bg-blue-50 border-blue-100', label: 'Markdown to Word icon' },
   'invoice-generator': { icon: Receipt, colorClass: 'text-emerald-600', bgClass: 'bg-emerald-50 border-emerald-100', label: 'Invoice generator icon' },
+
+  // --- PHASE 1 NEW PDF TOOLS ---
+  'edit-pdf-metadata': { icon: Tags, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'Edit PDF metadata icon' },
+  'inspect-pdf': { icon: FileSearch, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'PDF inspector icon' },
+  'grayscale-pdf': { icon: Contrast, colorClass: 'text-slate-700', bgClass: 'bg-slate-100 border-slate-200', label: 'Grayscale PDF icon' },
+  'resize-pdf-pages': { icon: Maximize2, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'Resize PDF pages icon' },
+  'remove-blank-pages': { icon: FileMinus, colorClass: 'text-rose-600', bgClass: 'bg-rose-50 border-rose-100', label: 'Remove blank pages icon' },
+  'bates-numbering-pdf': { icon: Hash, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'Bates numbering icon' },
+  'pdf-booklet': { icon: BookOpen, colorClass: 'text-brand-600', bgClass: 'bg-brand-50 border-brand-100', label: 'PDF booklet maker icon' },
+  'extract-pdf-attachments': { icon: Paperclip, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Extract PDF attachments icon' },
+
+  // --- PHASE 2 IMAGE & VIDEO TOOLS ---
+  'jpg-to-webp': { icon: ImagePlus, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'JPG to WebP icon' },
+  'png-to-webp': { icon: ImagePlus, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'PNG to WebP icon' },
+  'image-converter': { icon: ArrowLeftRight, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Image format converter icon' },
+  'image-to-pdf': { icon: FilePlus2, colorClass: 'text-brand-600', bgClass: 'bg-brand-50 border-brand-100', label: 'Image to PDF scanner icon' },
+  'video-trimmer': { icon: Scissors, colorClass: 'text-orange-600', bgClass: 'bg-orange-50 border-orange-100', label: 'Video trimmer icon' },
+  'video-muter': { icon: VolumeX, colorClass: 'text-orange-600', bgClass: 'bg-orange-50 border-orange-100', label: 'Video muter icon' },
+  'video-rotator': { icon: RotateCw, colorClass: 'text-orange-600', bgClass: 'bg-orange-50 border-orange-100', label: 'Video rotator icon' },
+  'video-frame-extractor': { icon: Camera, colorClass: 'text-orange-600', bgClass: 'bg-orange-50 border-orange-100', label: 'Video frame extractor icon' },
 };
 
 /** True when a tool id has its own icon (used by the registry tests). */

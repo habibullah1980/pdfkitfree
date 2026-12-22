@@ -17,6 +17,8 @@ import {
   Server,
   Info
 } from 'lucide-react';
+import { loadVideoMetadata } from '@/lib/video-browser';
+import { finalizeRecording } from '@/lib/webm-finalize';
 
 type CompressionPreset = 'small' | 'balanced' | 'high';
 type ResolutionPreset = 'original' | '1080p' | '720p' | '480p' | '360p';
@@ -419,11 +421,19 @@ export function VideoCompressorTool({ targetBytes, targetLabel }: VideoCompresso
         vid.onerror = () => reject(new Error('Failed to load video into browser sandbox.'));
       });
 
+      // Web Audio always produces a track, so a muted video would gain an empty one.
+      const hasAudio = await loadVideoMetadata(videoUrl).then(
+        (m) => m.hasAudio !== false,
+        () => true
+      );
+
       const canvasStream = canvas.captureStream(30);
 
       try {
         const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (audioDestRef.current) {
+        if (!hasAudio) {
+          // Video only
+        } else if (audioDestRef.current) {
           // A media element can only be wired to Web Audio once, so retries reuse the first route.
           const reused = audioDestRef.current.stream.getAudioTracks();
           if (reused.length > 0) canvasStream.addTrack(reused[0]);
@@ -482,7 +492,7 @@ export function VideoCompressorTool({ targetBytes, targetLabel }: VideoCompresso
             return;
           }
           const blob = new Blob(recordedChunks, { type: selectedMime });
-          resolve(blob);
+          finalizeRecording(blob).then(resolve, () => resolve(blob));
         };
         recorder.onerror = (e) => reject(e);
       });

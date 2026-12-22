@@ -1896,6 +1896,352 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
     relatedToolSlugs: ['nda-generator', 'nda-esign', 'validate-signature', 'protect-pdf'],
     relatedBlogSlug: 'electronic-signature-legality-guide',
   },
+
+  // PHASE 1 NEW PDF TOOLS
+  'edit-pdf-metadata': {
+    introParagraph:
+      'PDFKitFree PDF Metadata Editor lets you view, update, or completely strip hidden PDF document properties—including Title, Author, Subject, Keywords, Creator, Producer, and timestamps—entirely inside your browser.',
+    howToSteps: [
+      { title: 'Upload Your PDF', description: 'Select or drop a PDF file to load its existing Info dictionary properties locally.' },
+      { title: 'Edit or Strip Fields', description: 'Update Title, Author, Subject, Keywords, or dates—or click "Strip all metadata" to clear every field.' },
+      { title: 'Save & Download', description: 'Click "Save Updated PDF" to generate and download your cleaned document.' },
+    ],
+    useCases: [
+      { title: 'Sanitizing Shared Documents', description: 'Remove internal author names, software versions, and creation timestamps before publishing reports.' },
+      { title: 'SEO & Archive Organization', description: 'Set accurate Titles, Authors, and Keywords on downloadable whitepapers and manuals.' },
+      { title: 'Compliance Hygiene', description: 'Verify and clear hidden document properties without uploading confidential files to third-party servers.' },
+    ],
+    faqs: [
+      { question: 'Does "Strip all metadata" remove dates too?', answer: 'Yes. It clears Title, Author, Subject, Keywords, Creator, Producer, CreationDate, and ModDate from the PDF Info dictionary.' },
+      { question: 'Are my files uploaded to a server?', answer: 'No. All metadata inspection and editing runs locally in your browser using pdf-lib.' },
+      { question: 'Does editing metadata alter page content?', answer: 'No. Page text, vector graphics, and layout remain untouched.' },
+    ],
+    relatedToolSlugs: ['inspect-pdf', 'protect-pdf', 'redact-pdf', 'flatten-pdf'],
+    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+  },
+
+  'inspect-pdf': {
+    introParagraph:
+      'PDFKitFree PDF Inspector analyzes the internal structure of any PDF locally in your browser—reporting PDF header version, page dimensions in points/millimeters/inches, rotation, embedded fonts, form fields, attachments, and outlines.',
+    howToSteps: [
+      { title: 'Select a PDF File', description: 'Drop or upload a PDF document to inspect its structure in memory.' },
+      { title: 'Review Structure Report', description: 'Check PDF version, indirect object count, embedded fonts, and per-page dimensions and rotation.' },
+      { title: 'Export JSON Report', description: 'Download the full structural inspection as a structured JSON file if needed.' },
+    ],
+    useCases: [
+      { title: 'Print & Prepress Checks', description: 'Verify exact page dimensions in mm/inches and check whether pages are portrait, landscape, or rotated.' },
+      { title: 'Font & Form Auditing', description: 'Confirm which fonts are referenced and whether interactive AcroForm fields or attachments exist.' },
+      { title: 'Technical Debugging', description: 'Inspect PDF object counts and metadata dictionaries without installing desktop software.' },
+    ],
+    faqs: [
+      { question: 'Can I export the inspection results?', answer: 'Yes. Click "Download JSON Report" to save the complete page and document structure summary.' },
+      { question: 'Does PDF Inspector work on encrypted PDFs?', answer: 'It detects and reports encryption status; unlock password-protected PDFs first for full content inspection.' },
+      { question: 'Is any file data sent externally?', answer: 'No. Inspection happens 100% locally in your browser.' },
+    ],
+    relatedToolSlugs: ['edit-pdf-metadata', 'validate-signature', 'extract-pdf-attachments', 'compare-pdf'],
+    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+  },
+
+  'grayscale-pdf': {
+    introParagraph:
+      'PDFKitFree Grayscale PDF converts full-color PDF pages into crisp black-and-white monochrome pages locally in your browser using Rec. 709 luminance while preserving original page dimensions.',
+    howToSteps: [
+      { title: 'Upload Color PDF', description: 'Drop or select the PDF document you want to convert to grayscale.' },
+      { title: 'Choose Render Quality', description: 'Pick Compact (108 DPI), Standard (144 DPI), or High (216 DPI) output quality.' },
+      { title: 'Convert & Download', description: 'Click "Convert to Grayscale" and download your monochrome PDF.' },
+    ],
+    useCases: [
+      { title: 'Saving Color Printer Ink', description: 'Prepare color slide decks and reports for black-and-white laser printing.' },
+      { title: 'Archival & Scanning Consistency', description: 'Standardize mixed color and monochrome pages into uniform grayscale.' },
+      { title: 'Reducing Color Complexity', description: 'Flatten colorful graphics into clean grayscale pages for faxing or submission.' },
+    ],
+    faqs: [
+      { question: 'Does Grayscale PDF preserve selectable vector text?', answer: 'Pages are rasterized to grayscale images and re-assembled at original page dimensions, so text becomes part of the grayscale image.' },
+      { question: 'Which DPI setting should I choose?', answer: 'Standard (144 DPI) balances clarity and file size; choose High (216 DPI) for fine text or diagrams.' },
+      { question: 'Are my documents uploaded?', answer: 'No. Rendering and grayscale conversion happen entirely on your device.' },
+    ],
+    relatedToolSlugs: ['compress-pdf', 'resize-pdf-pages', 'ocr-pdf', 'flatten-pdf'],
+    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+  },
+
+  'resize-pdf-pages': {
+    introParagraph:
+      'PDFKitFree Resize PDF Pages standardizes PDF page dimensions to A4, US Letter, US Legal, A3, A5, or custom millimeter, inch, or point sizes while keeping vector content sharp.',
+    howToSteps: [
+      { title: 'Upload Your PDF', description: 'Select a PDF document with single or mixed page sizes.' },
+      { title: 'Choose Size & Scaling', description: 'Pick a preset (A4, Letter, Legal, A3, A5) or custom dimensions, orientation, and Fit or Stretch mode.' },
+      { title: 'Resize & Download', description: 'Click "Resize PDF Pages" and save your standardized PDF.' },
+    ],
+    useCases: [
+      { title: 'Standardizing Mixed Scans', description: 'Normalize documents combining US Letter, A4, and receipt-sized pages into uniform A4 or Letter.' },
+      { title: 'Print Preparation', description: 'Scale oversized drawings or slides cleanly onto A4 or Letter sheets without clipping.' },
+      { title: 'Custom Form Factors', description: 'Set exact custom dimensions in mm, inches, or points for specialized printing.' },
+    ],
+    faqs: [
+      { question: 'What is the difference between Fit and Stretch?', answer: 'Fit scales pages proportionally and centers them on the target sheet; Stretch fills the exact target width and height.' },
+      { question: 'Does resizing keep rotated pages upright?', answer: 'Yes. Source page rotation (0°, 90°, 180°, 270°) is honored during scaling.' },
+      { question: 'Is vector text preserved?', answer: 'Yes. Pages are embedded as PDF XObjects rather than rasterized.' },
+    ],
+    relatedToolSlugs: ['crop-pdf', 'pdf-booklet', 'rotate-pdf', 'organize-pdf'],
+    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+  },
+
+  'remove-blank-pages': {
+    introParagraph:
+      'PDFKitFree Remove Blank PDF Pages automatically scans every page for empty text and non-white ink coverage, lets you review and toggle detected blank pages, and removes them cleanly in your browser.',
+    howToSteps: [
+      { title: 'Scan Your PDF', description: 'Upload a PDF to analyze text content and ink coverage on every page.' },
+      { title: 'Adjust Sensitivity & Review', description: 'Switch between Strict, Balanced, or Aggressive thresholds and click any page badge to override selection.' },
+      { title: 'Remove & Download', description: 'Click "Remove Blank Page(s)" and download the cleaned PDF.' },
+    ],
+    useCases: [
+      { title: 'Cleaning Duplex Scans', description: 'Automatically strip blank reverse sides produced by double-sided office scanners.' },
+      { title: 'Tidying Exported Reports', description: 'Remove accidental trailing or separator blank pages before sharing.' },
+      { title: 'Batch Scan Cleanup', description: 'Inspect ink percentage per page so faint-mark pages are not deleted by mistake.' },
+    ],
+    faqs: [
+      { question: 'How does blank detection work?', answer: 'Each page is checked for selectable text and rendered at low resolution to measure non-white pixel percentage.' },
+      { question: 'Can I keep a page that was flagged as blank?', answer: 'Yes. Click any page badge in the scan summary to toggle Keep vs. Remove before exporting.' },
+      { question: 'Does this re-compress the remaining pages?', answer: 'No. Remaining pages are copied directly with pdf-lib without quality loss.' },
+    ],
+    relatedToolSlugs: ['remove-pages', 'organize-pdf', 'ocr-pdf', 'split-pdf'],
+    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+  },
+
+  'bates-numbering-pdf': {
+    introParagraph:
+      'PDFKitFree Bates Numbering PDF stamps sequential legal and discovery identifiers (such as CONF-000001) across every page of your PDF with customizable prefix, suffix, padding, position, font size, and color.',
+    howToSteps: [
+      { title: 'Upload Legal or Case PDF', description: 'Select the PDF document you want to Bates-stamp.' },
+      { title: 'Configure Bates Format', description: 'Set Prefix, Start Number, Zero-Pad Digits, optional Suffix, Position, font size, and color.' },
+      { title: 'Apply & Download', description: 'Verify the live first-page preview, click "Apply Bates Numbering", and download.' },
+    ],
+    useCases: [
+      { title: 'Legal Discovery & Exhibits', description: 'Apply consistent case prefixes and 6-digit sequential numbering to court exhibits.' },
+      { title: 'Compliance & Audit Trails', description: 'Number multi-page regulatory filings and vendor packets for unambiguous page references.' },
+      { title: 'Confidential Document Tracking', description: 'Stamp recipient or matter codes directly onto every page locally.' },
+    ],
+    faqs: [
+      { question: 'Can I start numbering from a number other than 1?', answer: 'Yes. Set any non-negative Start Number to continue numbering across multi-document productions.' },
+      { question: 'Where can Bates numbers be placed?', answer: 'Choose Top or Bottom with Left, Center, or Right alignment.' },
+      { question: 'Are legal documents kept private?', answer: 'Yes. Stamping runs 100% locally in your browser with zero uploads.' },
+    ],
+    relatedToolSlugs: ['add-page-numbers', 'add-watermark', 'redact-pdf', 'protect-pdf'],
+    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+  },
+
+  'pdf-booklet': {
+    introParagraph:
+      'PDFKitFree PDF Booklet Maker imposes PDF pages 2-up in saddle-stitch order onto landscape sheets (US Letter, A4, or A3) so you can print double-sided and fold them into a booklet.',
+    howToSteps: [
+      { title: 'Upload Source PDF', description: 'Select the PDF you want to arrange into a printable booklet.' },
+      { title: 'Choose Print Sheet Size', description: 'Pick US Letter Landscape, A4 Landscape, or A3 Landscape.' },
+      { title: 'Create & Print Booklet', description: 'Click "Create Booklet PDF", download, and print double-sided (flip on short edge).' },
+    ],
+    useCases: [
+      { title: 'Event Programs & Zines', description: 'Turn multi-page PDFs into folded half-letter or A5 booklets on standard office printers.' },
+      { title: 'Training Handouts & Manuals', description: 'Impose guides into compact saddle-stitch booklets with automatic blank-page padding.' },
+      { title: 'Church & Community Newsletters', description: 'Prepare print-ready 2-up sheets without desktop publishing software.' },
+    ],
+    faqs: [
+      { question: 'What happens if my PDF page count is not a multiple of 4?', answer: 'Booklet Maker automatically pads the imposition to the next multiple of 4 with blank half-sheets.' },
+      { question: 'Which duplex printer setting should I use?', answer: 'Print double-sided with "Flip on Short Edge" so back-side pages align right-side up.' },
+      { question: 'Are rotated pages supported?', answer: 'Yes. Source page rotation is respected when placing pages into each half-sheet.' },
+    ],
+    relatedToolSlugs: ['resize-pdf-pages', 'organize-pdf', 'add-page-numbers', 'merge-pdf'],
+    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+  },
+
+  'extract-pdf-attachments': {
+    introParagraph:
+      'PDFKitFree PDF Attachment Extractor inspects PDF portfolios, `/EmbeddedFiles` name trees, and `/FileAttachment` page annotations locally in your browser so you can save individual files or download all attachments as a ZIP.',
+    howToSteps: [
+      { title: 'Upload PDF Document', description: 'Drop or select a PDF that contains embedded files or attachment annotations.' },
+      { title: 'Review Extracted Files', description: 'View each attachment filename, size, and description found in the PDF.' },
+      { title: 'Download Files or ZIP', description: 'Download attachments individually or click "Download All as ZIP" when multiple files exist.' },
+    ],
+    useCases: [
+      { title: 'Extracting PDF Portfolio Files', description: 'Pull spreadsheets, XML invoices (e.g., ZUGFeRD/Factur-X), or source files out of container PDFs.' },
+      { title: 'Reviewing Annotated Attachments', description: 'Recover files pinned to specific pages via PDF FileAttachment annotations.' },
+      { title: 'Safe Local Inspection', description: 'Sanitizes extracted filenames against path traversal without uploading attachments.' },
+    ],
+    faqs: [
+      { question: 'Which types of PDF attachments are supported?', answer: 'Both document-level EmbeddedFiles name trees and page-level FileAttachment annotations are extracted.' },
+      { question: 'Can I download all attachments at once?', answer: 'Yes. When 2 or more attachments are found, a "Download All as ZIP" button is generated.' },
+      { question: 'Are extracted filenames sanitized?', answer: 'Yes. Directory traversal segments and unsafe characters are stripped automatically.' },
+    ],
+    relatedToolSlugs: ['inspect-pdf', 'extract-images', 'extract-text', 'edit-pdf-metadata'],
+    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+  },
+
+  // PHASE 2 IMAGE & VIDEO TOOLS
+  'jpg-to-webp': {
+    introParagraph:
+      'PDFKitFree JPG to WebP Converter transforms JPG and JPEG photos into lightweight WebP images directly in your browser with adjustable output quality and instant size comparison.',
+    howToSteps: [
+      { title: 'Upload JPG Image', description: 'Drop or select a .jpg or .jpeg photo (up to 50 MB).' },
+      { title: 'Adjust WebP Quality', description: 'Use the quality slider (10%–100%, default 85%) to balance file size and detail.' },
+      { title: 'Convert & Download', description: 'Click "Convert to WebP" and download your smaller .webp file.' },
+    ],
+    useCases: [
+      { title: 'Faster Website Images', description: 'Convert hero banners and product photos from JPEG to WebP to improve page load speed.' },
+      { title: 'Email & CMS Uploads', description: 'Shrink large camera JPEGs before uploading to blogs or content platforms.' },
+      { title: 'Private Photo Conversion', description: 'Process personal or client photos locally without sending them to remote servers.' },
+    ],
+    faqs: [
+      { question: 'Does converting JPG to WebP reduce file size?', answer: 'Yes. WebP typically produces 25%–50% smaller files than JPEG at comparable visual quality.' },
+      { question: 'What happens if my browser does not support WebP encoding?', answer: 'The tool checks the encoded Blob MIME type and alerts you clearly instead of saving a mislabeled file.' },
+      { question: 'Are my photos uploaded?', answer: 'No. Decoding and WebP encoding run locally via HTML5 Canvas.' },
+    ],
+    relatedToolSlugs: ['png-to-webp', 'image-converter', 'image-to-pdf', 'jpg-to-pdf'],
+  },
+
+  'png-to-webp': {
+    introParagraph:
+      'PDFKitFree PNG to WebP Converter converts PNG screenshots, logos, and graphics into compact WebP files locally in your browser while preserving full alpha transparency.',
+    howToSteps: [
+      { title: 'Upload PNG Image', description: 'Drop or select a .png file (up to 50 MB) from your device.' },
+      { title: 'Set Output Quality', description: 'Choose your desired WebP quality level from 10% to 100%.' },
+      { title: 'Convert & Download', description: 'Click "Convert to WebP" and download your transparent .webp image.' },
+    ],
+    useCases: [
+      { title: 'Web Logos & UI Assets', description: 'Convert transparent PNG icons and illustrations to WebP without losing transparent backgrounds.' },
+      { title: 'Smaller Screenshots', description: 'Compress large desktop or mobile PNG screenshots into lightweight WebP files.' },
+      { title: 'Client-Side Design Workflow', description: 'Convert unreleased brand assets privately in your browser.' },
+    ],
+    faqs: [
+      { question: 'Does PNG to WebP keep transparent backgrounds?', answer: 'Yes. Unlike JPG, WebP supports full alpha transparency and preserves transparent PNG regions.' },
+      { question: 'Is there any watermark or sign-up?', answer: 'No. Conversion is free, instant, and watermark-free.' },
+      { question: 'Are PNGs sent to any server?', answer: 'No. Everything runs in your browser memory.' },
+    ],
+    relatedToolSlugs: ['jpg-to-webp', 'image-converter', 'image-to-pdf', 'png-to-pdf'],
+  },
+
+  'image-converter': {
+    introParagraph:
+      'PDFKitFree Image Format Converter detects your uploaded image format (JPG, PNG, WebP, GIF, BMP, AVIF, or HEIC) and converts it cleanly to JPG, PNG, or WebP in your browser.',
+    howToSteps: [
+      { title: 'Upload Any Supported Image', description: 'Drop a JPG, PNG, WebP, GIF, BMP, AVIF, or HEIC/HEIF file.' },
+      { title: 'Select Output Format', description: 'Pick an available target format (JPG, PNG, or WebP) and adjust quality when applicable.' },
+      { title: 'Convert & Download', description: 'Click Convert and download your newly encoded image.' },
+    ],
+    useCases: [
+      { title: 'Cross-Platform Compatibility', description: 'Turn WebP, AVIF, or iPhone HEIC images into universal JPG or PNG files.' },
+      { title: 'Web Optimization', description: 'Convert legacy BMP, PNG, or JPG assets into modern WebP.' },
+      { title: 'Transparency-Safe Exports', description: 'Keep alpha transparency with PNG/WebP, or flatten cleanly onto white when exporting JPG.' },
+    ],
+    faqs: [
+      { question: 'What happens to transparency when converting to JPG?', answer: 'JPG does not support alpha transparency, so transparent areas are filled with a clean white background.' },
+      { question: 'Which input formats are supported?', answer: 'JPG, PNG, WebP, GIF, BMP, AVIF, and HEIC/HEIF (decoded locally in your browser).' },
+      { question: 'Are images uploaded?', answer: 'No. All decoding and re-encoding stays on your device.' },
+    ],
+    relatedToolSlugs: ['jpg-to-webp', 'png-to-webp', 'image-to-pdf', 'jpg-to-pdf'],
+  },
+
+  'image-to-pdf': {
+    introParagraph:
+      'PDFKitFree Image to PDF Scanner combines multiple photos, receipts, or scanned pages into one organized PDF with drag-free page reordering, A4/Letter/Legal/Auto sizing, orientation, and margin controls.',
+    howToSteps: [
+      { title: 'Add One or More Images', description: 'Upload JPG, PNG, WebP, GIF, BMP, AVIF, or HEIC images.' },
+      { title: 'Reorder & Configure Layout', description: 'Use Move Up/Down buttons to order pages and choose Page Size, Orientation, and Margin.' },
+      { title: 'Create & Download PDF', description: 'Click "Create PDF" and download your combined document.' },
+    ],
+    useCases: [
+      { title: 'Multi-Page Phone Scans', description: 'Assemble photographed receipts, IDs, or handwritten notes into a single A4 or Letter PDF.' },
+      { title: 'Client Deliverables', description: 'Package design mockups or photo proofs with consistent margins and page sizes.' },
+      { title: 'Private Document Scanning', description: 'Build PDFs from sensitive documents locally without cloud upload.' },
+    ],
+    faqs: [
+      { question: 'Can I reorder images before creating the PDF?', answer: 'Yes. Use the Up and Down buttons on each queued image to set the exact page sequence.' },
+      { question: 'What does Auto page size do?', answer: 'Auto sizes each PDF page to match the image dimensions plus your chosen margin.' },
+      { question: 'Are my photos uploaded?', answer: 'No. PDF assembly runs locally in your browser via pdf-lib.' },
+    ],
+    relatedToolSlugs: ['jpg-to-pdf', 'png-to-pdf', 'image-converter', 'resize-pdf-pages'],
+  },
+
+  'video-trimmer': {
+    introParagraph:
+      'PDFKitFree Video Trimmer lets you cut a clip from MP4, WebM, or MOV videos by selecting exact start and end timestamps directly in your browser using Canvas and MediaRecorder.',
+    howToSteps: [
+      { title: 'Upload Video', description: 'Select or drop a browser-playable video file (MP4, WebM, or MOV, up to 500 MB).' },
+      { title: 'Set Start & End Times', description: 'Preview the video and enter start and end timestamps (up to 120 seconds per clip).' },
+      { title: 'Trim & Download', description: 'Click "Trim & Export Video" and download the exported clip.' },
+    ],
+    useCases: [
+      { title: 'Shortening Screen Recordings', description: 'Cut dead air from the start or end of product demos and bug reports.' },
+      { title: 'Sharing Highlights', description: 'Extract a focused clip for messaging or social sharing without desktop video editors.' },
+      { title: 'Private Video Editing', description: 'Trim internal or personal recordings locally with zero server upload.' },
+    ],
+    faqs: [
+      { question: 'What format does Video Trimmer export?', answer: 'It exports in your browser-native MediaRecorder format (WebM or MP4 depending on browser support).' },
+      { question: 'Why is trimming capped at 120 seconds?', answer: 'MediaRecorder encodes at real-time playback speed in memory, so capping clips keeps browser memory and wait times predictable.' },
+      { question: 'What if my video codec is unsupported?', answer: 'If your browser cannot decode the video codec (such as some HEVC files), an explicit error message is shown.' },
+    ],
+    relatedToolSlugs: ['video-muter', 'video-rotator', 'video-frame-extractor'],
+  },
+
+  'video-muter': {
+    introParagraph:
+      'PDFKitFree Video Muter removes the audio track completely from MP4, WebM, and MOV videos locally in your browser—attaching zero audio tracks to the exported video stream.',
+    howToSteps: [
+      { title: 'Upload Video', description: 'Select a browser-playable video file (up to 500 MB and 120 seconds).' },
+      { title: 'Remove Audio Track', description: 'Click "Remove Audio Track" to re-encode the video stream with zero audio tracks.' },
+      { title: 'Download Muted Video', description: 'Verify the "0 audio tracks in output" confirmation and download your silent video.' },
+    ],
+    useCases: [
+      { title: 'Silencing Background Noise', description: 'Strip distracting wind, office chatter, or microphone hum from screen recordings and phone clips.' },
+      { title: 'Privacy-Safe Screen Shares', description: 'Ensure no accidental voice or call audio remains in shared product demos.' },
+      { title: 'Quick Silent Loops', description: 'Prepare silent video clips for presentations or web embeds.' },
+    ],
+    faqs: [
+      { question: 'Does Video Muter actually remove the audio track?', answer: 'Yes. Only the Canvas video track is passed to MediaRecorder, resulting in 0 audio tracks in the output.' },
+      { question: 'Are my videos uploaded to a server?', answer: 'No. All processing happens locally in your browser.' },
+      { question: 'Which output container is used?', answer: 'Your browser’s supported MediaRecorder format (typically WebM or MP4).' },
+    ],
+    relatedToolSlugs: ['video-trimmer', 'video-rotator', 'video-frame-extractor'],
+  },
+
+  'video-rotator': {
+    introParagraph:
+      'PDFKitFree Video Rotator fixes sideways or upside-down videos by rotating them 90°, 180°, or 270° clockwise with a live orientation preview and local browser export.',
+    howToSteps: [
+      { title: 'Upload Video', description: 'Drop or select a browser-playable MP4, WebM, or MOV file (up to 500 MB / 120s).' },
+      { title: 'Select Rotation Angle', description: 'Choose 90°, 180°, or 270° clockwise and check the live rotated video preview.' },
+      { title: 'Rotate & Export', description: 'Click "Rotate & Export" to render rotated frames and download the corrected video.' },
+    ],
+    useCases: [
+      { title: 'Fixing Sideways Phone Videos', description: 'Rotate vertical or horizontal clips recorded with locked orientation.' },
+      { title: 'Correcting Upside-Down Footage', description: 'Flip mounted camera recordings 180° directly in the browser.' },
+      { title: 'Private Local Processing', description: 'Fix personal or internal videos without uploading large files.' },
+    ],
+    faqs: [
+      { question: 'Does 90° or 270° rotation swap video width and height?', answer: 'Yes. Output dimensions automatically swap (for example, 1920×1080 becomes 1080×1920) so nothing is cropped.' },
+      { question: 'Is the rotation baked into the exported video?', answer: 'Yes. Frames are drawn rotated onto the export canvas so all players display the corrected orientation.' },
+      { question: 'Are files sent to a server?', answer: 'No. Rotation runs locally in your browser.' },
+    ],
+    relatedToolSlugs: ['video-trimmer', 'video-muter', 'video-frame-extractor'],
+  },
+
+  'video-frame-extractor': {
+    introParagraph:
+      'PDFKitFree Video Frame Extractor captures crisp PNG or JPG still frames at any exact video timestamp—or extracts multiple evenly-spaced frames at once with a one-click ZIP download.',
+    howToSteps: [
+      { title: 'Upload Video', description: 'Select an MP4, WebM, or MOV video file to load locally.' },
+      { title: 'Pick Timestamp or Batch Count', description: 'Scrub the video or enter a timestamp in seconds, and choose PNG (lossless) or JPG.' },
+      { title: 'Extract & Save', description: 'Extract a single frame or 5/10/15 evenly-spaced frames and download individually or as a ZIP.' },
+    ],
+    useCases: [
+      { title: 'Capturing Video Thumbnails', description: 'Grab full-resolution PNG stills from product demos or tutorials.' },
+      { title: 'Storyboard & QA Inspection', description: 'Extract 5, 10, or 15 evenly-spaced frames into a ZIP archive for review.' },
+      { title: 'Zero-Upload Frame Capture', description: 'Capture stills from confidential recordings locally in your browser.' },
+    ],
+    faqs: [
+      { question: 'What image formats can I export?', answer: 'Choose between lossless PNG or compact JPG for extracted frames.' },
+      { question: 'Can I extract multiple frames at once?', answer: 'Yes. Extract 5, 10, or 15 evenly-spaced frames and download them all in one ZIP file.' },
+      { question: 'Are video frames uploaded anywhere?', answer: 'No. Frame seeking and canvas capture happen entirely on your device.' },
+    ],
+    relatedToolSlugs: ['video-trimmer', 'video-muter', 'video-rotator'],
+  },
 };
 
 /**

@@ -16,6 +16,21 @@ import { OcrPdfTool } from './tools/OcrPdfTool';
 import { RedactPdfTool } from '@/components/tools/RedactPdfTool';
 import { OtherPdfTool } from '@/components/tools/OtherPdfTool';
 import { NdaUploadWorkspace } from '@/components/NdaUploadWorkspace';
+import { MetadataEditorTool } from '@/components/tools/MetadataEditorTool';
+import { InspectPdfTool } from '@/components/tools/InspectPdfTool';
+import { GrayscalePdfTool } from '@/components/tools/GrayscalePdfTool';
+import { ResizePdfPagesTool } from '@/components/tools/ResizePdfPagesTool';
+import { RemoveBlankPagesTool } from '@/components/tools/RemoveBlankPagesTool';
+import { BatesNumberingTool } from '@/components/tools/BatesNumberingTool';
+import { BookletMakerTool } from '@/components/tools/BookletMakerTool';
+import { ExtractAttachmentsTool } from '@/components/tools/ExtractAttachmentsTool';
+import { WebpConverterTool } from '@/components/tools/WebpConverterTool';
+import { ImageConverterTool } from '@/components/tools/ImageConverterTool';
+import { ImageToPdfScannerTool } from '@/components/tools/ImageToPdfScannerTool';
+import { VideoTrimmerTool } from '@/components/tools/VideoTrimmerTool';
+import { VideoMuterTool } from '@/components/tools/VideoMuterTool';
+import { VideoRotatorTool } from '@/components/tools/VideoRotatorTool';
+import { VideoFrameExtractorTool } from '@/components/tools/VideoFrameExtractorTool';
 
 interface ToolDispatcherProps {
   tool: ToolDefinition;
@@ -49,8 +64,9 @@ export function ToolDispatcher({ tool }: ToolDispatcherProps) {
 
     // Convert to PDF
     case 'jpg-to-pdf':
+      return <ImageToPdfScannerTool mode="jpg" />;
     case 'png-to-pdf':
-      return <ConvertToPdfTool sourceType="image" />;
+      return <ImageToPdfScannerTool mode="png" />;
     case 'word-to-pdf':
       return <ConvertToPdfTool sourceType="word" />;
     case 'excel-to-pdf':
@@ -118,6 +134,42 @@ export function ToolDispatcher({ tool }: ToolDispatcherProps) {
           description="Upload any PDF contract, agreement, or document to preview, place custom signatures, dates, or initials."
         />
       );
+
+    // Phase 1 PDF Tools
+    case 'edit-pdf-metadata':
+      return <MetadataEditorTool />;
+    case 'inspect-pdf':
+      return <InspectPdfTool />;
+    case 'grayscale-pdf':
+      return <GrayscalePdfTool />;
+    case 'resize-pdf-pages':
+      return <ResizePdfPagesTool />;
+    case 'remove-blank-pages':
+      return <RemoveBlankPagesTool />;
+    case 'bates-numbering-pdf':
+      return <BatesNumberingTool />;
+    case 'pdf-booklet':
+      return <BookletMakerTool />;
+    case 'extract-pdf-attachments':
+      return <ExtractAttachmentsTool />;
+
+    // Phase 2 Image & Video Tools
+    case 'jpg-to-webp':
+      return <WebpConverterTool sourceFormat="jpg" />;
+    case 'png-to-webp':
+      return <WebpConverterTool sourceFormat="png" />;
+    case 'image-converter':
+      return <ImageConverterTool />;
+    case 'image-to-pdf':
+      return <ImageToPdfScannerTool />;
+    case 'video-trimmer':
+      return <VideoTrimmerTool />;
+    case 'video-muter':
+      return <VideoMuterTool />;
+    case 'video-rotator':
+      return <VideoRotatorTool />;
+    case 'video-frame-extractor':
+      return <VideoFrameExtractorTool />;
 
     default:
       return <MergePdfTool />;
