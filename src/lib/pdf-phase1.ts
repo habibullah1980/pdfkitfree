@@ -6,6 +6,7 @@ import {
   PDFString,
   PDFHexString,
   PDFRawStream,
+  PDFRef,
   StandardFonts,
   rgb,
   degrees,
@@ -54,70 +55,93 @@ export interface PdfMetadataFields {
   modificationDate: string;
 }
 
+const METADATA_INFO_KEYS: Record<keyof PdfMetadataFields, string> = {
+  title: 'Title',
+  author: 'Author',
+  subject: 'Subject',
+  keywords: 'Keywords',
+  creator: 'Creator',
+  producer: 'Producer',
+  creationDate: 'CreationDate',
+  modificationDate: 'ModDate',
+};
+
+function readMetadataFields(doc: PDFDocument): PdfMetadataFields {
+  const cDate = doc.getCreationDate();
+  const mDate = doc.getModificationDate();
+  return {
+    title: doc.getTitle() ?? '',
+    author: doc.getAuthor() ?? '',
+    subject: doc.getSubject() ?? '',
+    keywords: doc.getKeywords() ?? '',
+    creator: doc.getCreator() ?? '',
+    producer: doc.getProducer() ?? '',
+    creationDate: cDate ? cDate.toISOString().slice(0, 16) : '',
+    modificationDate: mDate ? mDate.toISOString().slice(0, 16) : '',
+  };
+}
+
 export async function readPdfMetadata(bytes: ArrayBuffer | Uint8Array): Promise<{
   pageCount: number;
   metadata: PdfMetadataFields;
 }> {
   const doc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
-  const cDate = doc.getCreationDate();
-  const mDate = doc.getModificationDate();
-  return {
-    pageCount: doc.getPageCount(),
-    metadata: {
-      title: doc.getTitle() ?? '',
-      author: doc.getAuthor() ?? '',
-      subject: doc.getSubject() ?? '',
-      keywords: doc.getKeywords() ?? '',
-      creator: doc.getCreator() ?? '',
-      producer: doc.getProducer() ?? '',
-      creationDate: cDate ? cDate.toISOString().slice(0, 16) : '',
-      modificationDate: mDate ? mDate.toISOString().slice(0, 16) : '',
-    },
-  };
+  return { pageCount: doc.getPageCount(), metadata: readMetadataFields(doc) };
 }
 
+/** Removes every XMP block (document, pages, images) and the stream it points to. */
+function removeAllXmp(doc: PDFDocument) {
+  const key = PDFName.of('Metadata');
+  for (const [, obj] of doc.context.enumerateIndirectObjects()) {
+    const dict = obj instanceof PDFDict ? obj : obj instanceof PDFRawStream ? obj.dict : null;
+    const target = dict?.get(key);
+    if (!dict || !target) continue;
+    dict.delete(key);
+    if (target instanceof PDFRef) doc.context.delete(target);
+  }
+}
+
+/**
+ * Writes only the fields that differ from the file, so untouched values stay exactly as they were.
+ * With `stripAll`, first removes every document property, custom ones and XMP included.
+ */
 export async function updatePdfMetadata(
   bytes: ArrayBuffer | Uint8Array,
-  fields: PdfMetadataFields
+  fields: PdfMetadataFields,
+  { stripAll = false }: { stripAll?: boolean } = {}
 ): Promise<Uint8Array> {
   const doc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
   if (doc.isEncrypted) {
     throw new Error('This PDF is password-protected. Please unlock it first using Unlock PDF.');
   }
   const infoDict = (doc as unknown as { getInfoDict: () => PDFDict }).getInfoDict();
-  if (fields.title) doc.setTitle(fields.title);
-  else infoDict.delete(PDFName.of('Title'));
-
-  if (fields.author) doc.setAuthor(fields.author);
-  else infoDict.delete(PDFName.of('Author'));
-
-  if (fields.subject) doc.setSubject(fields.subject);
-  else infoDict.delete(PDFName.of('Subject'));
-
-  const kw = fields.keywords
-    .split(',')
-    .map((k) => k.trim())
-    .filter(Boolean);
-  if (kw.length > 0) doc.setKeywords(kw);
-  else infoDict.delete(PDFName.of('Keywords'));
-
-  if (fields.creator) doc.setCreator(fields.creator);
-  else infoDict.delete(PDFName.of('Creator'));
-
-  if (fields.producer) doc.setProducer(fields.producer);
-  else infoDict.delete(PDFName.of('Producer'));
-
-  if (fields.creationDate) {
-    const d = new Date(fields.creationDate);
-    if (!Number.isNaN(d.getTime())) doc.setCreationDate(d);
-  } else {
-    infoDict.delete(PDFName.of('CreationDate'));
+  if (stripAll) {
+    for (const key of infoDict.keys()) infoDict.delete(key);
+    removeAllXmp(doc);
   }
-  if (fields.modificationDate) {
-    const d = new Date(fields.modificationDate);
-    if (!Number.isNaN(d.getTime())) doc.setModificationDate(d);
-  } else {
-    infoDict.delete(PDFName.of('ModDate'));
+
+  const current = readMetadataFields(doc);
+  const changed = (Object.keys(METADATA_INFO_KEYS) as Array<keyof PdfMetadataFields>).filter(
+    (field) => fields[field] !== current[field]
+  );
+  for (const field of changed) {
+    const key = PDFName.of(METADATA_INFO_KEYS[field]);
+    const value = fields[field];
+    if (!value) {
+      infoDict.delete(key);
+    } else if (field === 'creationDate' || field === 'modificationDate') {
+      // The form shows UTC. Without the Z, the browser would read the value as local time.
+      const date = new Date(`${value}Z`);
+      if (!Number.isNaN(date.getTime())) infoDict.set(key, PDFString.fromDate(date));
+    } else {
+      infoDict.set(key, PDFHexString.fromText(value));
+    }
+  }
+  // Many readers prefer XMP over these fields, so an old XMP block would hide the edits.
+  if (changed.length > 0) {
+    const xmp = doc.catalog.get(PDFName.of('Metadata'));
+    doc.catalog.delete(PDFName.of('Metadata'));
+    if (xmp instanceof PDFRef) doc.context.delete(xmp);
   }
   return doc.save();
 }
@@ -393,6 +417,42 @@ export function formatBatesStamp(indexOffset: number, opts: BatesOptions): strin
   return `${opts.prefix}${padded}${opts.suffix}`;
 }
 
+/**
+ * Where to draw a one-line stamp so that it reads upright in the chosen corner of the page
+ * as people see it: inside the crop box, and following the page rotation.
+ */
+export function getStampPlacement(
+  page: PDFPage,
+  textWidth: number,
+  fontSize: number,
+  position: BatesPosition,
+  margin: number
+): { x: number; y: number; angle: number } {
+  const media = page.getMediaBox();
+  const crop = page.getCropBox();
+  const left = Math.max(media.x, crop.x);
+  const bottom = Math.max(media.y, crop.y);
+  const boxW = Math.min(media.x + media.width, crop.x + crop.width) - left;
+  const boxH = Math.min(media.y + media.height, crop.y + crop.height) - bottom;
+  const angle = ((page.getRotation().angle % 360) + 360) % 360;
+  const sideways = angle === 90 || angle === 270;
+  const viewW = sideways ? boxH : boxW;
+  const viewH = sideways ? boxW : boxH;
+
+  // Position on the page as displayed, from its lower-left corner.
+  let vx = viewW - margin - textWidth;
+  if (position.endsWith('left')) vx = margin;
+  else if (position.endsWith('center')) vx = (viewW - textWidth) / 2;
+  vx = Math.max(4, vx);
+  const vy = Math.max(4, position.startsWith('top') ? viewH - margin - fontSize : margin);
+
+  // Back to the unrotated page coordinates that PDF drawing uses.
+  if (angle === 90) return { x: left + boxW - vy, y: bottom + vx, angle };
+  if (angle === 180) return { x: left + boxW - vx, y: bottom + boxH - vy, angle };
+  if (angle === 270) return { x: left + vy, y: bottom + boxH - vx, angle };
+  return { x: left + vx, y: bottom + vy, angle };
+}
+
 export async function applyBatesNumbering(
   bytes: ArrayBuffer | Uint8Array,
   opts: BatesOptions
@@ -417,18 +477,13 @@ export async function applyBatesNumbering(
 
   pages.forEach((page, i) => {
     const text = formatBatesStamp(i, opts);
-    const { width, height } = page.getSize();
     const textWidth = font.widthOfTextAtSize(text, fontSize);
-
-    let x = width - margin - textWidth;
-    if (opts.position.endsWith('left')) x = margin;
-    else if (opts.position.endsWith('center')) x = (width - textWidth) / 2;
-
-    const y = opts.position.startsWith('top') ? height - margin - fontSize : margin;
+    const { x, y, angle } = getStampPlacement(page, textWidth, fontSize, opts.position, margin);
 
     page.drawText(text, {
-      x: Math.max(4, x),
-      y: Math.max(4, y),
+      x,
+      y,
+      rotate: degrees(angle),
       size: fontSize,
       font,
       color: rgb(r, g, b),
@@ -513,8 +568,7 @@ export function sanitizeAttachmentFilename(raw: string, fallback = 'attachment.b
 function extractFilespec(
   filespec: PDFDict,
   fallbackName: string,
-  out: ExtractedPdfAttachment[],
-  seen: Set<string>
+  out: ExtractedPdfAttachment[]
 ) {
   const uf = decodePdfText(filespec.lookup(PDFName.of('UF')));
   const f = decodePdfText(filespec.lookup(PDFName.of('F')));
@@ -527,9 +581,10 @@ function extractFilespec(
   if (!(streamObj instanceof PDFRawStream)) return;
 
   const decoded = decodePDFRawStream(streamObj).decode();
-  const dedupeKey = `${name}::${decoded.byteLength}`;
-  if (seen.has(dedupeKey)) return;
-  seen.add(dedupeKey);
+  // The same file can be listed twice, but files that only share a name and size are different.
+  const isSameFile = (a: ExtractedPdfAttachment) =>
+    a.name === name && a.sizeBytes === decoded.byteLength && a.data.every((byte, i) => byte === decoded[i]);
+  if (out.some(isSameFile)) return;
 
   out.push({
     name,
@@ -541,8 +596,7 @@ function extractFilespec(
 
 function walkNameTree(
   node: PDFDict,
-  out: ExtractedPdfAttachment[],
-  seen: Set<string>
+  out: ExtractedPdfAttachment[]
 ) {
   const namesArr = node.lookup(PDFName.of('Names'));
   if (namesArr instanceof PDFArray) {
@@ -550,7 +604,7 @@ function walkNameTree(
       const label = decodePdfText(namesArr.lookup(i));
       const val = namesArr.lookup(i + 1);
       if (val instanceof PDFDict) {
-        extractFilespec(val, label || `attachment-${out.length + 1}.bin`, out, seen);
+        extractFilespec(val, label || `attachment-${out.length + 1}.bin`, out);
       }
     }
   }
@@ -559,9 +613,21 @@ function walkNameTree(
     for (let i = 0; i < kids.size(); i++) {
       const kid = kids.lookup(i);
       if (kid instanceof PDFDict) {
-        walkNameTree(kid, out, seen);
+        walkNameTree(kid, out);
       }
     }
+  }
+}
+
+/** Renames repeats to "name (2).ext", so that no file replaces another when saved or zipped. */
+function numberRepeatedNames(files: ExtractedPdfAttachment[]) {
+  const used = new Set<string>();
+  for (const file of files) {
+    const [, stem, ext] = file.name.match(/^(.+?)(\.[^.]*)?$/) ?? ['', file.name, ''];
+    let name = file.name;
+    for (let n = 2; used.has(name.toLowerCase()); n++) name = `${stem} (${n})${ext ?? ''}`;
+    used.add(name.toLowerCase());
+    file.name = name;
   }
 }
 
@@ -570,14 +636,13 @@ export async function extractPdfAttachments(
 ): Promise<ExtractedPdfAttachment[]> {
   const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
   const results: ExtractedPdfAttachment[] = [];
-  const seen = new Set<string>();
 
   // 1. Document-level /Names -> /EmbeddedFiles
   const namesDict = doc.catalog.lookup(PDFName.of('Names'));
   if (namesDict instanceof PDFDict) {
     const embeddedFiles = namesDict.lookup(PDFName.of('EmbeddedFiles'));
     if (embeddedFiles instanceof PDFDict) {
-      walkNameTree(embeddedFiles, results, seen);
+      walkNameTree(embeddedFiles, results);
     }
   }
 
@@ -591,10 +656,11 @@ export async function extractPdfAttachments(
       if (annot.lookup(PDFName.of('Subtype')) !== PDFName.of('FileAttachment')) continue;
       const fs = annot.lookup(PDFName.of('FS'));
       if (fs instanceof PDFDict) {
-        extractFilespec(fs, `attachment-${results.length + 1}.bin`, results, seen);
+        extractFilespec(fs, `attachment-${results.length + 1}.bin`, results);
       }
     }
   }
 
+  numberRepeatedNames(results);
   return results;
 }

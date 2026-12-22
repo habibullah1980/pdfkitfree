@@ -19,6 +19,7 @@ export function MetadataEditorTool() {
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [fields, setFields] = useState<PdfMetadataFields>(EMPTY_META);
+  const [stripAll, setStripAll] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
@@ -54,6 +55,7 @@ export function MetadataEditorTool() {
       setFile(selected);
       setPageCount(info.pageCount);
       setFields(info.metadata);
+      setStripAll(false);
       setDownloadName(selected.name.replace(/\.pdf$/i, '') + '-metadata.pdf');
     } catch {
       setErrorMessage('Failed to read PDF metadata. The file may be corrupted or encrypted.');
@@ -62,6 +64,7 @@ export function MetadataEditorTool() {
 
   const handleClearAll = () => {
     setFields(EMPTY_META);
+    setStripAll(true);
     setDownloadUrl(null);
   };
 
@@ -71,7 +74,7 @@ export function MetadataEditorTool() {
     setErrorMessage(null);
     try {
       const buf = await file.arrayBuffer();
-      const out = await updatePdfMetadata(buf, fields);
+      const out = await updatePdfMetadata(buf, fields, { stripAll });
       const blob = new Blob([out as BlobPart], { type: 'application/pdf' });
       setDownloadUrl(URL.createObjectURL(blob));
     } catch {

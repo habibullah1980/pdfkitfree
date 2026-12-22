@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { buildSync } from 'esbuild';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createCRC32, createMD5, createSHA256, createSHA512 } from 'hash-wasm';
@@ -190,18 +191,13 @@ async function run() {
   const tmpDir = fs.mkdtempSync(path.join(process.cwd(), '.tmp-m1a-test-'));
   try {
     const mdBundle = path.join(tmpDir, 'md-bundle.cjs');
-    execFileSync(
-      process.execPath,
-      [
-        path.resolve(process.cwd(), 'node_modules/esbuild/bin/esbuild'),
-        path.resolve(process.cwd(), 'src/lib/m1a/markdown.ts'),
-        '--bundle',
-        '--platform=node',
-        '--format=cjs',
-        `--outfile=${mdBundle}`,
-      ],
-      { env: childEnv }
-    );
+    buildSync({
+      entryPoints: [path.resolve(process.cwd(), 'src/lib/m1a/markdown.ts')],
+      bundle: true,
+      platform: 'node',
+      format: 'cjs',
+      outfile: mdBundle,
+    });
     const mdRes = execFileSync(
       process.execPath,
       [
@@ -218,21 +214,14 @@ async function run() {
 
     // 8. Real rowsToXlsxBuffer + ExcelJS round-trip + fail-without-fallback check
     const xlsxBundle = path.join(tmpDir, 'xlsx-bundle.cjs');
-    execFileSync(
-      process.execPath,
-      [
-        path.resolve(process.cwd(), 'node_modules/esbuild/bin/esbuild'),
-        path.resolve(process.cwd(), 'src/lib/pdf-export-formats.ts'),
-        '--bundle',
-        '--platform=node',
-        '--format=cjs',
-        '--external:exceljs',
-        '--external:jszip',
-        '--external:pdf-lib',
-        `--outfile=${xlsxBundle}`,
-      ],
-      { env: childEnv }
-    );
+    buildSync({
+      entryPoints: [path.resolve(process.cwd(), 'src/lib/pdf-export-formats.ts')],
+      bundle: true,
+      platform: 'node',
+      format: 'cjs',
+      external: ['exceljs', 'jszip', 'pdf-lib'],
+      outfile: xlsxBundle,
+    });
     const xlsxRunner = path.join(tmpDir, 'xlsx-runner.cjs');
     fs.writeFileSync(
       xlsxRunner,

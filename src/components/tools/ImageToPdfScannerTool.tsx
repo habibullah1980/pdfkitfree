@@ -13,6 +13,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { canvasToBlob, decodeImage, drawToCanvas, formatBytes } from '@/lib/image-decode';
+import { planImageEmbed, type ImageEmbedPlan } from '@/lib/image-bytes';
 import {
   buildImageScanPdf,
   detectImageInputFormat,
@@ -27,6 +28,7 @@ interface QueuedImage {
   previewUrl: string;
   width: number;
   height: number;
+  embed: Exclude<ImageEmbedPlan, 'damaged'>;
 }
 
 interface ImageToPdfScannerToolProps {
@@ -81,6 +83,11 @@ export function ImageToPdfScannerTool({ mode = 'scanner' }: ImageToPdfScannerToo
         continue;
       }
       try {
+        const embed = planImageEmbed(new Uint8Array(await f.arrayBuffer()));
+        if (embed === 'damaged') {
+          setErrorMessage(`"${f.name}" is damaged or only partly downloaded. Get a fresh copy of the image and add it again.`);
+          continue;
+        }
         const decoded = await decodeImage(f);
         const w = decoded.width;
         const h = decoded.height;
@@ -93,6 +100,7 @@ export function ImageToPdfScannerTool({ mode = 'scanner' }: ImageToPdfScannerToo
           previewUrl: url,
           width: w,
           height: h,
+          embed,
         });
       } catch {
         setErrorMessage(`Could not read "${f.name}" as an image.`);
@@ -128,18 +136,10 @@ export function ImageToPdfScannerTool({ mode = 'scanner' }: ImageToPdfScannerToo
     try {
       const scanInputs: ScanImageInput[] = [];
       for (const item of items) {
-        const fmt = detectImageInputFormat(item.file.name, item.file.type);
-        if (fmt === 'jpg') {
+        if (item.embed !== 'redraw') {
           scanInputs.push({
             bytes: new Uint8Array(await item.file.arrayBuffer()),
-            kind: 'jpg',
-            width: item.width,
-            height: item.height,
-          });
-        } else if (fmt === 'png') {
-          scanInputs.push({
-            bytes: new Uint8Array(await item.file.arrayBuffer()),
-            kind: 'png',
+            kind: item.embed,
             width: item.width,
             height: item.height,
           });
