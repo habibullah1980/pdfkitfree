@@ -11,7 +11,7 @@ import { ToolDispatcher } from '@/components/ToolDispatcher';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
 import { getToolIconConfig } from '@/lib/tool-icons';
 import { getToolBySlug as getRegistryTool, getToolsByCategory } from '@/lib/platform-tools';
-import { NAV_CATEGORIES, groupAnchor } from '@/lib/nav-categories';
+import { getNavCategory, groupAnchor } from '@/lib/nav-categories';
 
 /** H1s that differ from the tool title (SEO spec B3). */
 const H1_OVERRIDES: Record<string, string> = {
@@ -19,8 +19,6 @@ const H1_OVERRIDES: Record<string, string> = {
   'merge-pdf': 'Merge PDF Files',
   'sign-pdf': 'Sign PDF Online',
 };
-
-const PDF_GROUPS = NAV_CATEGORIES.find((c) => c.id === 'pdf')!.groups;
 
 interface ToolPageProps {
   params: {
@@ -73,9 +71,10 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
   const relatedBlog = seoData.relatedBlogSlug ? getBlogPostBySlug(seoData.relatedBlogSlug) : undefined;
   const reg = getRegistryTool(tool.slug);
   const navLabel = reg?.navLabel ?? tool.title;
+  const pageCategory = getNavCategory(reg?.category ?? 'pdf');
   const h1 = H1_OVERRIDES[tool.slug] ?? tool.title;
   const groupSiblings = reg
-    ? getToolsByCategory('pdf').filter(
+    ? getToolsByCategory(reg.category).filter(
         (t) => t.group === reg.group && t.slug !== tool.slug && !relatedTools.some((r) => r.slug === t.slug)
       )
     : [];
@@ -130,7 +129,7 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
-            { label: 'PDF Tools', href: '/tools' },
+            { label: pageCategory.hubTitle ?? pageCategory.label, href: pageCategory.hubHref ?? '/tools' },
             { label: navLabel },
           ]}
         />
@@ -297,7 +296,7 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                   <h3 className="text-lg font-bold text-ink">More in {reg.group}</h3>
                   <Link
-                    href={`/tools#${groupAnchor(reg.group)}`}
+                    href={`${pageCategory.hubHref ?? '/tools'}#${groupAnchor(reg.group)}`}
                     className="text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline inline-flex items-center gap-1"
                   >
                     See the whole group &rarr;
@@ -339,14 +338,22 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
 
             {/* Category Cluster Jump Links */}
             <div className="mt-8 pt-6 border-t border-slate-100">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-                Browse PDF tools by task
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Browse {pageCategory.label} tools by task
+                </p>
+                <Link
+                  href={pageCategory.hubHref ?? '/tools'}
+                  className="text-xs font-semibold text-brand-600 hover:underline"
+                >
+                  All {pageCategory.hubTitle ?? pageCategory.label} &rarr;
+                </Link>
+              </div>
               <div className="flex flex-wrap gap-2 text-xs">
-                {PDF_GROUPS.map((g) => (
+                {pageCategory.groups.map((g) => (
                   <Link
                     key={g}
-                    href={`/tools#${groupAnchor(g)}`}
+                    href={`${pageCategory.hubHref ?? '/tools'}#${groupAnchor(g)}`}
                     className={`rounded-md px-2.5 py-1 font-medium transition ${
                       g === reg?.group
                         ? 'bg-brand-50 text-brand-700 font-semibold border border-brand-200'
