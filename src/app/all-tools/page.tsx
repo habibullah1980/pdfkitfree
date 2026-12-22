@@ -37,16 +37,21 @@ export default function AllToolsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white py-12">
+    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#17163A]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ label: 'All tools', href: '/all-tools' }]} />
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">All free tools</h1>
-        <p className="mt-3 text-base text-ink-muted sm:text-lg">
-          {getTotalToolCount()} free tools for PDFs, video, images, code, text and eSign. They run in your browser.
-        </p>
-        <AllToolsDirectory />
-      </div>
+      <AllToolsDirectory
+        intro={
+          <>
+            <Breadcrumbs items={[{ label: 'All tools', href: '/all-tools' }]} />
+            <h1 className="-mt-2 font-display text-[32px] font-extrabold leading-[1.06] tracking-tight text-ink sm:text-[46px]">
+              All free tools
+            </h1>
+            <p className="mt-2.5 text-base text-ink-muted sm:text-lg">
+              {getTotalToolCount()} free tools for PDFs, video, images, code, text and eSign.
+            </p>
+          </>
+        }
+      />
     </div>
   );
 }
