@@ -660,7 +660,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
         answer: 'No. It is converted on your own device.',
       },
     ],
-    relatedToolSlugs: ['excel-to-pdf', 'powerpoint-to-pdf', 'pdf-to-word', 'protect-pdf'],
+    relatedToolSlugs: ['excel-to-pdf', 'powerpoint-to-pdf', 'pdf-to-word', 'nda-generator'],
     relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
   },
 
@@ -956,7 +956,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
     relatedToolSlugs: ['word-to-pdf', 'extract-text', 'ocr-pdf', 'pdf-to-excel'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedBlogSlug: 'how-to-make-scanned-pdf-searchable',
   },
 
   'pdf-to-excel': {
@@ -1202,7 +1202,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
     relatedToolSlugs: ['add-text-pdf', 'add-watermark', 'sign-pdf', 'annotate-pdf'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedBlogSlug: 'how-to-sign-pdf-on-phone',
   },
 
   'annotate-pdf': {
@@ -1251,7 +1251,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
     relatedToolSlugs: ['add-text-pdf', 'add-image-pdf', 'flatten-pdf', 'redact-pdf'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedBlogSlug: 'how-to-sign-pdf-on-phone',
   },
 
   'add-watermark': {
@@ -1397,8 +1397,8 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
         answer: 'Yes, by stripping complex interactive widget dictionaries and JavaScript form hooks from the document.',
       },
     ],
-    relatedToolSlugs: ['fill-pdf-form', 'sign-pdf', 'pdf-to-pdfa', 'protect-pdf'],
-    relatedBlogSlug: 'electronic-signature-legality-guide',
+    relatedToolSlugs: ['fill-pdf-form', 'sign-pdf', 'pdf-to-pdfa', 'nda-generator'],
+    relatedBlogSlug: 'how-to-redact-a-pdf-properly',
   },
 
   // 6. PDF SECURITY
@@ -1447,7 +1447,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
         answer: 'Never. The cryptography keys are derived locally in your browser memory; zero bytes leave your device.',
       },
     ],
-    relatedToolSlugs: ['unlock-pdf', 'redact-pdf', 'validate-signature', 'flatten-pdf'],
+    relatedToolSlugs: ['unlock-pdf', 'redact-pdf', 'validate-signature', 'nda-esign'],
     relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
   },
 
@@ -1546,7 +1546,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
     relatedToolSlugs: ['protect-pdf', 'flatten-pdf', 'validate-signature', 'extract-text'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedBlogSlug: 'how-to-redact-a-pdf-properly',
   },
 
   'validate-signature': {
@@ -1594,8 +1594,8 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
         answer: 'No. Inspection of the PDF dictionary and signature fields is executed entirely inside your browser session.',
       },
     ],
-    relatedToolSlugs: ['sign-pdf', 'pdf-to-pdfa', 'protect-pdf', 'flatten-pdf'],
-    relatedBlogSlug: 'electronic-signature-legality-guide',
+    relatedToolSlugs: ['sign-pdf', 'pdf-to-pdfa', 'protect-pdf', 'nda-esign'],
+    relatedBlogSlug: 'how-to-create-and-sign-an-nda-online',
   },
 
   // 7. OTHER PDF TOOLS
@@ -1645,7 +1645,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
     relatedToolSlugs: ['pdf-to-word', 'ocr-pdf', 'extract-images', 'compare-pdf'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedBlogSlug: 'how-to-make-scanned-pdf-searchable',
   },
 
   'extract-images': {
@@ -1791,8 +1791,8 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
         answer: 'Yes. All data entered into form fields remains strictly in your device memory and is never logged on our servers.',
       },
     ],
-    relatedToolSlugs: ['flatten-pdf', 'sign-pdf', 'add-text-pdf', 'add-image-pdf'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedToolSlugs: ['flatten-pdf', 'sign-pdf', 'add-text-pdf', 'nda-generator'],
+    relatedBlogSlug: 'how-to-sign-pdf-on-phone',
   },
 
   'ocr-pdf': {
@@ -1841,7 +1841,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
     relatedToolSlugs: ['extract-text', 'pdf-to-word', 'repair-pdf', 'compress-pdf'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedBlogSlug: 'how-to-make-scanned-pdf-searchable',
   },
 
   'sign-pdf': {
@@ -1917,7 +1917,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       { question: 'Does editing metadata alter page content?', answer: 'No. Page text, vector graphics, and layout remain untouched.' },
     ],
     relatedToolSlugs: ['inspect-pdf', 'protect-pdf', 'redact-pdf', 'flatten-pdf'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedBlogSlug: 'how-to-redact-a-pdf-properly',
   },
 
   'inspect-pdf': {
@@ -2094,6 +2094,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       { question: 'Are my photos uploaded?', answer: 'No. Decoding and WebP encoding run locally via HTML5 Canvas.' },
     ],
     relatedToolSlugs: ['png-to-webp', 'image-converter', 'image-to-pdf', 'jpg-to-pdf'],
+    relatedBlogSlug: 'how-to-compress-an-image-to-50kb',
   },
 
   'png-to-webp': {
@@ -2136,6 +2137,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       { question: 'Are images uploaded?', answer: 'No. All decoding and re-encoding stays on your device.' },
     ],
     relatedToolSlugs: ['jpg-to-webp', 'png-to-webp', 'image-to-pdf', 'jpg-to-pdf'],
+    relatedBlogSlug: 'how-to-compress-an-image-to-50kb',
   },
 
   'image-to-pdf': {
@@ -2157,6 +2159,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       { question: 'Are my photos uploaded?', answer: 'No. PDF assembly runs locally in your browser via pdf-lib.' },
     ],
     relatedToolSlugs: ['jpg-to-pdf', 'png-to-pdf', 'image-converter', 'resize-pdf-pages'],
+    relatedBlogSlug: 'how-to-compress-an-image-to-50kb',
   },
 
   'video-trimmer': {
@@ -2178,6 +2181,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       { question: 'What if my video codec is unsupported?', answer: 'If your browser cannot decode the video codec (such as some HEVC files), an explicit error message is shown.' },
     ],
     relatedToolSlugs: ['video-muter', 'video-rotator', 'video-frame-extractor'],
+    relatedBlogSlug: 'how-to-compress-a-video-for-email',
   },
 
   'video-muter': {
@@ -2199,6 +2203,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       { question: 'Which output container is used?', answer: 'Your browser’s supported MediaRecorder format (typically WebM or MP4).' },
     ],
     relatedToolSlugs: ['video-trimmer', 'video-rotator', 'video-frame-extractor'],
+    relatedBlogSlug: 'how-to-compress-a-video-for-email',
   },
 
   'video-rotator': {

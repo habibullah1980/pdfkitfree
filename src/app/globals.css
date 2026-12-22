@@ -131,6 +131,7 @@ h1, h2, h3 {
 .dark .bg-teal-50, .dark .bg-teal-50\/50, .dark .bg-teal-50\/60, .dark .bg-teal-50\/70, .dark .bg-teal-100, .dark .bg-emerald-50 { background-color: rgba(44, 197, 154, .14); }
 .dark .bg-red-50, .dark .bg-rose-50 { background-color: rgba(243, 121, 126, .14); }
 .dark .bg-amber-50, .dark .bg-orange-50, .dark .bg-sun-100, .dark .bg-\[\#FFF1CC\] { background-color: rgba(255, 200, 61, .13); }
+.dark .divide-slate-100 > * + * { border-color: var(--d-line); }
 .dark .bg-blue-50 { background-color: rgba(96, 165, 250, .14); }
 .dark .hover\:bg-white:hover, .dark .hover\:bg-slate-50:hover, .dark .hover\:bg-slate-100:hover,
 .dark .hover\:bg-slate-200:hover, .dark .hover\:bg-brand-50:hover, .dark .hover\:bg-brand-50\/50:hover { background-color: var(--d-surface-2); }

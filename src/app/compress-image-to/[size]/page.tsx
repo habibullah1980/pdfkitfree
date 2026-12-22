@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ImageToSizeTool } from '@/components/tools/ImageToSizeTool';
 import { SizeLanding } from '@/components/landing/SizeLanding';
-import { IMAGE_SIZE_TARGETS, findTarget } from '@/lib/size-targets';
+import { IMAGE_SIZE_TARGETS, findTarget, getImageSizeAdvice } from '@/lib/size-targets';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 interface Props {
@@ -69,6 +69,8 @@ export default function CompressImageToSizePage({ params }: Props) {
         href: `/compress-image-to/${o.slug}`,
         label: `Compress image to ${o.label}`,
       }))}
+      advice={getImageSizeAdvice(t)}
+      guide={{ href: '/blog/how-to-compress-an-image-to-50kb', label: 'How to compress a photo for online applications' }}
       ownLevel={{ href: '/tools/jpg-to-pdf', label: 'Turn images into a PDF' }}
     >
       <ImageToSizeTool targetBytes={t.bytes} targetLabel={t.label} />

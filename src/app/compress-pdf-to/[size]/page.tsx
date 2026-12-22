@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { OptimizePdfTool } from '@/components/tools/OptimizePdfTool';
 import { ShareTool } from '@/components/ShareTool';
-import { SIZE_TARGETS, getSizeTarget } from '@/lib/size-targets';
+import { SIZE_TARGETS, getPdfSizeAdvice, getSizeTarget } from '@/lib/size-targets';
+import { AdviceSection, GuideLink } from '@/components/landing/AdviceSection';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { ShieldCheck } from 'lucide-react';
 
@@ -46,7 +47,7 @@ export default function CompressToSizePage({ params }: Props) {
     },
     {
       q: 'Will the text get blurry?',
-      a: 'No. Text, links and fonts are kept as they are. Only photos and scanned images are resized and re-encoded, starting with gentle settings.',
+      a: 'Text typed on a computer stays sharp, because fonts are kept as they are. In a scan the words are part of a picture, so they get softer at small sizes. We start with gentle settings and get stronger only if needed.',
     },
     {
       q: `What if my file is already under ${t.label}?`,
@@ -84,7 +85,7 @@ export default function CompressToSizePage({ params }: Props) {
         <header className="mb-8 mt-2">
           <h1 className="text-4xl font-extrabold leading-tight text-ink sm:text-5xl">Compress PDF to {t.label}</h1>
           <p className="mt-3 max-w-3xl text-lg leading-relaxed text-ink-soft">
-            Need a PDF under {t.label} for {t.useCase}? Drop it below. We shrink the images step by step until the file fits, and keep the text sharp.
+            Need a PDF under {t.label} for {t.useCase}? Drop it below. We shrink the images step by step until the file fits, and leave typed text sharp.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-teal-800 shadow-sm">
@@ -115,6 +116,8 @@ export default function CompressToSizePage({ params }: Props) {
           </ol>
         </section>
 
+        <AdviceSection {...getPdfSizeAdvice(t)} />
+
         <section className="mb-14">
           <h2 className="text-2xl font-extrabold text-ink">Questions</h2>
           <div className="mt-5 divide-y divide-slate-100 rounded-3xl border-[1.5px] border-[#ECEBF8] bg-white">
@@ -126,6 +129,8 @@ export default function CompressToSizePage({ params }: Props) {
             ))}
           </div>
         </section>
+
+        <GuideLink href="/blog/how-to-compress-pdf-to-100kb" label="How to compress a PDF for online forms" />
 
         <section className="mb-6">
           <h2 className="text-2xl font-extrabold text-ink">Other sizes</h2>

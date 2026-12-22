@@ -17,6 +17,7 @@ import {
   Server,
   Info
 } from 'lucide-react';
+import { VIDEO_AUDIO_BPS, videoBudgetBps, videoHeightCap } from '@/lib/size-targets';
 import { loadVideoMetadata } from '@/lib/video-browser';
 import { finalizeRecording } from '@/lib/webm-finalize';
 
@@ -42,7 +43,7 @@ interface VideoCompressorToolProps {
   targetLabel?: string;
 }
 
-const AUDIO_BPS = 128000;
+const AUDIO_BPS = VIDEO_AUDIO_BPS;
 const MAX_TARGET_RETRIES = 2;
 /** Hosting platforms such as Vercel reject request bodies over about 4.5 MB, so larger files cannot reach the server converter. */
 const SERVER_UPLOAD_LIMIT_BYTES = 4 * 1024 * 1024;
@@ -283,9 +284,9 @@ export function VideoCompressorTool({ targetBytes, targetLabel }: VideoCompresso
     // Size-target mode: spend the byte budget (with a safety margin) across the whole clip,
     // then lower the resolution so a small bitrate still looks clean.
     if (targetBytes && duration > 0) {
-      const budgetBps = Math.floor(((targetBytes * 0.85 * 8) / duration) - AUDIO_BPS);
+      const budgetBps = videoBudgetBps(targetBytes, duration);
       targetBitrate = Math.max(120000, budgetBps);
-      const cap = targetBitrate < 350000 ? 360 : targetBitrate < 700000 ? 480 : targetBitrate < 1500000 ? 720 : 1080;
+      const cap = videoHeightCap(targetBitrate);
       if (outHeight > cap) {
         outHeight = cap;
         outWidth = Math.round(cap * aspect);
@@ -650,11 +651,11 @@ export function VideoCompressorTool({ targetBytes, targetLabel }: VideoCompresso
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-slate-600">
             <span className="flex items-center gap-1.5 bg-teal-50 px-3 py-1 rounded-full border border-teal-200 text-teal-800">
               <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
-              Standard Web Videos (H.264 / VP8 / VP9): 100% Client-Side In-Browser
+              Most MP4, MOV and WebM videos: compressed in your browser
             </span>
             <span className="flex items-center gap-1.5 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200 text-indigo-800">
               <Server className="h-3.5 w-3.5 text-indigo-600" />
-              Advanced Codecs (HEVC, MKV, AVI, ProRes): Accelerated FFmpeg Worker
+              Formats your browser cannot open: sent to our server, up to 4 MB
             </span>
           </div>
         </div>
@@ -708,7 +709,7 @@ export function VideoCompressorTool({ targetBytes, targetLabel }: VideoCompresso
               <>
                 <ShieldCheck className="h-4 w-4 text-teal-600 flex-shrink-0" />
                 <span>
-                  <strong>Browser-Native Sandbox Mode:</strong> Video is decoded and compressed 100% locally in your browser RAM without leaving your computer.
+                  <strong>In your browser:</strong> This video is compressed on your device. If your browser fails partway and the file is 4 MB or smaller, it is sent to our server to finish the job, then deleted.
                 </span>
               </>
             ) : (

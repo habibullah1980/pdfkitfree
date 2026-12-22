@@ -1,5 +1,7 @@
 import { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { NdaPageContent } from '@/components/landing/NdaPageContent';
+import { ToolJsonLd, type Faq } from '@/components/landing/ToolJsonLd';
 import NdaGeneratorClient from './page-client';
 
 export const metadata: Metadata = {
@@ -18,6 +20,75 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs: Faq[] = [
+  {
+    q: 'Do I need an account to sign an NDA?',
+    a: 'No. You can upload a PDF, sign it and download it here without signing up.',
+  },
+  {
+    q: 'Is my NDA uploaded?',
+    a: 'No. The PDF is opened and signed in your browser, and it stays on your device.',
+  },
+  {
+    q: 'Is an NDA signed online valid?',
+    a: 'In many countries, including the US, the UK and EU members, electronic signatures are generally accepted for ordinary contracts such as NDAs. Rules differ by country, so check with a lawyer if a lot is at stake.',
+  },
+  {
+    q: 'Can two people sign the same NDA?',
+    a: 'Yes. Sign it, download it and send the signed PDF to the other person. They can open it here and add their own signature.',
+  },
+  {
+    q: 'Which files can I sign?',
+    a: 'PDF files up to 50 MB. If the PDF has a password, remove it first. If your NDA is a Word document, convert it with Word to PDF.',
+  },
+];
+
 export default function NdaGeneratorPage() {
-  return <NdaGeneratorClient />;
+  return (
+    <>
+      <ToolJsonLd
+        name="Sign an NDA Online"
+        path="/nda-generator"
+        description="Upload an NDA as a PDF, add your signature and download the signed copy."
+        applicationCategory="BusinessApplication"
+        faqs={faqs}
+      />
+      <NdaGeneratorClient />
+      <NdaPageContent
+        stepsHeading="How to sign an NDA online"
+        steps={[
+          ['Upload the NDA', 'Choose the PDF you were sent, up to 50 MB, and read it through on the page.'],
+          ['Create your signature', 'Draw it with a mouse or finger, type your name, or upload a picture of your signature.'],
+          ['Place and download', 'Put the signature on the right page, add the date or your initials if needed, and save the signed PDF.'],
+        ]}
+        sections={[
+          {
+            heading: 'What to check before you sign an NDA',
+            items: [
+              ['What counts as confidential', 'The definition should be clear. Be careful with wording that covers everything you ever hear or see.'],
+              ['How long it lasts', 'Many NDAs run for a few years. Ask why if there is no end date.'],
+              ['What you may still do', 'Information that is public, or that you already knew, should be excluded.'],
+              ['Extra promises', 'Look for non-compete or non-solicitation clauses. They go further than keeping a secret.'],
+              ['Which law applies', 'The governing law decides where a dispute is handled. This matters when the other side is in another country.'],
+            ],
+          },
+          {
+            heading: 'Do you need to write the NDA first?',
+            paragraphs: [
+              'This page signs a document you already have. If you still need one, the NDA generator creates a one-way or mutual agreement from a template, and you can sign it in the same place with a free account.',
+              'You can also use this page for other agreements, such as contracts and consent forms. The checklist above is general information, not legal advice.',
+            ],
+          },
+        ]}
+        faqs={faqs}
+        links={[
+          { href: '/nda-esign', label: 'Create an NDA from a template' },
+          { href: '/tools/word-to-pdf', label: 'Convert Word to PDF' },
+          { href: '/tools/unlock-pdf', label: 'Remove a PDF password' },
+          { href: '/blog/how-to-create-and-sign-an-nda-online', label: 'Guide: create and sign an NDA' },
+          { href: '/blog/how-to-sign-pdf-on-phone', label: 'Guide: sign a PDF on your phone' },
+        ]}
+      />
+    </>
+  );
 }

@@ -1,8 +1,10 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { ToolJsonLd } from '@/components/landing/ToolJsonLd';
 import { VideoCompressorTool } from '@/components/VideoCompressorTool';
 import { VIDEO_SIZE_TARGETS } from '@/lib/size-targets';
+import { VIDEO_UPLOAD_ANSWER } from '@/lib/video-privacy';
 import { 
   ShieldCheck, 
   Cpu, 
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Free Video Compressor – Compress MP4 & MOV | PDFKitFree',
     description:
-      'Fast, private client-side video compressor. Shrink video size with zero cloud uploads or privacy leaks.',
+      'Shrink MP4, MOV and WebM videos with no watermark. Most videos are compressed in your browser.',
     url: 'https://www.pdfkitfree.online/video-compressor',
     type: 'website',
   },
@@ -33,12 +35,12 @@ export const metadata: Metadata = {
 export default function VideoCompressorPage() {
   const faqs = [
     {
-      q: 'How does client-side video compression work without uploading?',
-      a: 'pdfkitfree uses your web browser’s built-in hardware acceleration and modern Media APIs to transcode and downscale video frames locally in memory. Your raw video footage never leaves your device or touches any cloud server.',
+      q: 'Is my video uploaded?',
+      a: VIDEO_UPLOAD_ANSWER,
     },
     {
       q: 'Which video formats and codecs are supported?',
-      a: 'We support standard video containers including MP4, WebM, MOV, and MKV encoded with common codecs such as H.264 (AVC), VP8, VP9, and AV1. Browser compatibility may vary depending on your operating system and graphics hardware.',
+      a: 'MP4, MOV and WebM files work in most browsers. MKV, AVI, WMV and some HEVC videos often cannot be opened by a browser, so those are converted on our server and must be 4 MB or smaller.',
     },
     {
       q: 'What compression preset should I choose?',
@@ -46,7 +48,7 @@ export default function VideoCompressorPage() {
     },
     {
       q: 'Is there a video file size limit?',
-      a: 'Because video processing occurs entirely within browser memory (RAM), files up to 800 MB compress smoothly on most modern computers. For extremely large multi-gigabyte 4K recordings, browser RAM constraints can occasionally trigger memory alerts.',
+      a: 'Files your browser can open are processed in your device memory, so files up to 800 MB compress smoothly on most modern computers. For extremely large multi-gigabyte 4K recordings, browser RAM constraints can occasionally trigger memory alerts.',
     },
     {
       q: 'Will my video lose audio during compression?',
@@ -56,6 +58,13 @@ export default function VideoCompressorPage() {
 
   return (
     <div className="py-12 bg-white min-h-screen">
+      <ToolJsonLd
+        name="Video Compressor"
+        path="/video-compressor"
+        description="Free online video compressor for MP4, MOV and WebM files, with no watermark."
+        applicationCategory="MultimediaApplication"
+        faqs={faqs}
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'Video Compressor' }]} />
 
@@ -63,7 +72,7 @@ export default function VideoCompressorPage() {
         <div className="max-w-4xl mx-auto text-center pt-2 pb-10">
           <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 mb-4 shadow-sm">
             <ShieldCheck className="h-4 w-4 text-teal-600" />
-            <span>Zero-Upload Privacy: In-Browser Video Compression</span>
+            <span>Most videos are compressed on your device</span>
           </div>
 
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
@@ -71,7 +80,7 @@ export default function VideoCompressorPage() {
           </h1>
 
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Shrink MP4, MOV, and WebM video files without third-party cloud uploads. Reduce file size up to 80% for email, messaging, and web publishing.
+            Shrink MP4, MOV, and WebM video files right in your browser. Reduce file size up to 80% for email, messaging, and web publishing.
           </p>
         </div>
 
@@ -95,9 +104,9 @@ export default function VideoCompressorPage() {
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-600 mb-4">
               <Lock className="h-6 w-6" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">Zero Server Uploads</h3>
+            <h3 className="text-base font-bold text-slate-900">Private for Most Videos</h3>
             <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Confidential internal recordings, family clips, and company presentations remain strictly confidential inside your computer’s RAM.
+              Videos your browser can open stay on your device. Small files it cannot open, up to 4 MB, are converted on our server and deleted right after.
             </p>
           </div>
 

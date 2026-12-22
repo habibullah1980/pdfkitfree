@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og';
 export const OG_SIZE = { width: 1200, height: 630 };
 
 /** Branded 1200x630 social card used for link previews (WhatsApp, X, Facebook, LinkedIn, Google Discover). */
-export function ogCard(title: string, subtitle: string) {
+export function ogCard(title: string, subtitle: string, chips: string[] = ['Free', 'No sign-up', 'Files stay on your device']) {
   return new ImageResponse(
     (
       <div
@@ -37,7 +37,7 @@ export function ogCard(title: string, subtitle: string) {
             <div style={{ fontSize: 30, color: '#DCDAFF', lineHeight: 1.35 }}>{subtitle}</div>
           </div>
           <div style={{ display: 'flex', gap: 14 }}>
-            {['Free', 'No sign-up', 'Files stay on your device'].map((t) => (
+            {chips.map((t) => (
               <div key={t} style={{ display: 'flex', padding: '10px 22px', borderRadius: 999, background: 'rgba(255,255,255,.14)', fontSize: 24, fontWeight: 700 }}>
                 {t}
               </div>

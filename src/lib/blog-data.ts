@@ -1,3 +1,5 @@
+import { VIDEO_UPLOAD_ANSWER } from '@/lib/video-privacy';
+
 export interface BlogSection {
   heading: string;
   body: string[];
@@ -17,6 +19,8 @@ export interface BlogPost {
   /** Overrides /tools/{primaryToolSlug} for pages outside the tool catalogue. */
   primaryToolHref?: string;
   relatedToolSlugs?: string[];
+  /** Other guides to link at the end of the post. */
+  relatedPostSlugs?: string[];
   content: string[];
   sections?: BlogSection[];
   faqs?: { question: string; answer: string }[];
@@ -34,6 +38,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'merge-pdf',
     primaryToolName: 'Merge PDF Online',
+    relatedPostSlugs: ['how-to-split-pdf-pages', 'how-to-compress-pdf-for-email'],
     relatedToolSlugs: ['split-pdf', 'organize-pdf', 'word-to-pdf', 'excel-to-pdf', 'jpg-to-pdf', 'compare-pdf'],
     content: [
       'Whether you are preparing a multi-part mortgage application, consolidating monthly accounting statements, or packaging a portfolio for a prospective client, having separate, fragmented PDF files creates unnecessary confusion.',
@@ -92,6 +97,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Technical Team',
     primaryToolSlug: 'compress-pdf',
     primaryToolName: 'Compress PDF Online',
+    relatedPostSlugs: ['how-to-compress-pdf-to-100kb', 'how-to-compress-a-video-for-email'],
     relatedToolSlugs: ['optimize-web-pdf', 'repair-pdf', 'powerpoint-to-pdf', 'pdf-to-powerpoint', 'compress-pdf'],
     content: [
       'Almost everyone has encountered the frustrating email error: "Attachment size exceeds the maximum allowed limit." Most popular email providers, including Gmail, Microsoft Outlook, and Yahoo, cap attachments at 20MB to 25MB, while corporate enterprise servers frequently restrict files to 10MB.',
@@ -209,6 +215,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Security Team',
     primaryToolSlug: 'merge-pdf',
     primaryToolName: 'Merge PDF Online',
+    relatedPostSlugs: ['how-to-redact-a-pdf-properly', 'how-to-create-and-sign-an-nda-online'],
     relatedToolSlugs: ['protect-pdf', 'unlock-pdf', 'redact-pdf', 'html-to-pdf', 'validate-signature'],
     content: [
       'Every time you upload a financial statement, legal contract, or medical report to a typical online PDF converter, that document is transmitted over the internet and processed on a cloud server.',
@@ -238,7 +245,8 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Legal Operations Team',
     primaryToolSlug: 'sign-pdf',
     primaryToolName: 'Sign PDF Online',
-    relatedToolSlugs: ['sign-pdf', 'validate-signature', 'protect-pdf', 'flatten-pdf'],
+    relatedPostSlugs: ['how-to-create-and-sign-an-nda-online', 'how-to-sign-pdf-on-phone'],
+    relatedToolSlugs: ['nda-esign', 'nda-generator', 'sign-pdf', 'validate-signature', 'protect-pdf', 'flatten-pdf'],
     content: [
       'In the modern business landscape, paperless document execution is not merely a convenience—it is an operational requirement. The US ESIGN Act (2000) and the EU eIDAS regulation provide clear legal standing for digital execution of agreements.',
       'Key elements required for enforceable electronic signatures include demonstrated intent to sign, explicit consent to do business electronically, clear attribution to the signatory, and preservation of document integrity after signing.',
@@ -284,6 +292,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'compress-pdf',
     primaryToolName: 'Compress PDF',
+    relatedPostSlugs: ['how-to-compress-an-image-to-50kb', 'how-to-make-scanned-pdf-searchable'],
     relatedToolSlugs: ['compress-pdf', 'optimize-web-pdf', 'repair-pdf', 'jpg-to-pdf'],
     content: [
       'Many online application forms set a strict upload limit, often 100 KB, 200 KB or 500 KB per document. A phone scan of a single page can easily be 2 to 5 MB, so the upload fails.',
@@ -331,6 +340,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'ocr-pdf',
     primaryToolName: 'OCR PDF',
+    relatedPostSlugs: ['how-to-redact-a-pdf-properly', 'how-to-compress-pdf-to-100kb'],
     relatedToolSlugs: ['ocr-pdf', 'extract-text', 'pdf-to-word', 'pdf-to-excel', 'pdf-to-pdfa'],
     content: [
       'When you scan a contract or a book chapter, the PDF holds an image of each page. Pressing Ctrl+F finds nothing, and you cannot copy a sentence into an email.',
@@ -376,6 +386,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'redact-pdf',
     primaryToolName: 'Redact PDF',
+    relatedPostSlugs: ['why-client-side-pdf-tools-are-safer', 'how-to-make-scanned-pdf-searchable'],
     relatedToolSlugs: ['redact-pdf', 'flatten-pdf', 'protect-pdf', 'add-text-pdf', 'annotate-pdf'],
     content: [
       'Every year, court filings and company reports leak private details because someone covered text with a black rectangle. The rectangle hides the words on screen, but the text is still in the file and can be copied out.',
@@ -415,7 +426,8 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'sign-pdf',
     primaryToolName: 'Sign PDF',
-    relatedToolSlugs: ['sign-pdf', 'fill-pdf-form', 'add-image-pdf', 'protect-pdf'],
+    relatedPostSlugs: ['how-to-create-and-sign-an-nda-online', 'electronic-signature-legality-guide'],
+    relatedToolSlugs: ['nda-generator', 'sign-pdf', 'fill-pdf-form', 'add-image-pdf', 'protect-pdf'],
     content: [
       'Someone emails you a form to sign and you are away from your desk. Printing, signing, scanning and emailing it back takes ages. You can do the whole thing on your phone instead.',
     ],
@@ -453,6 +465,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'compress-pdf',
     primaryToolName: 'Video Compressor',
     primaryToolHref: '/compress-video-to/25mb',
+    relatedPostSlugs: ['how-to-compress-an-image-to-50kb', 'how-to-compress-pdf-for-email'],
     relatedToolSlugs: ['compress-pdf', 'optimize-web-pdf', 'repair-pdf'],
     content: [
       'A one minute video from a modern phone is often 100 MB or more. That is far over what email and most chat apps accept, so the upload fails or the app squeezes it into a blurry mess.',
@@ -487,7 +500,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     faqs: [
       { question: 'Is there a watermark?', answer: 'No. The compressed video has no watermark and you do not need an account.' },
-      { question: 'Is my video uploaded?', answer: 'Videos your browser can play are compressed on your own device. Unusual formats are converted on our server and deleted right after.' },
+      { question: 'Is my video uploaded?', answer: VIDEO_UPLOAD_ANSWER },
       { question: 'Does it work on iPhone?', answer: 'Yes, in Safari and Chrome on iPhone and iPad, and in all major browsers on Android, Windows and Mac.' },
     ],
   },
@@ -503,6 +516,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'jpg-to-pdf',
     primaryToolName: 'Compress Image to 50 KB',
     primaryToolHref: '/compress-image-to/50kb',
+    relatedPostSlugs: ['how-to-compress-pdf-to-100kb', 'how-to-compress-a-video-for-email'],
     relatedToolSlugs: ['jpg-to-pdf', 'png-to-pdf', 'pdf-to-jpg', 'pdf-to-png'],
     content: [
       'Visa forms, exam registrations, job portals and government services often ask for a passport photo or signature under a tiny size such as 20 KB or 50 KB. A photo straight from a phone is usually 2 to 5 MB.',
@@ -544,7 +558,8 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'sign-pdf',
     primaryToolName: 'NDA & eSign',
     primaryToolHref: '/nda-esign',
-    relatedToolSlugs: ['sign-pdf', 'validate-signature', 'fill-pdf-form', 'protect-pdf'],
+    relatedPostSlugs: ['electronic-signature-legality-guide', 'how-to-sign-pdf-on-phone'],
+    relatedToolSlugs: ['nda-generator', 'sign-pdf', 'validate-signature', 'fill-pdf-form', 'protect-pdf'],
     content: [
       'A non-disclosure agreement (NDA) is a short contract in which one or both sides promise to keep shared information confidential. Startups use them before pitching, companies use them with contractors, and freelancers use them with clients.',
       'This guide explains the two common types and how to prepare and sign one online. It is general information, not legal advice; for anything high-stakes, ask a lawyer in your country.',
@@ -570,7 +585,7 @@ export const BLOG_POSTS: BlogPost[] = [
         body: [
           'Open NDA & eSign and choose a one-way or mutual template. Fill in the parties, purpose and duration.',
           'Review the text, then sign by drawing or typing your name.',
-          'Already have an NDA as a PDF? Use Sign PDF to add your signature to it and download the signed copy.',
+          'Already have an NDA as a PDF? Use Upload & sign an NDA to add your signature to it and download the signed copy.',
         ],
       },
     ],
