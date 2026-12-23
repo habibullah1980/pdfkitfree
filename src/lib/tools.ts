@@ -105,7 +105,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'organize',
     isImplemented: true,
     metaTitle: 'Extract Pages from PDF Online Free | PDFKitFree',
-    metaDescription: 'Extract pages from a PDF online for free. Select the pages you want and save them as a new PDF. No sign-up, no watermark, and nothing is uploaded.',
+    metaDescription: 'Extract pages from a PDF online for free. Type a page range or click pages, then save them as a new PDF. No sign-up, no watermark, and nothing is uploaded.',
     keywords: ['extract pages from pdf', 'extract pdf pages', 'extract pdf pages online', 'select pages from pdf', 'save specific pdf pages'],
   },
   {

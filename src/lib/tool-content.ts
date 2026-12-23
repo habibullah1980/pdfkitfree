@@ -215,7 +215,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   'extract-pages': {
     introHeading: 'Save selected pages as a new PDF',
     introParagraph:
-      'Use this free tool to extract pages from a PDF and save them as a separate file. Open your document, select the pages you want to keep, and download a new PDF with only those pages. It works on one page or many, next to each other or far apart. Everything happens in your browser, so your document is never uploaded.',
+      'Use this free tool to extract pages from a PDF and save them as a separate file. Open your document, type the page numbers or click the pages you want, and download a new PDF with only those pages. It works on one page or many, next to each other or far apart. Everything happens in your browser, so your document is never uploaded.',
     howToHeading: 'How to extract pages from a PDF',
     howToSteps: [
       {
@@ -223,8 +223,8 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
         description: 'Click "Select PDF File" or drag the document onto the page. You will see a numbered tile for every page.',
       },
       {
-        title: 'Select the pages to keep',
-        description: 'Every page starts as selected. Click a page to leave it out, and click it again to put it back. Pages marked "Extract" go into the new file.',
+        title: 'Choose the pages',
+        description: 'Type page numbers and ranges, such as 1-3, 7, or click the pages you want. Click a page again to leave it out.',
       },
       {
         title: 'Extract and download',
@@ -249,12 +249,12 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       {
         heading: 'Extract, split or remove pages: which one do you need?',
         paragraphs: [
-          'Use Extract Pages when you want to pick pages by clicking them and get one new PDF.',
-          'Use Split PDF for long documents where typing is faster. It accepts page numbers and ranges such as 1-5, 8, 12-15, and it can also save every page as its own file in a ZIP.',
+          'Use Extract Pages when you want certain pages in one new PDF. Type a range such as 5-12 or click single pages.',
+          'Use Split PDF when you want every page as its own file. It saves them all together in a ZIP.',
           'Use Remove Pages when you want to keep almost everything and delete only a few pages.',
         ],
         links: [
-          { label: 'Split PDF by page range', href: '/tools/split-pdf' },
+          { label: 'Split PDF into single pages', href: '/tools/split-pdf' },
           { label: 'Remove pages from a PDF', href: '/tools/remove-pages' },
           { label: 'Merge extracted pages with another PDF', href: '/tools/merge-pdf' },
         ],
@@ -263,15 +263,15 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
     faqs: [
       {
         question: 'How do I extract pages from a PDF for free?',
-        answer: 'Open the PDF on this page, leave only the pages you want selected, and click "Extract Pages into New PDF". Then download the new file. It is free, with no account and no watermark.',
+        answer: 'Open the PDF on this page, type or click the pages you want, and click "Extract Pages into New PDF". Then download the new file. It is free, with no account and no watermark.',
       },
       {
         question: 'Can I extract just one page from a PDF?',
-        answer: 'Yes. Leave that one page selected and extract it. In a long document it is quicker to type the page number in Split PDF, which also gives you a one-page PDF.',
+        answer: 'Yes. Type its page number, for example 7, and extract it. You get a PDF with only that page.',
       },
       {
         question: 'Can I select pages that are not next to each other?',
-        answer: 'Yes. You can keep any mix of pages, for example 1, 4, 7 and 12. They stay in their original order in the new PDF.',
+        answer: 'Yes. Use commas and dashes for any mix of pages, for example 1, 4, 7-9. They stay in their original order in the new PDF.',
       },
       {
         question: 'Is my PDF uploaded to a server?',
