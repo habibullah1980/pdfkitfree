@@ -41,7 +41,7 @@ export function AuthGuard({
 
           <div className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 mb-4">
             <ShieldCheck className="h-4 w-4 text-teal-600" />
-            <span>Secure Audit Trail & ESIGN Protection</span>
+            <span>Free account, no card needed</span>
           </div>
 
           <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">

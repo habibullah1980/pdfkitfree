@@ -123,8 +123,10 @@ export function PdfViewerAndSigner({
   }, [pdfArrayBuffer, currentPage, scale]);
 
   // Handle Dragging signature
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.stopPropagation();
+    // Keeps the drag going when a finger or mouse leaves the small box.
+    e.currentTarget.setPointerCapture(e.pointerId);
     setIsDragging(true);
     dragStartRef.current = {
       mouseX: e.clientX,
@@ -134,7 +136,7 @@ export function PdfViewerAndSigner({
     };
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDragging) return;
     const deltaX = e.clientX - dragStartRef.current.mouseX;
     const deltaY = e.clientY - dragStartRef.current.mouseY;
@@ -149,7 +151,7 @@ export function PdfViewerAndSigner({
     setSigPosition({ x: newX, y: newY });
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = () => {
     setIsDragging(false);
   };
 
@@ -314,9 +316,10 @@ export function PdfViewerAndSigner({
       {/* Main Canvas Scroll Area */}
       <div
         ref={containerRef}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        className="relative flex items-center justify-center p-4 sm:p-8 bg-slate-100/70 overflow-auto min-h-[460px] max-h-[720px] select-none"
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className="relative flex p-4 sm:p-8 bg-slate-100/70 overflow-auto min-h-[460px] max-h-[720px] select-none"
       >
         {isRendering && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/70 backdrop-blur-xs">
@@ -326,7 +329,7 @@ export function PdfViewerAndSigner({
         )}
 
         <div
-          className="relative shadow-lg border border-slate-300 bg-white inline-block transition-all"
+          className="relative shadow-lg border border-slate-300 bg-white m-auto flex-none transition-all"
           style={{ width: pageSize.width, height: pageSize.height }}
         >
           <canvas ref={canvasRef} className="block w-full h-full" />
@@ -334,13 +337,14 @@ export function PdfViewerAndSigner({
           {/* Draggable Signature Overlay on current page */}
           {signatureImage && (
             <div
-              onMouseDown={handleMouseDown}
+              onPointerDown={handlePointerDown}
               style={{
                 position: 'absolute',
                 left: `${sigPosition.x}px`,
                 top: `${sigPosition.y}px`,
                 width: `${sigWidth}px`,
                 cursor: isDragging ? 'grabbing' : 'grab',
+                touchAction: 'none',
               }}
               className="group border-2 border-dashed border-teal-500 bg-teal-50/40 p-2 rounded shadow-md transition-shadow hover:shadow-lg hover:border-teal-600"
             >

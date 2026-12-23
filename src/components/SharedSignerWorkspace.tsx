@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { SignatureCreator } from './SignatureCreator';
+import { useAuth } from '@/contexts/AuthContext';
 import { 
   FileText, 
   ChevronLeft, 
@@ -53,6 +54,8 @@ export function SharedSignerWorkspace({
   receivingParty,
   onReset,
 }: SharedSignerWorkspaceProps) {
+  const { isAuthenticated } = useAuth();
+
   // Page rendering state
   const [numPages, setNumPages] = useState<number>(1);
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -195,8 +198,10 @@ export function SharedSignerWorkspace({
   };
 
   // Handle Dragging
-  const handleMouseDown = (e: React.MouseEvent, field: PlacedField) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>, field: PlacedField) => {
     e.stopPropagation();
+    // Keeps the drag going when a finger or mouse leaves the small field.
+    e.currentTarget.setPointerCapture(e.pointerId);
     setSelectedFieldId(field.id);
     setDraggingFieldId(field.id);
     dragStartRef.current = {
@@ -207,7 +212,7 @@ export function SharedSignerWorkspace({
     };
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handlePointerMove = (e: React.PointerEvent) => {
     if (!draggingFieldId) return;
 
     const deltaX = e.clientX - dragStartRef.current.mouseX;
@@ -227,7 +232,7 @@ export function SharedSignerWorkspace({
     );
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = () => {
     setDraggingFieldId(null);
   };
 
@@ -307,9 +312,9 @@ export function SharedSignerWorkspace({
       const url = URL.createObjectURL(blob);
       setSignedPdfUrl(url);
 
-      // Save to user's server signing request history
-      try {
-        await fetch('/api/nda/requests', {
+      // Only signed-in users have a signing history; nothing is sent for anyone else.
+      if (isAuthenticated) try {
+        const res = await fetch('/api/nda/requests', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -323,7 +328,7 @@ export function SharedSignerWorkspace({
             pageCount: numPages,
           }),
         });
-        setSavedToHistory(true);
+        setSavedToHistory(res.ok);
       } catch (recErr) {
         console.warn('Failed to record signing request history:', recErr);
       }
@@ -602,9 +607,10 @@ export function SharedSignerWorkspace({
             {/* Scrollable Canvas Area */}
             <div
               ref={containerRef}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              className="relative flex items-center justify-center p-6 bg-slate-100/70 overflow-auto min-h-[500px] max-h-[750px] select-none"
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              className="relative flex p-6 bg-slate-100/70 overflow-auto min-h-[500px] max-h-[750px] select-none"
             >
               {isRendering && (
                 <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/70 backdrop-blur-xs">
@@ -614,7 +620,7 @@ export function SharedSignerWorkspace({
               )}
 
               <div
-                className="relative shadow-md border border-slate-300 bg-white inline-block"
+                className="relative m-auto flex-none shadow-md border border-slate-300 bg-white"
                 style={{ width: pageSize.width, height: pageSize.height }}
               >
                 <canvas ref={canvasRef} className="block w-full h-full" />
@@ -629,7 +635,7 @@ export function SharedSignerWorkspace({
                     return (
                       <div
                         key={field.id}
-                        onMouseDown={(e) => handleMouseDown(e, field)}
+                        onPointerDown={(e) => handlePointerDown(e, field)}
                         style={{
                           position: 'absolute',
                           left: `${field.x}px`,
@@ -637,6 +643,7 @@ export function SharedSignerWorkspace({
                           width: `${field.width}px`,
                           height: `${field.height}px`,
                           cursor: isBeingDragged ? 'grabbing' : 'grab',
+                          touchAction: 'none',
                         }}
                         className={`group p-1.5 rounded transition-shadow select-none border-2 ${
                           isSelected
@@ -651,7 +658,7 @@ export function SharedSignerWorkspace({
                           </span>
                           <button
                             type="button"
-                            onMouseDown={(e) => e.stopPropagation()}
+                            onPointerDown={(e) => e.stopPropagation()}
                             onClick={() => handleDeleteField(field.id)}
                             className="text-slate-400 hover:text-red-600 p-0.5"
                           >
