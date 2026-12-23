@@ -5,7 +5,20 @@ import { pathToFileURL } from 'node:url';
 import { getFooterColumns } from '../src/lib/footer-links';
 import { buildSitemap } from '../src/lib/sitemap-urls';
 import { M1A_SEO } from '../src/lib/m1a-seo';
-import { getImplementedM1ATools } from '../src/lib/platform-tools';
+import { getImplementedM1ATools, getToolBySlug } from '../src/lib/platform-tools';
+import { BLOG_POSTS, getBlogPostBySlug } from '../src/lib/blog-data';
+import { TOOL_SEO_DATA } from '../src/lib/tool-content';
+import {
+  IMAGE_SIZE_TARGETS,
+  SIZE_TARGETS,
+  VIDEO_SIZE_TARGETS,
+  getImageSizeAdvice,
+  getPdfSizeAdvice,
+  getVideoSizeAdvice,
+  longestClipSec,
+  videoBudgetBps,
+  videoHeightCap,
+} from '../src/lib/size-targets';
 
 async function main() {
   /* Redirects for the merged categories (nav spec 7.2) */
@@ -57,6 +70,36 @@ async function main() {
     assert.ok(seo.faqs.length >= 4, `${slug} needs at least 4 FAQs`);
     assert.ok(seo.faqs.some((f) => f.question === 'Is my data uploaded?'), `${slug} needs the privacy FAQ`);
     assert.equal(seo.howTo.length, 3, `${slug} needs 3 steps`);
+  }
+
+  /* Related links must resolve, otherwise they are dropped or lead to a 404 */
+  for (const [slug, seo] of Object.entries(TOOL_SEO_DATA)) {
+    for (const r of seo.relatedToolSlugs) assert.ok(getToolBySlug(r), `${slug} links to unknown tool ${r}`);
+    if (seo.relatedBlogSlug) assert.ok(getBlogPostBySlug(seo.relatedBlogSlug), `${slug} links to unknown guide`);
+  }
+  for (const post of BLOG_POSTS) {
+    for (const r of post.relatedToolSlugs ?? []) assert.ok(getToolBySlug(r), `${post.slug} links to unknown tool ${r}`);
+    for (const r of post.relatedPostSlugs ?? []) {
+      assert.ok(getBlogPostBySlug(r) && r !== post.slug, `${post.slug} links to a wrong guide ${r}`);
+    }
+  }
+
+  /* Every size page has its own advice */
+  const advice = [
+    ...SIZE_TARGETS.map(getPdfSizeAdvice),
+    ...IMAGE_SIZE_TARGETS.map(getImageSizeAdvice),
+    ...VIDEO_SIZE_TARGETS.map(getVideoSizeAdvice),
+  ];
+  for (const a of advice) assert.ok(a.paragraphs.length >= 2, `${a.heading} has no advice`);
+  assert.equal(new Set(advice.map((a) => a.paragraphs[0])).size, advice.length, 'size pages repeat the same advice');
+
+  /* The clip lengths we print are the ones the compressor applies */
+  for (const t of VIDEO_SIZE_TARGETS) {
+    for (const h of [1080, 720, 480] as const) {
+      const sec = longestClipSec(t.bytes, h);
+      assert.ok(videoHeightCap(videoBudgetBps(t.bytes, sec)) >= h, `${t.label} ${h}p at ${sec}s`);
+      assert.ok(videoHeightCap(videoBudgetBps(t.bytes, sec + 1)) < h, `${t.label} ${h}p past ${sec}s`);
+    }
   }
 
   console.log('nav-seo-links.test.ts: all checks passed');

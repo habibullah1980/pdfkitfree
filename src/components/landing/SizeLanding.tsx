@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ShareTool } from '@/components/ShareTool';
+import { AdviceSection, GuideLink, type GuideLinkProps } from '@/components/landing/AdviceSection';
+import type { SizeAdvice } from '@/lib/size-targets';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export interface SizeLandingProps {
@@ -16,6 +18,9 @@ export interface SizeLandingProps {
   faqs: { q: string; a: string }[];
   others: { href: string; label: string }[];
   ownLevel?: { href: string; label: string };
+  /** Extra advice specific to this page. */
+  advice?: SizeAdvice;
+  guide?: GuideLinkProps;
   /** Heading above the `others` links. */
   othersTitle?: string;
   children: React.ReactNode;
@@ -23,7 +28,7 @@ export interface SizeLandingProps {
 
 /** Shared layout for the "compress X to N size" landing pages. */
 export function SizeLanding(props: SizeLandingProps) {
-  const { heading, intro, path, privacyNote, breadcrumbs, steps, faqs, others, ownLevel, othersTitle = 'Other sizes', children } = props;
+  const { heading, intro, path, privacyNote, breadcrumbs, steps, faqs, others, ownLevel, othersTitle = 'Other sizes', advice, guide, children } = props;
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -71,6 +76,8 @@ export function SizeLanding(props: SizeLandingProps) {
           </ol>
         </section>
 
+        {advice && <AdviceSection {...advice} />}
+
         <section className="mb-14">
           <h2 className="text-2xl font-extrabold text-ink">Questions</h2>
           <div className="mt-5 divide-y divide-slate-100 rounded-3xl border-[1.5px] border-[#ECEBF8] bg-white">
@@ -82,6 +89,8 @@ export function SizeLanding(props: SizeLandingProps) {
             ))}
           </div>
         </section>
+
+        {guide && <GuideLink {...guide} />}
 
         <section className="mb-6">
           <h2 className="text-2xl font-extrabold text-ink">{othersTitle}</h2>

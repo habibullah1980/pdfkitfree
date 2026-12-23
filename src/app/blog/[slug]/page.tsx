@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/lib/blog-data';
+import { getToolBySlug, getToolPagePath } from '@/lib/platform-tools';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Calendar, Clock, User, ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 
@@ -9,6 +10,15 @@ interface ArticlePageProps {
   params: {
     slug: string;
   };
+}
+
+function relatedToolHref(slug: string): string {
+  const tool = getToolBySlug(slug);
+  return tool ? getToolPagePath(tool) : `/tools/${slug}`;
+}
+
+function relatedToolLabel(slug: string): string {
+  return getToolBySlug(slug)?.navLabel ?? slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 }
 
 export function generateStaticParams() {
@@ -68,6 +78,8 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
       url: 'https://www.pdfkitfree.online',
     },
   };
+
+  const relatedPosts = (post.relatedPostSlugs ?? []).map((s) => getBlogPostBySlug(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   // Schema.org FAQ structured data if present
   const faqJsonLd = post.faqs && post.faqs.length > 0 ? {
@@ -208,22 +220,37 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
           {post.relatedToolSlugs && post.relatedToolSlugs.length > 0 && (
             <div className="mt-6 pt-6 border-t border-brand-100">
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">
-                Related PDF Utilities
+                Related tools
               </p>
               <div className="flex flex-wrap justify-center gap-2">
                 {post.relatedToolSlugs.map((rSlug) => (
                   <Link
                     key={rSlug}
-                    href={`/tools/${rSlug}`}
+                    href={relatedToolHref(rSlug)}
                     className="inline-block rounded-md bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-brand-500 hover:text-brand-600 transition"
                   >
-                    {rSlug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+                    {relatedToolLabel(rSlug)}
                   </Link>
                 ))}
               </div>
             </div>
           )}
         </div>
+
+        {relatedPosts.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-xl font-bold text-slate-900">Related guides</h2>
+            <ul className="mt-4 space-y-2">
+              {relatedPosts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`} className="font-semibold text-brand-600 hover:underline">
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Back Link */}
         <div className="mt-10 pt-6 border-t border-slate-200">

@@ -4,14 +4,14 @@ import HomePageClient from './page-client';
 export const metadata: Metadata = {
   title: { absolute: 'Free Online PDF Tools: Merge, Compress & Sign | PDFKitFree' },
   description:
-    'Free PDF tools that run in your browser: merge, compress, split, sign, convert to Word, OCR and more, plus video and image tools. Nothing is uploaded.',
+    'Free PDF tools that run in your browser: merge, compress, split, sign, convert to Word, OCR and more, plus video and image tools. No sign-up needed.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
     title: 'Free Online PDF Tools: Merge, Compress & Sign | PDFKitFree',
     description:
-      'Free PDF tools that run in your browser: merge, compress, split, sign, convert to Word, OCR and more, plus video and image tools. Nothing is uploaded.',
+      'Free PDF tools that run in your browser: merge, compress, split, sign, convert to Word, OCR and more, plus video and image tools. No sign-up needed.',
     url: 'https://www.pdfkitfree.online',
     siteName: 'PDFKitFree',
     type: 'website',

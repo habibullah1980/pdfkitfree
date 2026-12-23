@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
       reply = `We provide over 38 browser-based PDF utilities on our [/tools](/tools) catalog, including:\n\n` +
         `• **Merge PDF**: Combine multiple PDFs in seconds with drag-and-drop.\n` +
         `• **Split & Remove Pages**: Extract exactly the pages you need.\n` +
-        `• **Video Compressor** ([/video-compressor](/video-compressor)): Shrink MP4/MOV/WebM video size up to 80% with zero cloud uploads.\n` +
+        `• **Video Compressor** ([/video-compressor](/video-compressor)): Shrink MP4/MOV/WebM video size up to 80%. Most videos are compressed in your browser.\n` +
         `• **Convert**: Convert between PDF and Word, Excel, PowerPoint, JPG, PNG, and PDF/A.\n` +
         `• **Security**: Protect or unlock PDFs, redact sensitive text, and add watermarks.`;
     } else if (query.includes('safe') || query.includes('privacy') || query.includes('security') || query.includes('upload') || query.includes('cloud')) {

@@ -221,9 +221,9 @@ export default function NdaSignerPage() {
   };
 
   return (
-    <div className="py-12 bg-white min-h-screen">
+    <div className="bg-white py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ label: 'NDA Generator', href: '/nda-generator' }, { label: 'Upload & Sign Document' }]} />
+        <Breadcrumbs items={[{ label: 'NDA & eSign', href: '/nda-esign' }, { label: 'Sign an NDA' }]} />
 
         {/* Header Banner */}
         <div className="max-w-4xl mb-8">
@@ -235,7 +235,7 @@ export default function NdaSignerPage() {
             Sign an NDA Online
           </h1>
           <p className="mt-2 text-base text-slate-600">
-            Sign non-disclosure agreements, contracts, or consent forms with customized electronic signatures, audit stamps, and complete client-side confidentiality.
+            Upload an NDA, contract or consent form, add your signature, and download the signed PDF. No account needed.
           </p>
         </div>
 

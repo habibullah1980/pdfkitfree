@@ -10,7 +10,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ToolDispatcher } from '@/components/ToolDispatcher';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
 import { getToolIconConfig } from '@/lib/tool-icons';
-import { getToolBySlug as getRegistryTool, getToolsByCategory } from '@/lib/platform-tools';
+import { getToolBySlug as getRegistryTool, getToolPagePath, getToolsByCategory } from '@/lib/platform-tools';
 import { getNavCategory, groupAnchor } from '@/lib/nav-categories';
 
 /** H1s that differ from the tool title (SEO spec B3). */
@@ -65,8 +65,8 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
 
   const seoData = getToolSeoData(tool.slug);
   const relatedTools = seoData.relatedToolSlugs
-    .map((s) => TOOLS.find((t) => t.slug === s))
-    .filter((t): t is typeof tool => Boolean(t))
+    .map((s) => getRegistryTool(s))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t))
     .slice(0, 4);
   const relatedBlog = seoData.relatedBlogSlug ? getBlogPostBySlug(seoData.relatedBlogSlug) : undefined;
   const reg = getRegistryTool(tool.slug);
@@ -251,7 +251,7 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
               {relatedTools.map((relTool) => (
                 <Link
                   key={relTool.slug}
-                  href={`/tools/${relTool.slug}`}
+                  href={getToolPagePath(relTool)}
                   className="group flex flex-col justify-between rounded-[18px] border-[1.5px] border-[#EEEDF8] p-4 transition hover:-translate-y-0.5 hover:border-brand-600"
                 >
                   <div>

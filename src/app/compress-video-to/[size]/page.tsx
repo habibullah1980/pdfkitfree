@@ -2,8 +2,9 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { VideoCompressorTool } from '@/components/VideoCompressorTool';
 import { SizeLanding } from '@/components/landing/SizeLanding';
-import { VIDEO_SIZE_TARGETS, findTarget } from '@/lib/size-targets';
+import { VIDEO_SIZE_TARGETS, findTarget, getVideoSizeAdvice } from '@/lib/size-targets';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { VIDEO_UPLOAD_ANSWER } from '@/lib/video-privacy';
 
 interface Props {
   params: { size: string };
@@ -54,7 +55,7 @@ export default function CompressVideoToSizePage({ params }: Props) {
         },
         {
           q: 'Is my video uploaded?',
-          a: 'Videos your browser can play (most MP4, MOV and WebM files) are compressed on your own device and never uploaded. Unusual formats are sent to our server to convert, then deleted right after.',
+          a: VIDEO_UPLOAD_ANSWER,
         },
         {
           q: 'Is there a watermark or time limit?',
@@ -69,6 +70,8 @@ export default function CompressVideoToSizePage({ params }: Props) {
         href: `/compress-video-to/${o.slug}`,
         label: `Compress video to ${o.label}`,
       }))}
+      advice={getVideoSizeAdvice(t)}
+      guide={{ href: '/blog/how-to-compress-a-video-for-email', label: 'How to compress a video for email, Discord or WhatsApp' }}
       ownLevel={{ href: '/video-compressor', label: 'Choose your own quality' }}
     >
       <VideoCompressorTool targetBytes={t.bytes} targetLabel={t.label} />
