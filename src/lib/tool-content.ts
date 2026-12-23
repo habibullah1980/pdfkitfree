@@ -1652,52 +1652,72 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   },
 
   'validate-signature': {
+    introHeading: 'What this check can and cannot tell you',
     introParagraph:
-      'Inspect digital signatures, cryptographic certificate blocks (PKCS#7, X.509), ByteRange coverage, and document integrity markers. Verify whether a signed PDF has been tampered with or modified since execution.',
+      'This free tool looks inside a PDF and tells you whether it contains a digital signature. It is a quick first check when someone sends you a file that is supposed to be signed. It does not confirm who the signer is or whether the file was changed after signing. For that, open the PDF in Adobe Acrobat Reader, which is free, and follow the steps below.',
+    howToHeading: 'How to verify a PDF signature',
     howToSteps: [
       {
-        title: 'Upload Signed Document',
-        description: 'Select the signed contract, agreement, or certificate you wish to audit.',
+        title: 'Check for a signature here',
+        description: 'Select the PDF. The report shows whether a digital signature was found and whether the file is encrypted.',
       },
       {
-        title: 'Audit Cryptographic Markers',
-        description: 'The validator inspects PKCS#7 signatures, certificate validity, and byte ranges.',
+        title: 'Open it in Acrobat Reader',
+        description: 'If a signature was found, open the same file in Adobe Acrobat Reader and open the Signatures panel.',
       },
       {
-        title: 'Review Audit Report',
-        description: 'View an instant structural inspection summary detailing signature validity and document integrity.',
+        title: 'Read the result',
+        description: 'Acrobat Reader shows who signed, whether it trusts the certificate and whether the document changed after signing.',
       },
     ],
     useCases: [
       {
-        title: 'Verifying Counterparty Contracts',
-        description: 'Ensure legal agreements have not been modified or tampered with after counterparties applied digital signatures.',
+        title: 'Signed contracts',
+        description: 'See whether the signed copy you received has a digital signature or only a picture of one.',
       },
       {
-        title: 'Auditing Digital Procurement Invoices',
-        description: 'Confirm that vendor invoices contain legitimate digital certificate signatures from approved corporate authorities.',
+        title: 'Invoices and certificates',
+        description: 'Check whether an invoice, diploma or official letter carries a digital signature before you verify it in full.',
       },
       {
-        title: 'Checking Academic Diplomas & Certificates',
-        description: 'Verify digital graduation credentials issued by universities with cryptographic seal markers.',
+        title: 'Before you edit a file',
+        description: 'Changing a digitally signed PDF can break its signature, so check first and keep the original.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'The PDF looks signed, but no signature was found',
+        paragraphs: [
+          'Then the signature is probably a drawn, typed or scanned mark. This is common and can still be valid for everyday agreements, but the file holds no certificate to check.',
+          'To confirm a signature like that, ask the signer directly, using contact details you already have. Compare the text with your own copy too.',
+        ],
+        links: [
+          { label: 'Guide: verify a PDF signature', href: '/blog/how-to-verify-a-pdf-signature' },
+          { label: 'Compare two PDF versions', href: '/tools/compare-pdf' },
+          { label: 'Sign a PDF', href: '/tools/sign-pdf' },
+        ],
       },
     ],
     faqs: [
       {
-        question: 'What is the difference between an electronic signature and a digital signature?',
-        answer: 'An electronic signature is a visual representation of consent (such as a drawn signature). A cryptographic digital signature embeds mathematical hashes and X.509 certificates to detect any subsequent file tampering.',
+        question: 'Can I verify a PDF signature online for free?',
+        answer: 'You can check here, for free, whether a PDF contains a digital signature. To verify the signer and see whether the file was changed, use a program that checks certificates, such as the free Adobe Acrobat Reader.',
       },
       {
-        question: 'What does the ByteRange parameter indicate?',
-        answer: 'The ByteRange defines the exact byte intervals covered by the cryptographic signature digest, proving that page content was not altered post-signing.',
+        question: 'What is the difference between an electronic and a digital signature?',
+        answer: 'An electronic signature is any mark that shows consent, such as a drawn or typed name. A digital signature uses a certificate, so software can check who signed and whether the file changed afterwards.',
       },
       {
-        question: 'Is my signed document sent to third-party verification servers?',
-        answer: 'No. Inspection of the PDF dictionary and signature fields is executed entirely inside your browser session.',
+        question: 'Does a missing digital signature mean the document is not valid?',
+        answer: 'No. Many valid agreements only have a drawn or typed signature. It means there is no certificate in the file to verify.',
+      },
+      {
+        question: 'Is my signed document uploaded?',
+        answer: 'No. The file is read in your browser and is not sent to our servers.',
       },
     ],
-    relatedToolSlugs: ['sign-pdf', 'pdf-to-pdfa', 'protect-pdf', 'nda-esign'],
-    relatedBlogSlug: 'how-to-create-and-sign-an-nda-online',
+    relatedToolSlugs: ['sign-pdf', 'compare-pdf', 'protect-pdf', 'nda-generator'],
+    relatedBlogSlug: 'how-to-verify-a-pdf-signature',
   },
 
   // 7. OTHER PDF TOOLS
@@ -1947,56 +1967,95 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   },
 
   'sign-pdf': {
+    introHeading: 'Sign a document online without printing it',
     introParagraph:
-      'Draw, type, or upload legally valid electronic signatures and place them anywhere on your contracts, NDAs, and agreements. Compliant with US ESIGN, UETA, and EU eIDAS electronic signature statutes with full client-side privacy.',
+      'Use this free tool to sign a PDF document online. Open the file, draw, type or upload your signature, and drag it onto the signature line. You can add as many signatures, dates, initials and text boxes as the document needs. Signing happens in your browser, so the PDF itself is never uploaded. There is no watermark and you do not need an account.',
+    howToHeading: 'How to sign a PDF online for free',
     howToSteps: [
       {
-        title: 'Choose PDF Agreement',
-        description: 'Open the contract or form requiring your digital signature.',
+        title: 'Open your PDF',
+        description: 'Click "Select PDF Document" or drag the file onto the page. Files up to 50 MB work.',
       },
       {
-        title: 'Create Your Signature',
-        description: 'Draw with mouse/finger, type a cursive signature, or upload a transparent signature image.',
+        title: 'Add your signature',
+        description: 'Draw it with a mouse or finger, type your name, or upload a PNG or JPG picture of it. Then drag it into place.',
       },
       {
-        title: 'Position & Stamp Date',
-        description: 'Drag your signature onto the signature line and optionally add date and initials stamps.',
-      },
-      {
-        title: 'Download Signed Document',
-        description: 'Save your finalized, legally executed PDF document.',
+        title: 'Finish and download',
+        description: 'Add a date, initials or text if needed, click "Sign & Finalize PDF" and download the signed copy.',
       },
     ],
     useCases: [
       {
-        title: 'Signing Freelance & Consulting Agreements',
-        description: 'Execute vendor contracts and service agreements without printing, pen signing, and scanning.',
+        title: 'Contracts and offers',
+        description: 'Sign a job offer, freelance contract or purchase order and send it back the same day.',
       },
       {
-        title: 'Executing Real Estate Leases & Consent Forms',
-        description: 'Sign rental agreements and liability waivers quickly on desktop or mobile devices.',
+        title: 'Leases and consent forms',
+        description: 'Sign rental papers, school forms and waivers on a phone or computer, with no printer or scanner.',
       },
       {
-        title: 'Approving Corporate Purchase Orders',
-        description: 'Authorize vendor requisitions with timestamped electronic signatures.',
+        title: 'Several signatures in one file',
+        description: 'Initial each page, sign the last one and add the date, all before you download.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Send a PDF for signature for free',
+        paragraphs: [
+          'To get a signature from someone else, sign your part here, download the PDF and email it to them. They can open it on this page, add their signature and send it back. Neither of you needs an account.',
+          'We do not send the document for you, track who has signed or send reminders. If you need that, or a detailed record of each signing step, use a dedicated e-signature service.',
+        ],
+        links: [
+          { label: 'Guide: send a PDF for signature', href: '/blog/how-to-send-a-pdf-for-signature-free' },
+          { label: 'Create and sign an NDA', href: '/nda-esign' },
+          { label: 'Fill in a PDF form first', href: '/tools/fill-pdf-form' },
+        ],
+      },
+      {
+        heading: 'Electronic signature or digital signature?',
+        paragraphs: [
+          'This tool adds an electronic signature: a visible mark that shows you agree. That is enough for many everyday agreements.',
+          'A digital signature is different. It uses a certificate to prove who signed and to show whether the file changed later. This tool does not add one. If you add a visible signature to a PDF that already has a digital signature, the existing one may no longer be valid.',
+        ],
+        links: [
+          { label: 'Check a PDF for a digital signature', href: '/tools/validate-signature' },
+          { label: 'Guide: verify a PDF signature', href: '/blog/how-to-verify-a-pdf-signature' },
+        ],
       },
     ],
     faqs: [
       {
-        question: 'Are electronic signatures on PDFKitFree legally binding?',
-        answer: 'Yes. Signatures created on PDFKitFree conform to the statutory requirements of the US ESIGN Act of 2000, Uniform Electronic Transactions Act (UETA), and EU eIDAS regulations for simple electronic signatures.',
+        question: 'How can I sign a PDF for free?',
+        answer: 'Open the PDF on this page, add your signature, drag it into place and click "Sign & Finalize PDF". Then download the signed copy. It is free, with no account and no watermark.',
       },
       {
-        question: 'Is my signature graphic or document uploaded to your server?',
-        answer: 'No. The signature is embedded into the PDF page coordinate matrix entirely inside your browser memory.',
+        question: 'Is my document uploaded?',
+        answer: 'No. The PDF is opened and signed in your browser. If you are signed in to an account, we save a history entry with the file name, size, page count and date, but not the document or your signature.',
       },
       {
-        question: 'Can I add a date stamp and initials alongside my signature?',
-        answer: 'Yes. You can toggle automated date stamps and initials blocks to accompany your signature placement.',
+        question: 'Is a signature made here legally valid?',
+        answer: 'In many countries, including the US, the UK and EU members, electronic signatures are generally accepted for ordinary agreements. Some documents, such as wills or property deeds, often need a handwritten or witnessed signature. Rules differ by country, so check if you are unsure.',
+      },
+      {
+        question: 'Can two people sign the same PDF?',
+        answer: 'Yes. The first person signs and downloads the PDF, then sends it to the second person, who opens it here and adds their own signature.',
+      },
+      {
+        question: 'Can I sign a PDF on my phone?',
+        answer: 'Yes. Open this page in your phone browser, choose the PDF and draw your signature with a finger. There is no app to install.',
+      },
+      {
+        question: 'Can I sign a Word document?',
+        answer: 'Convert it with our Word to PDF tool first, then sign the PDF.',
+      },
+      {
+        question: 'Why will my PDF not open?',
+        answer: 'It may have a password. Remove it with Unlock PDF (you need to know the password), then sign the unlocked copy.',
       },
     ],
-    relatedToolSlugs: ['nda-generator', 'nda-esign', 'validate-signature', 'protect-pdf'],
-    relatedBlogSlug: 'electronic-signature-legality-guide',
+    relatedToolSlugs: ['nda-esign', 'nda-generator', 'fill-pdf-form', 'validate-signature'],
+    relatedBlogSlug: 'how-to-send-a-pdf-for-signature-free',
   },
 
   // PHASE 1 NEW PDF TOOLS

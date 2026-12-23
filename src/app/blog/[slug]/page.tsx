@@ -174,6 +174,17 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
                     {p}
                   </p>
                 ))}
+                {section.links && (
+                  <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                    {section.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="font-bold text-brand-600 hover:underline">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </section>
             ))}
           </div>
@@ -205,7 +216,8 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
             Ready to use {post.primaryToolName}?
           </h3>
           <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
-            Process your PDF documents directly inside your browser with complete confidentiality, zero server uploads, and no subscription required.
+            {post.ctaText ??
+              'Process your PDF documents directly inside your browser with complete confidentiality, zero server uploads, and no subscription required.'}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
             <Link

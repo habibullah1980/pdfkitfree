@@ -8,6 +8,8 @@ const nextConfig = {
         destination: '/tools/remove-pages',
         permanent: true,
       },
+      // Old signing guide page, merged into the tool
+      { source: '/sign-pdf', destination: '/tools/sign-pdf', permanent: true },
       // Merged tool categories (navigation redesign, spec 7.2)
       { source: '/audio-tools', destination: '/video-tools', permanent: true },
       { source: '/design-tools', destination: '/image-tools', permanent: true },

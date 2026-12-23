@@ -18,7 +18,8 @@ const H1_OVERRIDES: Record<string, string> = {
   'compress-pdf': 'Compress PDF – Free PDF Compressor',
   'merge-pdf': 'Merge PDF Files',
   'extract-pages': 'Extract Pages from PDF',
-  'sign-pdf': 'Sign PDF Online',
+  'sign-pdf': 'Sign PDF Online Free',
+  'validate-signature': 'Check a PDF Signature Online',
 };
 
 interface ToolPageProps {
@@ -340,24 +341,13 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
               </div>
             )}
 
-            {/* Cross-link between Sign Tool and Legal Compliance Guide */}
             {tool.slug === 'sign-pdf' && (
-              <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-semibold text-teal-900">
-                    Electronic Signature Legality & Compliance
-                  </p>
-                  <p className="text-xs text-teal-700">
-                    Learn how PDFKitFree client-side electronic signatures comply with ESIGN Act & UETA standards.
-                  </p>
-                </div>
-                <Link
-                  href="/sign-pdf"
-                  className="inline-flex items-center gap-1 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800 transition flex-shrink-0"
-                >
-                  Read Compliance Guide &rarr;
+              <p className="mt-6 text-sm text-ink-soft">
+                Not sure if an electronic signature is enough?{' '}
+                <Link href="/blog/electronic-signature-legality-guide" className="font-bold text-brand-600 hover:underline">
+                  Read the guide to electronic signature law
                 </Link>
-              </div>
+              </p>
             )}
 
             {/* Category Cluster Jump Links */}

@@ -3,6 +3,7 @@ import { VIDEO_UPLOAD_ANSWER } from '@/lib/video-privacy';
 export interface BlogSection {
   heading: string;
   body: string[];
+  links?: { label: string; href: string }[];
 }
 
 export interface BlogPost {
@@ -18,6 +19,8 @@ export interface BlogPost {
   primaryToolName: string;
   /** Overrides /tools/{primaryToolSlug} for pages outside the tool catalogue. */
   primaryToolHref?: string;
+  /** Replaces the PDF-specific sentence in the box at the end of the post. */
+  ctaText?: string;
   relatedToolSlugs?: string[];
   /** Other guides to link at the end of the post. */
   relatedPostSlugs?: string[];
@@ -245,7 +248,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Legal Operations Team',
     primaryToolSlug: 'sign-pdf',
     primaryToolName: 'Sign PDF Online',
-    relatedPostSlugs: ['how-to-create-and-sign-an-nda-online', 'how-to-sign-pdf-on-phone'],
+    relatedPostSlugs: ['how-to-verify-a-pdf-signature', 'how-to-create-and-sign-an-nda-online', 'how-to-sign-pdf-on-phone'],
     relatedToolSlugs: ['nda-esign', 'nda-generator', 'sign-pdf', 'validate-signature', 'protect-pdf', 'flatten-pdf'],
     content: [
       'In the modern business landscape, paperless document execution is not merely a convenience—it is an operational requirement. The US ESIGN Act (2000) and the EU eIDAS regulation provide clear legal standing for digital execution of agreements.',
@@ -426,7 +429,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'sign-pdf',
     primaryToolName: 'Sign PDF',
-    relatedPostSlugs: ['how-to-create-and-sign-an-nda-online', 'electronic-signature-legality-guide'],
+    relatedPostSlugs: ['how-to-send-a-pdf-for-signature-free', 'how-to-create-and-sign-an-nda-online', 'electronic-signature-legality-guide'],
     relatedToolSlugs: ['nda-generator', 'sign-pdf', 'fill-pdf-form', 'add-image-pdf', 'protect-pdf'],
     content: [
       'Someone emails you a form to sign and you are away from your desk. Printing, signing, scanning and emailing it back takes ages. You can do the whole thing on your phone instead.',
@@ -437,7 +440,7 @@ export const BLOG_POSTS: BlogPost[] = [
         body: [
           'Open the Sign PDF tool in Chrome or Safari on your phone and choose the PDF from your files or email attachments.',
           'Draw your signature with your finger, or type your name to create one.',
-          'Place the signature on the right page and line, resize it if needed, and add the date.',
+          'Drag the signature onto the right line with your finger, and add the date.',
           'Download the signed PDF and send it back.',
         ],
       },
@@ -465,8 +468,9 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'compress-pdf',
     primaryToolName: 'Video Compressor',
     primaryToolHref: '/compress-video-to/25mb',
-    relatedPostSlugs: ['how-to-compress-an-image-to-50kb', 'how-to-compress-pdf-for-email'],
-    relatedToolSlugs: ['compress-pdf', 'optimize-web-pdf', 'repair-pdf'],
+    relatedPostSlugs: ['how-to-compress-video-without-losing-quality', 'how-to-compress-an-image-to-50kb'],
+    ctaText: 'Free, no watermark and no account. Most videos are compressed on your own device.',
+    relatedToolSlugs: ['video-compressor', 'video-trimmer', 'video-to-mp3'],
     content: [
       'A one minute video from a modern phone is often 100 MB or more. That is far over what email and most chat apps accept, so the upload fails or the app squeezes it into a blurry mess.',
       'You can do better by compressing it yourself to just under the limit. That way you choose the size and keep as much quality as the limit allows.',
@@ -476,7 +480,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Pick the size you need',
         body: [
           'Email: Gmail and Outlook.com accept attachments up to about 20 to 25 MB, so use Compress Video to 25 MB (or 20 MB to be safe with older mail servers).',
-          'Discord and Slack: free accounts have small upload limits, so Compress Video to 10 MB or 8 MB is the usual choice.',
+          'Discord: free accounts can upload files up to 20 MB, so use Compress Video to 20 MB. Paid plans allow more.',
           'Forms and support tickets: many accept 5 MB to 50 MB. Check the limit shown on the form and choose the next size down.',
         ],
       },
@@ -548,9 +552,9 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'how-to-create-and-sign-an-nda-online',
-    title: 'How to Create and Sign an NDA Online for Free',
-    seoTitle: 'How to Create & Sign an NDA Online (Free) | PDFKitFree',
-    excerpt: 'A non-disclosure agreement protects ideas you share with freelancers, partners or investors. Here is how to create one from a template and sign it online.',
+    title: 'How to Create, Send and Sign an NDA Online for Free',
+    seoTitle: 'How to Sign an NDA Online, Step by Step | PDFKitFree',
+    excerpt: 'Need an NDA signed? Here is how to create one from a free template, sign it online, and get the other person’s signature without printing anything.',
     date: '2026-11-27',
     readTime: '5 min read',
     category: 'Business',
@@ -558,7 +562,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'sign-pdf',
     primaryToolName: 'NDA & eSign',
     primaryToolHref: '/nda-esign',
-    relatedPostSlugs: ['electronic-signature-legality-guide', 'how-to-sign-pdf-on-phone'],
+    relatedPostSlugs: ['how-to-send-a-pdf-for-signature-free', 'electronic-signature-legality-guide'],
     relatedToolSlugs: ['nda-generator', 'sign-pdf', 'validate-signature', 'fill-pdf-form', 'protect-pdf'],
     content: [
       'A non-disclosure agreement (NDA) is a short contract in which one or both sides promise to keep shared information confidential. Startups use them before pitching, companies use them with contractors, and freelancers use them with clients.',
@@ -585,13 +589,220 @@ export const BLOG_POSTS: BlogPost[] = [
         body: [
           'Open NDA & eSign and choose a one-way or mutual template. Fill in the parties, purpose and duration.',
           'Review the text, then sign by drawing or typing your name.',
-          'Already have an NDA as a PDF? Use Upload & sign an NDA to add your signature to it and download the signed copy.',
+        ],
+        links: [{ label: 'Create and eSign an NDA', href: '/nda-esign' }],
+      },
+      {
+        heading: 'Sign an NDA that someone sent you',
+        body: [
+          'Read it first. Check what counts as confidential, how long the duty lasts, which law applies and whether there are extra promises such as a non-compete clause. Ask for changes before you sign, not after.',
+          'Then open the PDF on the Sign an NDA page, add your signature and the date, and download the signed copy. You do not need an account for this.',
+        ],
+        links: [{ label: 'Sign an NDA you received', href: '/nda-generator' }],
+      },
+      {
+        heading: 'Get the other signature',
+        body: [
+          'Send the PDF you signed to the other person by email. They can open it on the same page, add their signature and return it.',
+          'Check that the returned copy has the same text as the one you signed. Both sides should keep the version with both signatures, and nobody should share confidential details before it is complete.',
         ],
       },
     ],
     faqs: [
       { question: 'Are electronic signatures valid?', answer: 'In many countries, including the US (ESIGN Act), the EU (eIDAS) and the UK, electronic signatures are generally accepted for ordinary contracts such as NDAs. Rules differ by country and document type, so check if you are unsure.' },
       { question: 'Do I need an account?', answer: 'The NDA templates need a free account so your signing records are kept. Signing a PDF you already have does not.' },
+    ],
+  },
+  {
+    slug: 'how-to-compress-video-without-losing-quality',
+    title: 'How to Compress a Video Without Losing Quality You Can See',
+    seoTitle: 'Compress Video Without Losing Quality, Free | PDFKitFree',
+    excerpt: 'Every smaller video gives up some detail, but you can often hide the loss. Here are the settings to choose, in the order that matters.',
+    date: '2026-12-23',
+    readTime: '4 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'video-compressor',
+    primaryToolName: 'Video Compressor',
+    primaryToolHref: '/video-compressor',
+    ctaText: 'Free, no watermark and no account. Most videos are compressed on your own device.',
+    relatedToolSlugs: ['video-compressor', 'video-trimmer', 'video-muter', 'video-to-gif'],
+    relatedPostSlugs: ['how-to-compress-a-video-for-email', 'how-to-compress-an-image-to-50kb'],
+    content: [
+      'Compressing a video almost always removes some information. What you can do is remove detail that nobody will notice. A phone recording often uses far more data than it needs for a small screen, so there is usually room to shrink it.',
+      'The steps below go from no visible loss to more. Stop as soon as the file is small enough.',
+    ],
+    sections: [
+      {
+        heading: '1. Cut the parts you do not need',
+        body: [
+          'File size grows with length. Removing ten seconds at the start and end makes the file smaller, and you do not have to lower the quality of the rest to get there.',
+        ],
+        links: [{ label: 'Trim a video', href: '/tools/video-trimmer' }],
+      },
+      {
+        heading: '2. Start with High Quality',
+        body: [
+          'In the Video Compressor, choose High Quality and keep Match Original as the resolution. Check the estimated size before you start.',
+          'As a guide, one minute of 1080p video comes to about 34 MB on High Quality, 21 MB on Balanced and 12 MB on Small File. The real size depends on your clip and browser.',
+          'If the estimate is close to your original size, the video is already well compressed. Compressing it again would cost quality and save little.',
+        ],
+        links: [{ label: 'Open the Video Compressor', href: '/video-compressor' }],
+      },
+      {
+        heading: '3. Lower the resolution before the quality',
+        body: [
+          'If the file is still too big, go down one step in resolution, for example from 4K to 1080p, or from 1080p to 720p. On a phone, 720p usually still looks sharp.',
+          'A clean 720p video tends to look better than a 1080p video with blocky patches, because the same amount of data is spread over fewer pixels.',
+          'Keep the higher resolution for screen recordings and slides, where small text has to stay readable.',
+        ],
+      },
+      {
+        heading: '4. Keep the original and compress once',
+        body: [
+          'Each round of compression removes more detail. Always start again from the original file instead of compressing a copy that is already compressed.',
+          'Watch the result at full screen before you delete anything. Look at faces, text and fast movement, because problems show there first.',
+        ],
+      },
+      {
+        heading: 'What to expect from the tool',
+        body: [
+          'Videos your browser can open are processed as they play, so a three minute clip takes about three minutes. Keep the tab open and in front until it finishes.',
+          'The result has up to 30 frames per second. If you need smooth 60 frames per second footage, such as sport or gaming, use a desktop program instead.',
+          'If you have to meet a fixed limit, use a page that aims for an exact size.',
+        ],
+        links: [
+          { label: 'Compress a video to 10 MB', href: '/compress-video-to/10mb' },
+          { label: 'Compress a video to 25 MB', href: '/compress-video-to/25mb' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Can a video be compressed with no quality loss at all?', answer: 'Not in a way that saves much space. Normal video compression always drops some detail. The aim is to keep the loss too small to see at the size people will watch it.' },
+      { question: 'Which setting should I choose?', answer: 'Start with High Quality at the original resolution. If the file is too big, go down one resolution step, then try Balanced.' },
+      { question: 'Is my video uploaded?', answer: VIDEO_UPLOAD_ANSWER },
+    ],
+  },
+  {
+    slug: 'how-to-send-a-pdf-for-signature-free',
+    title: 'How to Send a PDF for Signature for Free',
+    seoTitle: 'How to Send a PDF for Signature for Free | PDFKitFree',
+    excerpt: 'You can collect a signature with a free signing page and an ordinary email. Here is the process, and when a paid e-signature service is worth it.',
+    date: '2026-12-23',
+    readTime: '4 min read',
+    category: 'Business',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'sign-pdf',
+    primaryToolName: 'Sign PDF',
+    relatedToolSlugs: ['sign-pdf', 'nda-esign', 'fill-pdf-form', 'word-to-pdf', 'compare-pdf'],
+    relatedPostSlugs: ['how-to-create-and-sign-an-nda-online', 'how-to-sign-pdf-on-phone', 'how-to-verify-a-pdf-signature'],
+    content: [
+      'Services that send documents for signature often limit how many you can send for free, or ask you to start a subscription. For one contract, quote or form, you can do it with email and a free signing tool.',
+      'PDFKitFree does not send the email for you. You send the file yourself, and the other person signs it in their browser without an account.',
+    ],
+    sections: [
+      {
+        heading: 'Step by step',
+        body: [
+          'Save the final version as a PDF. If it is a Word document, convert it first, so the layout stays the same on every device.',
+          'Sign your part, if you need to. Open the PDF in Sign PDF, add your signature and the date, and download it.',
+          'Email the PDF with a link to the signing page. Say which page to sign and when you need it back.',
+          'The other person opens the PDF on that page, adds their signature and sends the signed copy back to you.',
+          'Check the returned copy, then send the final version to everyone who signed.',
+        ],
+        links: [
+          { label: 'Sign a PDF', href: '/tools/sign-pdf' },
+          { label: 'Convert Word to PDF', href: '/tools/word-to-pdf' },
+        ],
+      },
+      {
+        heading: 'A message you can copy',
+        body: [
+          '“Hi, the agreement is attached. Please sign on page 3 and send it back by Friday. You can sign it for free, without an account, at pdfkitfree.online/tools/sign-pdf. Please keep a copy for yourself.”',
+        ],
+      },
+      {
+        heading: 'Check the copy you get back',
+        body: [
+          'A PDF can be changed before it is returned. Compare the text with the version you sent, above all the names, amounts and dates.',
+          'Keep the emails with the signed file. They help to show who sent it and when.',
+        ],
+        links: [{ label: 'Compare two PDFs', href: '/tools/compare-pdf' }],
+      },
+      {
+        heading: 'More than one signer',
+        body: [
+          'Send the file to one person at a time and pass on the latest signed copy. If several people sign separate copies at once, you end up with several files that each have one signature.',
+        ],
+      },
+      {
+        heading: 'When a dedicated service is the better choice',
+        body: [
+          'Use an e-signature service when you need reminders, a fixed signing order, a log of who opened and signed the file, or an identity check. It also makes sense when you send many documents each month.',
+          'Some documents need a handwritten, witnessed or certificate-based signature. The rules depend on the country and the type of document, so check first for property, family and court papers.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Does the other person need an account?', answer: 'No. They can open the PDF in Sign PDF, add their signature and download it without signing up.' },
+      { question: 'Can PDFKitFree email the document or remind people?', answer: 'No. You send the file yourself by email or chat. We also cannot show you whether the other person has opened or signed it.' },
+      { question: 'Should I put a password on the PDF first?', answer: 'Not before it is signed, because a protected PDF has to be unlocked before a signature can be added. You can protect the final copy once everyone has signed.' },
+    ],
+  },
+  {
+    slug: 'how-to-verify-a-pdf-signature',
+    title: 'How to Verify a PDF Signature for Free',
+    seoTitle: 'How to Verify a PDF Signature Online or Offline | PDFKitFree',
+    excerpt: 'Find out whether a PDF is digitally signed, who signed it and whether the file was changed afterwards, using free tools.',
+    date: '2026-12-23',
+    readTime: '3 min read',
+    category: 'Security',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'validate-signature',
+    primaryToolName: 'the signature check',
+    relatedToolSlugs: ['validate-signature', 'compare-pdf', 'inspect-pdf', 'sign-pdf'],
+    relatedPostSlugs: ['electronic-signature-legality-guide', 'how-to-send-a-pdf-for-signature-free'],
+    content: [
+      'A signature you can see on the page proves very little by itself. Anyone can paste a picture of a signature into a PDF. What software can verify is a digital signature, which is stored inside the file together with a certificate.',
+      'So the first question is which kind you have.',
+    ],
+    sections: [
+      {
+        heading: 'Step 1: see if there is a digital signature',
+        body: [
+          'Open the PDF in our signature check. It tells you whether the file contains a digital signature. The file is read in your browser and is not uploaded.',
+          'This first check does not tell you whether the signature is genuine.',
+        ],
+        links: [{ label: 'Check a PDF for a signature', href: '/tools/validate-signature' }],
+      },
+      {
+        heading: 'Step 2: verify it in Adobe Acrobat Reader',
+        body: [
+          'Open the file in Adobe Acrobat Reader, which is free, and open the Signatures panel. Choose the option to validate the signatures.',
+          'Look at three things: the name of the signer, whether the certificate is trusted, and whether the document was changed after it was signed.',
+        ],
+      },
+      {
+        heading: 'What the result means',
+        body: [
+          'Signature is valid: the file has not been changed since it was signed, and Acrobat Reader trusts the certificate.',
+          'Identity is unknown or could not be verified: the certificate is not on the list that Acrobat Reader trusts. The signature may still be genuine. Ask the signer or the organization how to confirm the certificate.',
+          'Signature is invalid, or the document was changed: do not rely on this copy. Ask for the original file.',
+        ],
+      },
+      {
+        heading: 'If there is only a drawn or typed signature',
+        body: [
+          'There is no certificate to check, so confirm it with the person. Call or write to them using contact details you already have, not the ones in the document.',
+          'If you have your own copy of the text, compare the two files to spot changed words or numbers.',
+        ],
+        links: [{ label: 'Compare two PDFs', href: '/tools/compare-pdf' }],
+      },
+    ],
+    faqs: [
+      { question: 'Can I verify a PDF signature online?', answer: 'You can check online whether a PDF contains a digital signature. To confirm the signer and see later changes, use software that checks certificates, such as Adobe Acrobat Reader.' },
+      { question: 'Why does a valid signature disappear after printing or scanning?', answer: 'The digital signature is part of the original file, not of the picture on the page. A scan or a new PDF made by printing does not contain it, so always keep the original.' },
+      { question: 'Do signatures made with PDFKitFree Sign PDF pass this check?', answer: 'No. Sign PDF adds a visible electronic signature without a certificate, so this check reports that no digital signature was found.' },
     ],
   },
 ];

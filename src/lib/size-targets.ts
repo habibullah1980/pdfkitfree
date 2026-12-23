@@ -28,10 +28,10 @@ export function getSizeTarget(slug: string): SizeTarget | undefined {
 /** "Compress video to N MB" pages. Use cases avoid naming exact limits of apps that change them often. */
 export const VIDEO_SIZE_TARGETS: SizeTarget[] = [
   { slug: '5mb', label: '5 MB', bytes: 5 * MB, useCase: 'website forms and support tickets with small upload limits' },
-  { slug: '8mb', label: '8 MB', bytes: 8 * MB, useCase: 'chat apps and older Discord upload limits' },
-  { slug: '10mb', label: '10 MB', bytes: 10 * MB, useCase: 'Discord, Slack and chat apps with a 10 MB cap' },
+  { slug: '8mb', label: '8 MB', bytes: 8 * MB, useCase: 'chat apps and forms with small upload limits' },
+  { slug: '10mb', label: '10 MB', bytes: 10 * MB, useCase: 'company mail servers, forms and chat apps with a 10 MB cap' },
   { slug: '16mb', label: '16 MB', bytes: 16 * MB, useCase: 'messaging apps and phones with limited data' },
-  { slug: '20mb', label: '20 MB', bytes: 20 * MB, useCase: 'email services with a 20 MB attachment limit' },
+  { slug: '20mb', label: '20 MB', bytes: 20 * MB, useCase: 'free Discord accounts and email services with a 20 MB limit' },
   { slug: '25mb', label: '25 MB', bytes: 25 * MB, useCase: 'Gmail and other email attachments' },
   { slug: '50mb', label: '50 MB', bytes: 50 * MB, useCase: 'course portals, job applications and cloud forms' },
   { slug: '100mb', label: '100 MB', bytes: 100 * MB, useCase: 'large uploads, portfolios and shared drives' },

@@ -83,7 +83,7 @@ export default function NotFound() {
               Protect PDF
             </Link>
             <Link
-              href="/sign-pdf"
+              href="/tools/sign-pdf"
               className="p-2.5 rounded-lg border border-slate-200 hover:border-brand-300 hover:bg-brand-50/50 font-medium text-slate-700 transition text-center"
             >
               Sign PDF

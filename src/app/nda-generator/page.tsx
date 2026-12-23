@@ -5,14 +5,14 @@ import { ToolJsonLd, type Faq } from '@/components/landing/ToolJsonLd';
 import NdaGeneratorClient from './page-client';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Sign an NDA Online Free – Upload & eSign | PDFKitFree' },
+  title: { absolute: 'Sign an NDA Online Free, No Account Needed | PDFKitFree' },
   description:
-    'Upload your NDA or any agreement as a PDF, draw or type your signature, place it on the page and download the signed copy. Free, right in your browser.',
+    'Got an NDA to sign? Open the PDF, draw or type your signature, place it on the page and download the signed copy. Free, and the file stays on your device.',
   alternates: {
     canonical: '/nda-generator',
   },
   openGraph: {
-    title: 'Sign an NDA Online Free – Upload & eSign | PDFKitFree',
+    title: 'Sign an NDA Online Free, No Account Needed | PDFKitFree',
     description:
       'Upload your NDA as a PDF, add your signature and download the signed copy.',
     url: `${SITE_CONFIG.url}/nda-generator`,
@@ -36,6 +36,14 @@ const faqs: Faq[] = [
   {
     q: 'Can two people sign the same NDA?',
     a: 'Yes. Sign it, download it and send the signed PDF to the other person. They can open it here and add their own signature.',
+  },
+  {
+    q: 'Can I sign an NDA on my phone?',
+    a: 'Yes. Open this page in your phone browser, choose the PDF, draw your signature with a finger and drag it into place. There is no app to install.',
+  },
+  {
+    q: 'What if I have to sign or initial several pages?',
+    a: 'This page places one signature at a time, with an optional date and initials beside it. Use our Sign PDF tool instead when you need several signatures, dates or initials in the same document.',
   },
   {
     q: 'Which files can I sign?',
@@ -73,6 +81,13 @@ export default function NdaGeneratorPage() {
             ],
           },
           {
+            heading: 'After you sign',
+            paragraphs: [
+              'Download the signed PDF and send it back to the person who asked for it. If they still need to sign, they can open your copy on this page and add their signature next to yours.',
+              'Keep your own copy. Nothing is stored here, so a signed file cannot be recovered from this page once you close it.',
+            ],
+          },
+          {
             heading: 'Do you need to write the NDA first?',
             paragraphs: [
               'This page signs a document you already have. If you still need one, the NDA generator creates a one-way or mutual agreement from a template, and you can sign it in the same place with a free account.',
@@ -83,9 +98,11 @@ export default function NdaGeneratorPage() {
         faqs={faqs}
         links={[
           { href: '/nda-esign', label: 'Create an NDA from a template' },
+          { href: '/tools/sign-pdf', label: 'Sign several pages of a PDF' },
           { href: '/tools/word-to-pdf', label: 'Convert Word to PDF' },
           { href: '/tools/unlock-pdf', label: 'Remove a PDF password' },
           { href: '/blog/how-to-create-and-sign-an-nda-online', label: 'Guide: create and sign an NDA' },
+          { href: '/blog/how-to-send-a-pdf-for-signature-free', label: 'Guide: send a PDF for signature' },
           { href: '/blog/how-to-sign-pdf-on-phone', label: 'Guide: sign a PDF on your phone' },
         ]}
       />

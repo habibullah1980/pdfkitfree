@@ -32,6 +32,7 @@ async function main() {
     '/data-tools': '/developer-tools',
     '/document-tools': '/text-tools',
     '/email-tools': '/all-tools',
+    '/sign-pdf': '/tools/sign-pdf',
   };
   for (const [source, destination] of Object.entries(expected)) {
     const r = redirects.find((x) => x.source === source);
@@ -85,9 +86,9 @@ async function main() {
     }
   }
 
-  /* The three main PDF pages: search copy and working in-text links */
+  /* The main PDF pages: search copy and working in-text links */
   const sitePaths = new Set(buildSitemap(false).map((e) => new URL(e.url).pathname));
-  for (const slug of ['extract-pages', 'compress-pdf', 'merge-pdf']) {
+  for (const slug of ['extract-pages', 'compress-pdf', 'merge-pdf', 'sign-pdf']) {
     const tool = TOOLS.find((t) => t.slug === slug)!;
     const seo = TOOL_SEO_DATA[slug];
     assert.ok(tool.metaTitle.length <= 60, `${slug} title is ${tool.metaTitle.length} characters`);
@@ -99,6 +100,13 @@ async function main() {
     for (const l of (seo.sections ?? []).flatMap((x) => x.links ?? [])) {
       assert.ok(sitePaths.has(l.href), `${slug} links to ${l.href}, which is not in the sitemap`);
       assert.notEqual(l.href, `/tools/${slug}`, `${slug} links to itself`);
+    }
+  }
+
+  /* Links inside guides resolve */
+  for (const post of BLOG_POSTS) {
+    for (const l of (post.sections ?? []).flatMap((x) => x.links ?? [])) {
+      assert.ok(sitePaths.has(l.href), `${post.slug} links to ${l.href}, which is not in the sitemap`);
     }
   }
 

@@ -53,7 +53,7 @@ const HUB_CONFIGS: HubConfig[] = [
     metaDescription:
       'Free video tools in your browser: compress MP4 and MOV files for email or WhatsApp, convert video to MP3 and make GIFs. No upload and no sign-up needed.',
     sizeRoute: 'compress-video-to',
-    guideSlugs: ['how-to-compress-a-video-for-email'],
+    guideSlugs: ['how-to-compress-a-video-for-email', 'how-to-compress-video-without-losing-quality'],
   },
   {
     id: 'image',
