@@ -12,7 +12,6 @@ const PUBLIC_PAGE_PREFIXES = [
   '/ai',
   '/video-compressor',
   '/nda-esign',
-  '/sign-pdf',
   '/nda-generator',
   '/blog',
   '/about',

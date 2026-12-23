@@ -17,14 +17,14 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Free Video Compressor – Compress MP4 & MOV | PDFKitFree' },
+  title: { absolute: 'Video Compressor – Compress Video Online Free | PDFKitFree' },
   description:
-    'Free online video compressor with no watermark. Shrink MP4, MOV and WebM videos for email, Discord and WhatsApp. Most videos never leave your browser.',
+    'Compress video online for free, with no watermark or sign-up. Make MP4, MOV and WebM files smaller for email and chat. Most videos stay on your device.',
   alternates: {
     canonical: '/video-compressor',
   },
   openGraph: {
-    title: 'Free Video Compressor – Compress MP4 & MOV | PDFKitFree',
+    title: 'Video Compressor – Compress Video Online Free | PDFKitFree',
     description:
       'Shrink MP4, MOV and WebM videos with no watermark. Most videos are compressed in your browser.',
     url: 'https://www.pdfkitfree.online/video-compressor',
@@ -39,20 +39,32 @@ export default function VideoCompressorPage() {
       a: VIDEO_UPLOAD_ANSWER,
     },
     {
-      q: 'Which video formats and codecs are supported?',
+      q: 'How do I compress a video for free?',
+      a: 'Choose your video on this page, pick Small File, Balanced or High Quality, and press "Compress Video Now". Then download the smaller file. There is no watermark and no account.',
+    },
+    {
+      q: 'Can I compress a video without losing quality?',
+      a: 'All normal video compression removes some detail, but the loss can be hard to see. Start with High Quality at the original resolution. If the file is still too big, go down one resolution step before you choose a lower preset.',
+    },
+    {
+      q: 'How long does it take?',
+      a: 'About as long as the video plays, because your browser records a smaller copy while it runs. A three minute clip takes about three minutes. Keep the tab open and in front until it is done.',
+    },
+    {
+      q: 'Which video formats work?',
       a: 'MP4, MOV and WebM files work in most browsers. MKV, AVI, WMV and some HEVC videos often cannot be opened by a browser, so those are converted on our server and must be 4 MB or smaller.',
     },
     {
-      q: 'What compression preset should I choose?',
-      a: 'Choose "Small File" for email attachments, Discord (8MB limit), Slack, or WhatsApp. Choose "Balanced" for web embedding or general sharing where you need a great mix of clarity and size reduction. Choose "High Quality" if you are preserving presentation slides or crisp text.',
+      q: 'Will I get an MP4 file?',
+      a: 'Usually, if you choose MP4. Some browsers, such as Firefox, may not be able to record MP4 and will save a WebM file instead. If you need MP4, use a current version of Chrome, Edge or Safari.',
     },
     {
-      q: 'Is there a video file size limit?',
-      a: 'Files your browser can open are processed in your device memory, so files up to 800 MB compress smoothly on most modern computers. For extremely large multi-gigabyte 4K recordings, browser RAM constraints can occasionally trigger memory alerts.',
+      q: 'Is there a file size limit?',
+      a: 'We do not set a limit for videos that your browser can open. Very long or 4K videos depend on the memory and speed of your device, so trim them first if your browser struggles.',
     },
     {
-      q: 'Will my video lose audio during compression?',
-      a: 'No. pdfkitfree taps into your browser’s Web Audio API to preserve audio tracks and sync them with the compressed visual frames in the output container.',
+      q: 'Why did my video not get smaller?',
+      a: 'It was probably compressed well already, which is common for videos saved from chat apps. Choose a lower resolution or the Small File preset, or keep the original.',
     },
   ];
 
@@ -80,13 +92,13 @@ export default function VideoCompressorPage() {
           </h1>
 
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Shrink MP4, MOV, and WebM video files right in your browser. Reduce file size up to 80% for email, messaging, and web publishing.
+            Compress video online for free and make MP4, MOV and WebM files small enough for email, chat apps and uploads. No watermark and no sign-up.
           </p>
         </div>
 
         <nav aria-label="Compress to a size" className="mb-6 flex flex-wrap items-center gap-2 text-sm">
           <span className="font-semibold text-slate-600">Need an exact size?</span>
-          {VIDEO_SIZE_TARGETS.filter((t) => ['8mb', '10mb', '16mb', '25mb', '50mb'].includes(t.slug)).map((t) => (
+          {VIDEO_SIZE_TARGETS.filter((t) => ['8mb', '10mb', '20mb', '25mb', '50mb'].includes(t.slug)).map((t) => (
             <Link key={t.slug} href={`/compress-video-to/${t.slug}`} className="rounded-full bg-brand-50 px-3 py-1.5 font-bold text-brand-700 hover:bg-brand-100">
               Under {t.label}
             </Link>
@@ -114,9 +126,9 @@ export default function VideoCompressorPage() {
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4">
               <Zap className="h-6 w-6" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">No Queue or Waiting Line</h3>
+            <h3 className="text-base font-bold text-slate-900">No Watermark, No Account</h3>
             <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Cloud compressors make you wait in queues or throttle speeds for free users. Local execution utilizes your GPU and multi-core CPU directly.
+              Your video is saved without a logo or added frames. You do not have to sign up or install an app to use it.
             </p>
           </div>
 
@@ -124,9 +136,9 @@ export default function VideoCompressorPage() {
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-600 mb-4">
               <Cpu className="h-6 w-6" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">Adaptive Presets & Scaling</h3>
+            <h3 className="text-base font-bold text-slate-900">Choose Quality and Resolution</h3>
             <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Choose from Small File, Balanced, and High Quality, or scale down from 4K/1080p to 720p or 480p to hit exact size thresholds.
+              Pick Small File, Balanced or High Quality, and keep the resolution or lower it to 1080p, 720p, 480p or 360p. You see an estimated size first.
             </p>
           </div>
         </div>
@@ -135,10 +147,10 @@ export default function VideoCompressorPage() {
         <section className="py-12">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-              How to Compress Videos Online for Free
+              How to Compress a Video Online for Free
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Three simple steps to optimize your video files without installing heavy desktop software.
+              Three steps, with nothing to install.
             </p>
           </div>
 
@@ -173,6 +185,43 @@ export default function VideoCompressorPage() {
               </p>
             </div>
           </div>
+        </section>
+
+        {/* Which settings to use, with links to related tools */}
+        <section className="mx-auto max-w-4xl py-8">
+          <h2 className="text-2xl font-bold text-slate-900">Which settings should I choose?</h2>
+          <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-700">
+            <p>
+              <strong>Email and chat:</strong> choose Small File at 720p. One minute comes to about 7 MB. If there is a
+              fixed limit, use an exact size page above, which works out the settings for you.
+            </p>
+            <p>
+              <strong>Websites and sharing:</strong> Balanced at 1080p comes to about 21 MB per minute, or about 12 MB at
+              720p.
+            </p>
+            <p>
+              <strong>Slides and screen recordings:</strong> choose High Quality and keep the original resolution, so small
+              text stays readable. One minute at 1080p comes to about 34 MB.
+            </p>
+            <p>
+              Size grows with length, so cut the parts you do not need first. The result has up to 30 frames per second.
+            </p>
+          </div>
+          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            {[
+              { href: '/tools/video-trimmer', label: 'Trim a video' },
+              { href: '/tools/video-muter', label: 'Remove the sound' },
+              { href: '/video-to-gif', label: 'Turn a clip into a GIF' },
+              { href: '/blog/how-to-compress-video-without-losing-quality', label: 'Guide: keep the quality' },
+              { href: '/blog/how-to-compress-a-video-for-email', label: 'Guide: send a video by email' },
+            ].map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="font-bold text-brand-600 hover:underline">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* FAQs Section */}
@@ -212,7 +261,7 @@ export default function VideoCompressorPage() {
               Need to compress or sign PDF documents too?
             </h3>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              pdfkitfree provides a comprehensive browser-first toolkit for PDFs, contracts, and digital workflows with zero signup required for standard PDF tools.
+              Our PDF tools are free too, and most of them work without an account.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link

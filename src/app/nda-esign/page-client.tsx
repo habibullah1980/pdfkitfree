@@ -238,10 +238,10 @@ export default function NdaESignPage() {
             <span>Documents are prepared and signed in your browser</span>
           </div>
 
-          <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">Free NDA Generator &amp; eSign</h1>
+          <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">eSign an NDA Online – Free NDA Generator</h1>
           <p className="mt-2 text-base text-slate-600">
-            Create a one-way or mutual NDA from a free template, then sign it online. You can also upload an NDA you
-            already have and sign it, and keep a history of every signed document.
+            Create a mutual or one-way NDA from a free template and eSign it on the same page. You can also upload an NDA
+            you already have, and keep a list of the documents you signed.
           </p>
           <SignedInNote />
         </div>

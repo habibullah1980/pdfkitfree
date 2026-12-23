@@ -5,22 +5,26 @@ import { ToolJsonLd, type Faq } from '@/components/landing/ToolJsonLd';
 import NdaEsignClient from './page-client';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Free NDA Generator & Template – Create, eSign | PDFKitFree' },
+  title: { absolute: 'eSign an NDA Online Free – NDA Generator | PDFKitFree' },
   description:
-    'Free NDA generator: create a one-way or mutual NDA from a template and sign it online, or upload an existing NDA to eSign. Free account required.',
+    'eSign an NDA online for free. Create a mutual or one-way NDA from a template, or upload your own PDF, then sign and download it. Needs a free account.',
   alternates: {
     canonical: '/nda-esign',
   },
   openGraph: {
-    title: 'Free NDA Generator & Template – Create, eSign | PDFKitFree',
+    title: 'eSign an NDA Online Free – NDA Generator | PDFKitFree',
     description:
-      'Create a one-way or mutual NDA from a free template and sign it online.',
+      'Create a mutual or one-way NDA from a free template, or upload your own, and sign it online.',
     url: `${SITE_CONFIG.url}/nda-esign`,
     type: 'website',
   },
 };
 
 const faqs: Faq[] = [
+  {
+    q: 'How do I eSign an NDA?',
+    a: 'Fill in the template or upload your NDA as a PDF, then continue to the signing page. Draw, type or upload your signature, drag it onto the signature line, add the date and download the signed PDF.',
+  },
   {
     q: 'Is the NDA generator free?',
     a: 'Yes. You need a free account, because the page keeps a history of the documents you sign.',
@@ -51,7 +55,7 @@ export default function NdaEsignPage() {
   return (
     <>
       <ToolJsonLd
-        name="NDA Generator and eSign"
+        name="eSign an NDA Online"
         path="/nda-esign"
         description="Create a one-way or mutual NDA from a template and sign it online."
         applicationCategory="BusinessApplication"
@@ -59,13 +63,21 @@ export default function NdaEsignPage() {
       />
       <NdaEsignClient />
       <NdaPageContent
-        stepsHeading="How to create an NDA online"
+        stepsHeading="How to create and eSign an NDA"
         steps={[
           ['Choose the type', 'Pick a mutual NDA if both sides share information, or a one-way NDA if only one side does.'],
           ['Fill in the details', 'Add the two parties, the purpose, the start date, how long it lasts and which law applies.'],
-          ['Sign or download', 'Read the text, change anything you need, then sign it on the page or save it as a PDF.'],
+          ['Sign or download', 'Read the text and change anything you need. Then add your signature and date on the page, or save the unsigned PDF.'],
         ]}
         sections={[
+          {
+            heading: 'How both sides sign the same NDA',
+            paragraphs: [
+              'Sign your part first and download the PDF. Send it to the other side by email or chat, the way you would send any file.',
+              'They open the PDF on our Sign an NDA page, add their own signature and send it back. They do not need an account. We do not email the document for you or send reminders, so agree on a date for the signed copy.',
+              'When it comes back, check that the text is the same as the version you signed, and make sure each side keeps a copy with both signatures.',
+            ],
+          },
           {
             heading: 'Mutual or one-way NDA?',
             items: [
@@ -94,10 +106,11 @@ export default function NdaEsignPage() {
         ]}
         faqs={faqs}
         links={[
-          { href: '/nda-generator', label: 'Sign an NDA you already have' },
+          { href: '/nda-generator', label: 'Sign an NDA without an account' },
           { href: '/tools/sign-pdf', label: 'Sign any PDF' },
           { href: '/tools/protect-pdf', label: 'Password-protect a PDF' },
           { href: '/blog/how-to-create-and-sign-an-nda-online', label: 'Guide: create and sign an NDA' },
+          { href: '/blog/how-to-send-a-pdf-for-signature-free', label: 'Guide: send a PDF for signature' },
           { href: '/blog/electronic-signature-legality-guide', label: 'Guide: are electronic signatures legal?' },
         ]}
       />
