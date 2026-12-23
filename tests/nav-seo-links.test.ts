@@ -9,6 +9,9 @@ import { getImplementedM1ATools, getToolBySlug } from '../src/lib/platform-tools
 import { BLOG_POSTS, getBlogPostBySlug } from '../src/lib/blog-data';
 import { TOOL_SEO_DATA } from '../src/lib/tool-content';
 import { TOOLS } from '../src/lib/tools';
+import { CATEGORY_HUBS } from '../src/lib/category-hubs';
+import { HUB_CONTENT } from '../src/lib/hub-content';
+import { watermarkPlacement } from '../src/lib/watermark-placement';
 import {
   IMAGE_SIZE_TARGETS,
   SIZE_TARGETS,
@@ -88,7 +91,10 @@ async function main() {
 
   /* The main PDF pages: search copy and working in-text links */
   const sitePaths = new Set(buildSitemap(false).map((e) => new URL(e.url).pathname));
-  for (const slug of ['extract-pages', 'compress-pdf', 'merge-pdf', 'sign-pdf']) {
+  for (const slug of [
+    'extract-pages', 'compress-pdf', 'merge-pdf', 'sign-pdf', 'split-pdf', 'remove-pages',
+    'extract-text', 'annotate-pdf', 'add-watermark', 'validate-signature',
+  ]) {
     const tool = TOOLS.find((t) => t.slug === slug)!;
     const seo = TOOL_SEO_DATA[slug];
     assert.ok(tool.metaTitle.length <= 60, `${slug} title is ${tool.metaTitle.length} characters`);
@@ -107,6 +113,38 @@ async function main() {
   for (const post of BLOG_POSTS) {
     for (const l of (post.sections ?? []).flatMap((x) => x.links ?? [])) {
       assert.ok(sitePaths.has(l.href), `${post.slug} links to ${l.href}, which is not in the sitemap`);
+    }
+  }
+
+  /* No title or guide description is cut off in search results */
+  for (const t of TOOLS) assert.ok(t.metaTitle.length <= 60, `${t.slug} title is ${t.metaTitle.length} characters`);
+  for (const post of BLOG_POSTS) {
+    const title = post.seoTitle ?? `${post.title} | PDFKitFree`;
+    assert.ok(title.length <= 60, `${post.slug} title is ${title.length} characters`);
+    assert.ok(post.excerpt.length <= 160, `${post.slug} description is ${post.excerpt.length} characters`);
+  }
+
+  /* Category pages: enough text, and links that work */
+  for (const hub of CATEGORY_HUBS) {
+    const c = HUB_CONTENT[hub.id];
+    assert.ok(hub.metaTitle.length <= 60 && hub.metaDescription.length <= 160, `${hub.slug} title or description is too long`);
+    assert.ok(c.picks.length >= 6 && c.faqs.length >= 4, `${hub.slug} needs more text`);
+    for (const p of c.picks) assert.ok(sitePaths.has(p.href), `${hub.slug} links to ${p.href}, which is not in the sitemap`);
+  }
+
+  /* The watermark is centred and stays on the page, however long the text is */
+  for (const [w, h] of [[595, 842], [842, 595], [300, 300]]) {
+    for (const chars of [5, 12, 40, 200]) {
+      const widthAt = (s: number) => chars * s * 0.65;
+      const { x, y, size } = watermarkPlacement(w, h, widthAt);
+      const c = Math.SQRT1_2;
+      const [tw, th] = [widthAt(size), size * 0.7];
+      const xs = [x, x + c * tw, x - c * th, x + c * tw - c * th];
+      const ys = [y, y + c * tw, y + c * th, y + c * tw + c * th];
+      const label = `watermark ${chars} characters on ${w}x${h}`;
+      assert.ok(Math.min(...xs) >= 0 && Math.max(...xs) <= w && Math.min(...ys) >= 0 && Math.max(...ys) <= h, `${label} is cut off`);
+      assert.ok(Math.abs((Math.min(...xs) + Math.max(...xs)) / 2 - w / 2) < 0.01, `${label} is off centre`);
+      assert.ok(Math.abs((Math.min(...ys) + Math.max(...ys)) / 2 - h / 2) < 0.01, `${label} is off centre`);
     }
   }
 

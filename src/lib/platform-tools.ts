@@ -65,7 +65,7 @@ const PDF_LAYOUT: Record<string, { group: string; navLabel: string; popularRank?
   'pdf-to-pdfa': { group: 'Convert from PDF', navLabel: 'PDF to PDF/A' },
   'add-text-pdf': { group: 'Edit', navLabel: 'Add text', popularRank: 5 },
   'add-image-pdf': { group: 'Edit', navLabel: 'Add image' },
-  'annotate-pdf': { group: 'Edit', navLabel: 'Draw & annotate' },
+  'annotate-pdf': { group: 'Edit', navLabel: 'Annotate PDF', extraKeywords: ['comment', 'note'] },
   'add-watermark': { group: 'Edit', navLabel: 'Add watermark' },
   'crop-pdf': { group: 'Edit', navLabel: 'Crop pages' },
   'resize-pdf-pages': { group: 'Edit', navLabel: 'Resize PDF pages', extraKeywords: ['a4', 'letter', 'page size'] },

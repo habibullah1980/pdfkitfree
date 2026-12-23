@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { PDFDocument } from 'pdf-lib';
-import JSZip from 'jszip';
+import { loadPdfLib, pdfErrorMessage } from '@/lib/load-pdf-lib';
 import { 
   Upload, 
   File, 
@@ -53,6 +52,7 @@ export function SplitPdfTool() {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
+      const { PDFDocument } = await loadPdfLib();
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       const pages = doc.getPageCount();
       if (pages === 0) {
@@ -62,8 +62,8 @@ export function SplitPdfTool() {
       setFile(selectedFile);
       setNumPages(pages);
       setRangeInput(pages > 1 ? `1-${Math.min(2, pages)}` : '1');
-    } catch {
-      setErrorMessage('Unable to parse PDF. Please verify file is not corrupted or encrypted.');
+    } catch (err: unknown) {
+      setErrorMessage(pdfErrorMessage(err, 'Unable to parse PDF. Please verify file is not corrupted or encrypted.'));
     }
   };
 
@@ -100,6 +100,7 @@ export function SplitPdfTool() {
 
     try {
       const buffer = await file.arrayBuffer();
+      const { PDFDocument } = await loadPdfLib();
       const srcDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       const baseName = file.name.replace(/\.[^/.]+$/, '');
 
@@ -123,6 +124,7 @@ export function SplitPdfTool() {
         setDownloadName(`${baseName}-pages-${targetPages.join('_')}.pdf`);
       } else {
         // Split every page into separate PDF inside a ZIP
+        const { default: JSZip } = await import('jszip');
         const zip = new JSZip();
         for (let i = 0; i < numPages; i++) {
           const singleDoc = await PDFDocument.create();

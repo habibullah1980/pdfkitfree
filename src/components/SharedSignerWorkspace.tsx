@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { loadPdfLib } from '@/lib/load-pdf-lib';
 import { SignatureCreator } from './SignatureCreator';
 import { useAuth } from '@/contexts/AuthContext';
 import { 
@@ -96,6 +96,7 @@ export function SharedSignerWorkspace({
   useEffect(() => {
     async function loadMeta() {
       try {
+        const { PDFDocument } = await loadPdfLib();
         const doc = await PDFDocument.load(pdfArrayBuffer, { ignoreEncryption: true });
         setNumPages(doc.getPageCount() || 1);
         const base = fileName.replace(/\.[^/.]+$/, '');
@@ -247,6 +248,7 @@ export function SharedSignerWorkspace({
     setErrorMessage(null);
 
     try {
+      const { PDFDocument, rgb, StandardFonts } = await loadPdfLib();
       const pdfDoc = await PDFDocument.load(pdfArrayBuffer);
       const helveticaFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
       const helveticaBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);

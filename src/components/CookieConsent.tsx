@@ -12,11 +12,8 @@ export function CookieConsent() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem(CONSENT_STORAGE_KEY);
-      if (!stored) {
-        // Small delay to prevent layout thrash on initial render
-        const timer = setTimeout(() => setVisible(true), 1200);
-        return () => clearTimeout(timer);
-      }
+      // No delay: the banner is fixed, so nothing on the page moves.
+      if (!stored) setVisible(true);
     } catch {
       // In private browsing mode where localStorage might be blocked
     }
@@ -56,8 +53,10 @@ export function CookieConsent() {
           </div>
           <div className="text-sm leading-relaxed text-ink-soft">
             <p className="font-display text-base font-bold text-ink">Cookie choices</p>
-            <p className="mt-1">
-              We use necessary cookies to run the site. With your OK we also use Google Analytics and Google AdSense cookies, which help keep the tools free. See our{' '}
+            <p className="mt-1">We use necessary cookies to run the site.</p>
+            <p>With your OK we also use Google Analytics and Google AdSense cookies, which help keep the tools free.</p>
+            <p>
+              See our{' '}
               <Link href="/privacy" className="text-brand-600 underline font-medium hover:text-brand-700">
                 Privacy Policy
               </Link>{' '}

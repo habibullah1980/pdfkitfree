@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import JSZip from 'jszip';
 import { 
   Upload, 
   File as FileIcon, 
@@ -15,7 +14,6 @@ import {
   GitCompare,
   CheckSquare
 } from 'lucide-react';
-import { diffLines, textItemsToRows } from '@/lib/pdf-export-formats';
 import { openPdfDocument } from '@/lib/pdfjs-client';
 
 interface OtherPdfToolProps {
@@ -149,6 +147,7 @@ export function OtherPdfTool({ toolType }: OtherPdfToolProps) {
           );
           return;
         }
+        const { default: JSZip } = await import('jszip');
         const zip = new JSZip();
         for (const img of images) zip.file(img.name, img.bytes);
         const zipBlob = await zip.generateAsync({ type: 'blob' });
@@ -165,6 +164,7 @@ export function OtherPdfTool({ toolType }: OtherPdfToolProps) {
           return;
         }
 
+        const { diffLines, textItemsToRows } = await import('@/lib/pdf-export-formats');
         const bufferB = await secondFile.arrayBuffer();
         const docB = await openPdfDocument(bufferB);
 

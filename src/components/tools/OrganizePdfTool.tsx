@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { PDFDocument } from 'pdf-lib';
+import { loadPdfLib, pdfErrorMessage } from '@/lib/load-pdf-lib';
 import { 
   Upload, 
   Trash2, 
@@ -57,6 +57,7 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
+      const { PDFDocument } = await loadPdfLib();
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       const count = doc.getPageCount();
       setFile(selectedFile);
@@ -69,8 +70,8 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
       );
       setPageInput('');
       setPageInputError(null);
-    } catch {
-      setErrorMessage('Failed to open PDF document.');
+    } catch (err: unknown) {
+      setErrorMessage(pdfErrorMessage(err, 'Failed to open PDF document.'));
     }
   };
 
@@ -114,6 +115,7 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
 
     try {
       const buffer = await file.arrayBuffer();
+      const { PDFDocument } = await loadPdfLib();
       const srcDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       const newDoc = await PDFDocument.create();
 
@@ -205,7 +207,7 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
                 <h4 className="text-base font-semibold text-slate-900">{file.name}</h4>
                 <p className="text-xs text-slate-500">
                   {pages.length} total pages •{' '}
-                  {mode === 'remove' && 'Click a page thumbnail to mark for removal'}
+                  {mode === 'remove' && 'Click the pages you want to delete'}
                   {mode === 'extract' && 'Type page numbers or click the pages you want'}
                   {mode === 'organize' && 'Use Left / Right controls to rearrange sequence'}
                 </p>

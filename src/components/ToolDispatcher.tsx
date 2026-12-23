@@ -1,36 +1,39 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { ToolDefinition } from '@/lib/tools';
-import { MergePdfTool } from '@/components/MergePdfTool';
-import { SplitPdfTool } from '@/components/tools/SplitPdfTool';
-import { RotatePdfTool } from '@/components/tools/RotatePdfTool';
-import { OrganizePdfTool } from '@/components/tools/OrganizePdfTool';
-import { AddPageNumbersTool } from '@/components/tools/AddPageNumbersTool';
-import { OptimizePdfTool } from '@/components/tools/OptimizePdfTool';
-import { ConvertToPdfTool } from '@/components/tools/ConvertToPdfTool';
-import { ConvertFromPdfTool } from '@/components/tools/ConvertFromPdfTool';
-import { EditPdfTool } from '@/components/tools/EditPdfTool';
-import { SecurityPdfTool } from '@/components/tools/SecurityPdfTool';
-import { OcrPdfTool } from './tools/OcrPdfTool';
-import { RedactPdfTool } from '@/components/tools/RedactPdfTool';
-import { OtherPdfTool } from '@/components/tools/OtherPdfTool';
-import { NdaUploadWorkspace } from '@/components/NdaUploadWorkspace';
-import { MetadataEditorTool } from '@/components/tools/MetadataEditorTool';
-import { InspectPdfTool } from '@/components/tools/InspectPdfTool';
-import { GrayscalePdfTool } from '@/components/tools/GrayscalePdfTool';
-import { ResizePdfPagesTool } from '@/components/tools/ResizePdfPagesTool';
-import { RemoveBlankPagesTool } from '@/components/tools/RemoveBlankPagesTool';
-import { BatesNumberingTool } from '@/components/tools/BatesNumberingTool';
-import { BookletMakerTool } from '@/components/tools/BookletMakerTool';
-import { ExtractAttachmentsTool } from '@/components/tools/ExtractAttachmentsTool';
-import { WebpConverterTool } from '@/components/tools/WebpConverterTool';
-import { ImageConverterTool } from '@/components/tools/ImageConverterTool';
-import { ImageToPdfScannerTool } from '@/components/tools/ImageToPdfScannerTool';
-import { VideoTrimmerTool } from '@/components/tools/VideoTrimmerTool';
-import { VideoMuterTool } from '@/components/tools/VideoMuterTool';
-import { VideoRotatorTool } from '@/components/tools/VideoRotatorTool';
-import { VideoFrameExtractorTool } from '@/components/tools/VideoFrameExtractorTool';
+
+// Each tool is its own download, so a page only loads the code for its tool.
+const MergePdfTool = dynamic(() => import('@/components/MergePdfTool').then((m) => m.MergePdfTool));
+const SplitPdfTool = dynamic(() => import('@/components/tools/SplitPdfTool').then((m) => m.SplitPdfTool));
+const RotatePdfTool = dynamic(() => import('@/components/tools/RotatePdfTool').then((m) => m.RotatePdfTool));
+const OrganizePdfTool = dynamic(() => import('@/components/tools/OrganizePdfTool').then((m) => m.OrganizePdfTool));
+const AddPageNumbersTool = dynamic(() => import('@/components/tools/AddPageNumbersTool').then((m) => m.AddPageNumbersTool));
+const OptimizePdfTool = dynamic(() => import('@/components/tools/OptimizePdfTool').then((m) => m.OptimizePdfTool));
+const ConvertToPdfTool = dynamic(() => import('@/components/tools/ConvertToPdfTool').then((m) => m.ConvertToPdfTool));
+const ConvertFromPdfTool = dynamic(() => import('@/components/tools/ConvertFromPdfTool').then((m) => m.ConvertFromPdfTool));
+const EditPdfTool = dynamic(() => import('@/components/tools/EditPdfTool').then((m) => m.EditPdfTool));
+const SecurityPdfTool = dynamic(() => import('@/components/tools/SecurityPdfTool').then((m) => m.SecurityPdfTool));
+const OcrPdfTool = dynamic(() => import('@/components/tools/OcrPdfTool').then((m) => m.OcrPdfTool));
+const RedactPdfTool = dynamic(() => import('@/components/tools/RedactPdfTool').then((m) => m.RedactPdfTool));
+const OtherPdfTool = dynamic(() => import('@/components/tools/OtherPdfTool').then((m) => m.OtherPdfTool));
+const NdaUploadWorkspace = dynamic(() => import('@/components/NdaUploadWorkspace').then((m) => m.NdaUploadWorkspace));
+const MetadataEditorTool = dynamic(() => import('@/components/tools/MetadataEditorTool').then((m) => m.MetadataEditorTool));
+const InspectPdfTool = dynamic(() => import('@/components/tools/InspectPdfTool').then((m) => m.InspectPdfTool));
+const GrayscalePdfTool = dynamic(() => import('@/components/tools/GrayscalePdfTool').then((m) => m.GrayscalePdfTool));
+const ResizePdfPagesTool = dynamic(() => import('@/components/tools/ResizePdfPagesTool').then((m) => m.ResizePdfPagesTool));
+const RemoveBlankPagesTool = dynamic(() => import('@/components/tools/RemoveBlankPagesTool').then((m) => m.RemoveBlankPagesTool));
+const BatesNumberingTool = dynamic(() => import('@/components/tools/BatesNumberingTool').then((m) => m.BatesNumberingTool));
+const BookletMakerTool = dynamic(() => import('@/components/tools/BookletMakerTool').then((m) => m.BookletMakerTool));
+const ExtractAttachmentsTool = dynamic(() => import('@/components/tools/ExtractAttachmentsTool').then((m) => m.ExtractAttachmentsTool));
+const WebpConverterTool = dynamic(() => import('@/components/tools/WebpConverterTool').then((m) => m.WebpConverterTool));
+const ImageConverterTool = dynamic(() => import('@/components/tools/ImageConverterTool').then((m) => m.ImageConverterTool));
+const ImageToPdfScannerTool = dynamic(() => import('@/components/tools/ImageToPdfScannerTool').then((m) => m.ImageToPdfScannerTool));
+const VideoTrimmerTool = dynamic(() => import('@/components/tools/VideoTrimmerTool').then((m) => m.VideoTrimmerTool));
+const VideoMuterTool = dynamic(() => import('@/components/tools/VideoMuterTool').then((m) => m.VideoMuterTool));
+const VideoRotatorTool = dynamic(() => import('@/components/tools/VideoRotatorTool').then((m) => m.VideoRotatorTool));
+const VideoFrameExtractorTool = dynamic(() => import('@/components/tools/VideoFrameExtractorTool').then((m) => m.VideoFrameExtractorTool));
 
 interface ToolDispatcherProps {
   tool: ToolDefinition;

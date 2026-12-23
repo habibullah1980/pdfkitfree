@@ -74,6 +74,7 @@ export default function HomePage() {
           priority
           placeholder="blur"
           sizes="100vw"
+          quality={50}
           className="-z-20 object-cover object-[70%_center] lg:object-center"
         />
         <div

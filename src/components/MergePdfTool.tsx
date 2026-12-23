@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { PDFDocument } from 'pdf-lib';
+import { loadPdfLib } from '@/lib/load-pdf-lib';
 import { 
   Upload, 
   File, 
@@ -121,6 +121,7 @@ export function MergePdfTool() {
     setErrorMessage(null);
 
     try {
+      const { PDFDocument } = await loadPdfLib();
       const mergedPdf = await PDFDocument.create();
       let totalPageCount = 0;
 

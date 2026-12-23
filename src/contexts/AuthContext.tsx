@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, startTransition } from 'react';
 
 export interface UserSubscription {
   planId: 'free' | 'pro' | 'business';
@@ -73,19 +73,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refreshUser = useCallback(async () => {
+    let nextUser: AuthUser | null = null;
     try {
       const res = await fetch('/api/auth/me', { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        setUser(data.user || null);
-      } else {
-        setUser(null);
-      }
+      if (res.ok) nextUser = (await res.json()).user || null;
     } catch {
-      setUser(null);
-    } finally {
-      setLoading(false);
+      // Signed out, or the network failed: treat as no user.
     }
+    // A transition, because this often finishes while a tool is still loading its
+    // code. An urgent update would make React remove the tool and draw it again.
+    startTransition(() => {
+      setUser(nextUser);
+      setLoading(false);
+    });
   }, []);
 
   useEffect(() => {

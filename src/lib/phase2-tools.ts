@@ -1,4 +1,4 @@
-import { PDFDocument } from 'pdf-lib';
+import { loadPdfLib } from '@/lib/load-pdf-lib';
 
 /* ------------------------------------------------------------------ */
 /* Group A & B: Image format detection, conversion & PDF scanner      */
@@ -67,6 +67,7 @@ export async function buildImageScanPdf(
     throw new Error('Add at least one image to create a PDF.');
   }
   const margin = Math.max(0, Math.min(144, opts.marginPt || 0));
+  const { PDFDocument } = await loadPdfLib();
   const doc = await PDFDocument.create();
 
   for (const img of images) {

@@ -249,7 +249,7 @@ export const TOOL_ICON_MAP: Record<string, ToolIconConfig> = {
     icon: Highlighter,
     colorClass: 'text-amber-600',
     bgClass: 'bg-amber-50 border-amber-100 group-hover:bg-amber-100/70',
-    label: 'Draw & Annotate PDF icon',
+    label: 'Annotate PDF icon',
   },
   'add-watermark': {
     icon: Stamp,

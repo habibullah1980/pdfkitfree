@@ -7,6 +7,7 @@ import { getToolPagePath, getToolsByGroup, getTotalToolCount } from '@/lib/platf
 import { groupAnchor } from '@/lib/nav-categories';
 import { SIZE_TARGETS, VIDEO_SIZE_TARGETS, IMAGE_SIZE_TARGETS, type SizeTarget } from '@/lib/size-targets';
 import { getBlogPostBySlug } from '@/lib/blog-data';
+import { HUB_CONTENT } from '@/lib/hub-content';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { Lock, ArrowRight } from 'lucide-react';
 
@@ -30,6 +31,7 @@ export function CategoryHubLayout({ hub, children }: CategoryHubLayoutProps) {
   const sizes = hub.sizeRoute ? SIZE_CHIPS[hub.sizeRoute] : null;
   const guides = hub.guideSlugs.map((s) => getBlogPostBySlug(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
   const url = `${SITE_CONFIG.url}/${hub.slug}`;
+  const content = HUB_CONTENT[hub.id];
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -49,16 +51,27 @@ export function CategoryHubLayout({ hub, children }: CategoryHubLayoutProps) {
     },
   };
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: content.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+
   return (
     <div className="min-h-screen bg-white py-12 dark:bg-surface">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: hub.name, href: `/${hub.slug}` }]} />
 
         <div className="mb-8 max-w-3xl">
           <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-bold ${hub.category.badgeClass}`}>
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            Runs in your browser &bull; Nothing uploaded
+            {hub.id === 'video' ? 'Most videos stay on your device' : <>Runs in your browser &bull; Nothing uploaded</>}
           </span>
           <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{hub.name}</h1>
           <p className="mt-3 text-base leading-relaxed text-ink-muted sm:text-lg">{hub.description}</p>
@@ -113,6 +126,21 @@ export function CategoryHubLayout({ hub, children }: CategoryHubLayoutProps) {
 
         {children}
 
+        <section className="mt-16">
+          <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">{content.heading}</h2>
+          <ul className="mt-5 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            {content.picks.map((pick) => (
+              <li key={pick.need}>
+                <h3 className="font-bold text-ink">{pick.need}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">{pick.text}</p>
+                <Link href={pick.href} className="mt-2 inline-block font-bold text-brand-600 hover:underline">
+                  {pick.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {guides.length > 0 && (
           <section className="mt-12">
             <h2 className="font-display text-xl font-bold text-ink">Guides</h2>
@@ -130,6 +158,18 @@ export function CategoryHubLayout({ hub, children }: CategoryHubLayoutProps) {
             </ul>
           </section>
         )}
+
+        <section className="mt-16 max-w-3xl">
+          <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">Frequently asked questions</h2>
+          <dl className="mt-5 divide-y divide-slate-200 dark:divide-white/10">
+            {content.faqs.map((faq) => (
+              <div key={faq.question} className="py-4">
+                <dt className="font-bold text-ink">{faq.question}</dt>
+                <dd className="mt-1.5 leading-relaxed text-ink-muted">{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         <section className="mt-16 border-t border-slate-100 pt-10 dark:border-white/10">
           <h2 className="font-display text-xl font-bold text-ink">Other categories</h2>
