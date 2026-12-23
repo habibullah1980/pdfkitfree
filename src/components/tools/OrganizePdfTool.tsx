@@ -12,6 +12,7 @@ import {
   Loader2,
   Check
 } from 'lucide-react';
+import { formatPageRanges, parsePageRanges } from '@/lib/page-ranges';
 
 interface OrganizePdfToolProps {
   mode: 'remove' | 'extract' | 'organize';
@@ -20,6 +21,8 @@ interface OrganizePdfToolProps {
 export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
   const [file, setFile] = useState<File | null>(null);
   const [pages, setPages] = useState<{ id: string; originalIndex: number; selected: boolean }[]>([]);
+  const [pageInput, setPageInput] = useState('');
+  const [pageInputError, setPageInputError] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
@@ -61,18 +64,36 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
         Array.from({ length: count }, (_, i) => ({
           id: `p-${i}-${Math.random()}`,
           originalIndex: i,
-          selected: mode === 'remove' ? false : true,
+          selected: mode === 'organize',
         }))
       );
+      setPageInput('');
+      setPageInputError(null);
     } catch {
       setErrorMessage('Failed to open PDF document.');
     }
   };
 
   const togglePageSelection = (index: number) => {
-    setPages((prev) =>
-      prev.map((p, idx) => (idx === index ? { ...p, selected: !p.selected } : p))
-    );
+    const next = pages.map((p, idx) => (idx === index ? { ...p, selected: !p.selected } : p));
+    setPages(next);
+    if (mode === 'extract') {
+      setPageInput(formatPageRanges(next.filter((p) => p.selected).map((p) => p.originalIndex + 1)));
+      setPageInputError(null);
+      setDownloadUrl(null);
+      setErrorMessage(null);
+    }
+  };
+
+  /** Extract mode: the text box and the page tiles always show the same selection. */
+  const handlePageInput = (value: string) => {
+    setPageInput(value);
+    setDownloadUrl(null);
+    setErrorMessage(null);
+    const result = parsePageRanges(value, pages.length);
+    setPageInputError(result.error);
+    const wanted = new Set(result.pages ?? []);
+    setPages((prev) => prev.map((p) => ({ ...p, selected: wanted.has(p.originalIndex + 1) })));
   };
 
   const movePage = (fromIndex: number, direction: 'left' | 'right') => {
@@ -83,6 +104,8 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
     newPages.splice(toIndex, 0, moved);
     setPages(newPages);
   };
+
+  const selectedCount = pages.filter((p) => p.selected).length;
 
   const handleExecute = async () => {
     if (!file) return;
@@ -183,7 +206,7 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
                 <p className="text-xs text-slate-500">
                   {pages.length} total pages •{' '}
                   {mode === 'remove' && 'Click a page thumbnail to mark for removal'}
-                  {mode === 'extract' && 'Select the pages you wish to keep'}
+                  {mode === 'extract' && 'Type page numbers or click the pages you want'}
                   {mode === 'organize' && 'Use Left / Right controls to rearrange sequence'}
                 </p>
               </div>
@@ -200,10 +223,52 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
             </button>
           </div>
 
+          {mode === 'extract' && (
+            <div className="mb-6">
+              <label htmlFor="extract-pages-input" className="block text-sm font-bold text-ink">
+                Pages to extract
+              </label>
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <input
+                  id="extract-pages-input"
+                  type="text"
+                  autoComplete="off"
+                  value={pageInput}
+                  onChange={(e) => handlePageInput(e.target.value)}
+                  placeholder="1-3, 7"
+                  aria-invalid={Boolean(pageInputError)}
+                  aria-describedby="extract-pages-hint"
+                  className="min-h-[44px] w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3.5 text-base text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                />
+                <button
+                  type="button"
+                  onClick={() => handlePageInput(formatPageRanges(pages.map((_, i) => i + 1)))}
+                  className="min-h-[44px] px-2 text-sm font-semibold text-brand-600 hover:underline"
+                >
+                  Select all
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handlePageInput('')}
+                  className="min-h-[44px] px-2 text-sm font-semibold text-brand-600 hover:underline"
+                >
+                  Clear
+                </button>
+              </div>
+              <p id="extract-pages-hint" aria-live="polite" className={`mt-2 text-sm ${pageInputError ? 'text-red-600' : 'text-slate-500'}`}>
+                {pageInputError ??
+                  (selectedCount > 0
+                    ? `${selectedCount} of ${pages.length} pages selected`
+                    : 'Use commas and dashes, for example 1-3, 7. Or click the pages below.')}
+              </p>
+            </div>
+          )}
+
           {/* Thumbnail list */}
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 max-h-[400px] overflow-y-auto p-2 border rounded-lg bg-slate-50">
             {pages.map((p, idx) => {
-              const isMarked = mode === 'remove' ? p.selected : !p.selected;
+              const isMarked = mode === 'remove' && p.selected;
+              const isLeftOut = mode === 'extract' && !p.selected;
               return (
                 <div
                   key={p.id}
@@ -211,7 +276,11 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
                   className={`flex flex-col items-center p-3 rounded-lg border transition cursor-pointer select-none ${
                     isMarked
                       ? 'border-red-300 bg-red-50/50 opacity-60'
-                      : 'border-brand-200 bg-white shadow-xs'
+                      : isLeftOut
+                        ? 'border-slate-200 bg-white hover:border-brand-300'
+                        : mode === 'extract'
+                          ? 'border-brand-600 bg-brand-50 shadow-xs'
+                          : 'border-brand-200 bg-white shadow-xs'
                   }`}
                 >
                   <span className="text-xs font-semibold text-slate-600 mb-1">
@@ -230,7 +299,7 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
                   {mode === 'extract' && (
                     <span className={`mt-2 text-[10px] font-bold flex items-center gap-0.5 ${p.selected ? 'text-teal-600' : 'text-slate-400'}`}>
                       {p.selected && <Check className="h-3 w-3" />}
-                      {p.selected ? 'Extract' : 'Ignore'}
+                      {p.selected ? 'Extract' : 'Not selected'}
                     </span>
                   )}
 
@@ -268,7 +337,7 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
           <div className="mt-6 flex justify-end">
             <button
               type="button"
-              disabled={isProcessing}
+              disabled={isProcessing || (mode === 'extract' && selectedCount === 0)}
               onClick={handleExecute}
               className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-brand-700 disabled:opacity-50"
             >

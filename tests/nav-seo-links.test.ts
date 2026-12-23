@@ -8,6 +8,7 @@ import { M1A_SEO } from '../src/lib/m1a-seo';
 import { getImplementedM1ATools, getToolBySlug } from '../src/lib/platform-tools';
 import { BLOG_POSTS, getBlogPostBySlug } from '../src/lib/blog-data';
 import { TOOL_SEO_DATA } from '../src/lib/tool-content';
+import { TOOLS } from '../src/lib/tools';
 import {
   IMAGE_SIZE_TARGETS,
   SIZE_TARGETS,
@@ -81,6 +82,23 @@ async function main() {
     for (const r of post.relatedToolSlugs ?? []) assert.ok(getToolBySlug(r), `${post.slug} links to unknown tool ${r}`);
     for (const r of post.relatedPostSlugs ?? []) {
       assert.ok(getBlogPostBySlug(r) && r !== post.slug, `${post.slug} links to a wrong guide ${r}`);
+    }
+  }
+
+  /* The three main PDF pages: search copy and working in-text links */
+  const sitePaths = new Set(buildSitemap(false).map((e) => new URL(e.url).pathname));
+  for (const slug of ['extract-pages', 'compress-pdf', 'merge-pdf']) {
+    const tool = TOOLS.find((t) => t.slug === slug)!;
+    const seo = TOOL_SEO_DATA[slug];
+    assert.ok(tool.metaTitle.length <= 60, `${slug} title is ${tool.metaTitle.length} characters`);
+    assert.ok(tool.metaDescription.length >= 120 && tool.metaDescription.length <= 160, `${slug} description is ${tool.metaDescription.length} characters`);
+    assert.ok(seo.faqs.length >= 6, `${slug} needs at least 6 FAQs`);
+    assert.ok(seo.sections?.length, `${slug} needs an advice section`);
+  }
+  for (const [slug, seo] of Object.entries(TOOL_SEO_DATA)) {
+    for (const l of (seo.sections ?? []).flatMap((x) => x.links ?? [])) {
+      assert.ok(sitePaths.has(l.href), `${slug} links to ${l.href}, which is not in the sitemap`);
+      assert.notEqual(l.href, `/tools/${slug}`, `${slug} links to itself`);
     }
   }
 

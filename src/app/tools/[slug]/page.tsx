@@ -17,6 +17,7 @@ import { getNavCategory, groupAnchor } from '@/lib/nav-categories';
 const H1_OVERRIDES: Record<string, string> = {
   'compress-pdf': 'Compress PDF – Free PDF Compressor',
   'merge-pdf': 'Merge PDF Files',
+  'extract-pages': 'Extract Pages from PDF',
   'sign-pdf': 'Sign PDF Online',
 };
 
@@ -182,7 +183,7 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
           {/* Detailed Intro */}
           <div className="rounded-3xl bg-[#FFF1CC] p-6 sm:p-8">
             <h2 className="text-xl font-bold text-ink mb-3">
-              About {tool.title} by PDFKitFree
+              {seoData.introHeading ?? `About ${tool.title} by PDFKitFree`}
             </h2>
             <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
               {seoData.introParagraph}
@@ -192,7 +193,7 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
           {/* How-To Steps */}
           <div>
             <h2 className="text-2xl font-bold text-ink mb-6">
-              How to Use {tool.title} Step-by-Step
+              {seoData.howToHeading ?? `How to Use ${tool.title} Step-by-Step`}
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -226,6 +227,29 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
               </div>
             </div>
           )}
+
+          {/* Page-specific advice with links to related tools */}
+          {seoData.sections?.map((section) => (
+            <section key={section.heading}>
+              <h2 className="text-2xl font-bold text-ink">{section.heading}</h2>
+              <div className="mt-4 max-w-3xl space-y-4">
+                {section.paragraphs.map((p) => (
+                  <p key={p} className="leading-relaxed text-ink-soft">{p}</p>
+                ))}
+              </div>
+              {section.links && (
+                <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  {section.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="font-bold text-brand-600 hover:underline">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
 
           {/* Frequently Asked Questions */}
           {seoData.faqs && seoData.faqs.length > 0 && (
