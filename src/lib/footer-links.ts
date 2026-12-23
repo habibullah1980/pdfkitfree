@@ -30,6 +30,8 @@ export function getFooterColumns(aiEnabled: boolean): FooterColumn[] {
         { label: 'Compress image to 50 KB', href: '/compress-image-to/50kb' },
         { label: 'PDF to Word', href: '/tools/pdf-to-word' },
         { label: 'Merge PDF', href: '/tools/merge-pdf' },
+        { label: 'Compress PDF', href: '/tools/compress-pdf' },
+        { label: 'Extract pages from PDF', href: '/tools/extract-pages' },
         { label: 'HEIC to JPG', href: '/heic-to-jpg' },
       ],
     },

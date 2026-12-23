@@ -11,8 +11,20 @@ export interface ToolUseCase {
   description: string;
 }
 
+/** Extra page-specific text under the use cases, with links into related tools. */
+export interface ToolSeoSection {
+  heading: string;
+  paragraphs: string[];
+  links?: { label: string; href: string }[];
+}
+
 export interface ToolSeoContent {
   introParagraph: string;
+  /** Replaces the generic "About ..." heading. */
+  introHeading?: string;
+  /** Replaces the generic "How to Use ... Step-by-Step" heading. */
+  howToHeading?: string;
+  sections?: ToolSeoSection[];
   howToSteps: {
     title: string;
     description: string;
@@ -26,51 +38,79 @@ export interface ToolSeoContent {
 export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   // 1. ORGANIZE PDF
   'merge-pdf': {
+    introHeading: 'Combine PDF files into one document',
     introParagraph:
-      'PDFKitFree Merge PDF allows you to combine multiple PDF documents, reports, and scans into a single, cohesive file right in your browser. All processing is executed client-side via WebAssembly, ensuring your financial records, contracts, and personal identity documents remain private and never touch an external cloud server.',
+      'Use this free PDF merger to join two or more PDF files into one document. Add your files, put them in the order you want, and download a single PDF. The files are combined in your browser, so contracts, bank statements and ID scans are never uploaded to a server. There is no sign-up and no watermark.',
+    howToHeading: 'How to merge PDF files',
     howToSteps: [
       {
-        title: 'Upload or Drag & Drop Documents',
-        description: 'Select two or more PDF files from your device or drag them directly into the merge workspace.',
+        title: 'Add your PDF files',
+        description: 'Click "Select PDF Files" or drag two or more PDFs onto the page. You can add more files to the list later.',
       },
       {
-        title: 'Reorder Pages & Files',
-        description: 'Rearrange your documents in the exact sequence you want them to appear in the combined file.',
+        title: 'Put them in order',
+        description: 'Use the up and down arrows next to each file. The file at the top of the list comes first in the merged PDF.',
       },
       {
-        title: 'Merge & Save',
-        description: 'Click "Merge PDF" to combine the files locally in memory and download the finished document instantly.',
+        title: 'Merge and download',
+        description: 'Click the merge button, check the total page count, then download your combined PDF.',
       },
     ],
     useCases: [
       {
-        title: 'Assembling Job & Loan Applications',
-        description: 'Combine your resume, cover letter, references, and proof of income into one professional packet for employers or lenders.',
+        title: 'Job and loan applications',
+        description: 'Combine your CV, cover letter, references and proof of income into one PDF, so nothing gets missed.',
       },
       {
-        title: 'Monthly Bookkeeping & Receipts',
-        description: 'Merge individual expense receipts, invoices, and bank statements into a consolidated monthly accounting document.',
+        title: 'Receipts and monthly accounts',
+        description: 'Join separate invoices, receipts and bank statements into one file for each month.',
       },
       {
-        title: 'Academic & Legal Submissions',
-        description: 'Stitch court exhibits, case briefs, or multi-chapter university dissertations into a single deliverable with intact page dimensions.',
+        title: 'Reports and coursework',
+        description: 'Put a cover page, chapters and appendices together. Each page keeps its own size and orientation.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Merge only some pages, or change the page order',
+        paragraphs: [
+          'Merge PDF joins whole files. If you only need a few pages from one of them, extract those pages first and merge the smaller file.',
+          'To move single pages around after merging, open the combined PDF in Organize PDF. If the result is too big to email, compress it as the last step.',
+        ],
+        links: [
+          { label: 'Extract pages from a PDF', href: '/tools/extract-pages' },
+          { label: 'Reorder PDF pages', href: '/tools/organize-pdf' },
+          { label: 'Compress the merged PDF', href: '/tools/compress-pdf' },
+        ],
       },
     ],
     faqs: [
       {
-        question: 'Are my merged files uploaded to a remote server?',
-        answer: 'No. PDFKitFree operates entirely client-side inside your browser sandbox. Your PDF files are never uploaded or stored on any server.',
+        question: 'How do I combine PDF files into one for free?',
+        answer: 'Add two or more PDFs on this page, arrange them with the arrows, and click the merge button. Then download the combined file. It is free, with no account and no watermark.',
       },
       {
-        question: 'Is there a limit on the number of PDFs I can combine?',
-        answer: 'You can combine as many PDFs as your browser and computer memory allow. Because there is no network transfer bottleneck, large batches process quickly.',
+        question: 'Are my files uploaded when I merge them?',
+        answer: 'No. The merge runs in your browser on your own device. Your PDF files are not sent to our servers.',
       },
       {
-        question: 'Will merging reduce the resolution of text or embedded images?',
-        answer: 'No. The merge process preserves original vector fonts, high-resolution raster images, and metadata streams without compression loss.',
+        question: 'How many PDF files can I merge at once?',
+        answer: 'We do not set a limit on the number of files. Very large batches depend on the memory of your phone or computer, so merge them in smaller groups if your browser slows down.',
+      },
+      {
+        question: 'Does merging reduce the quality?',
+        answer: 'No. Pages are copied as they are, so text stays sharp and selectable and images are not compressed again.',
+      },
+      {
+        question: 'Can I merge password-protected PDFs?',
+        answer: 'Remove the password first with Unlock PDF (you need to know it), then merge the unlocked copy.',
+      },
+      {
+        question: 'Are bookmarks kept in the merged PDF?',
+        answer: 'No. The pages are kept, but the bookmark outline of each original file is not carried over to the combined PDF.',
       },
     ],
-    relatedToolSlugs: ['split-pdf', 'organize-pdf', 'add-page-numbers', 'compress-pdf'],
+    relatedToolSlugs: ['extract-pages', 'split-pdf', 'organize-pdf', 'compress-pdf'],
     relatedBlogSlug: 'how-to-merge-pdf-files-online',
   },
 
@@ -173,52 +213,85 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   },
 
   'extract-pages': {
+    introHeading: 'Save selected pages as a new PDF',
     introParagraph:
-      'Extract select pages or custom sections from extensive PDF files and save them as an independent document. PDFKitFree Extract PDF Pages lets you pull vital tables, contracts, or specific chapters without retyping or exporting entire volumes.',
+      'Use this free tool to extract pages from a PDF and save them as a separate file. Open your document, select the pages you want to keep, and download a new PDF with only those pages. It works on one page or many, next to each other or far apart. Everything happens in your browser, so your document is never uploaded.',
+    howToHeading: 'How to extract pages from a PDF',
     howToSteps: [
       {
-        title: 'Open Your Document',
-        description: 'Select the multi-page PDF from your computer or mobile device.',
+        title: 'Open your PDF',
+        description: 'Click "Select PDF File" or drag the document onto the page. You will see a numbered tile for every page.',
       },
       {
-        title: 'Choose the Target Pages',
-        description: 'Highlight specific pages or enter comma-separated numbers (e.g., 2, 5, 9-11) to extract.',
+        title: 'Select the pages to keep',
+        description: 'Every page starts as selected. Click a page to leave it out, and click it again to put it back. Pages marked "Extract" go into the new file.',
       },
       {
-        title: 'Export Extracted Document',
-        description: 'Download a clean, standalone PDF containing solely the selected pages.',
+        title: 'Extract and download',
+        description: 'Click "Extract Pages into New PDF", then download the result. Your original PDF is not changed.',
       },
     ],
     useCases: [
       {
-        title: 'Extracting Financial Statements',
-        description: 'Pull quarterly income statements from lengthy 100-page annual corporate reports.',
+        title: 'Send only what is needed',
+        description: 'Share the signature page of a contract or one month of a bank statement instead of the whole document.',
       },
       {
-        title: 'Sharing Legal Exhibits',
-        description: 'Extract specific exhibits or deposition excerpts for courtroom filings.',
+        title: 'Save a chapter or section',
+        description: 'Pull one chapter from a textbook, manual or long report so it is easier to read, print or send.',
       },
       {
-        title: 'Selecting Reading Assignments',
-        description: 'Extract individual textbook chapters or study articles for students.',
+        title: 'Meet an upload limit',
+        description: 'When a form asks for one page or a small file, extract just that page rather than uploading everything.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Extract, split or remove pages: which one do you need?',
+        paragraphs: [
+          'Use Extract Pages when you want to pick pages by clicking them and get one new PDF.',
+          'Use Split PDF for long documents where typing is faster. It accepts page numbers and ranges such as 1-5, 8, 12-15, and it can also save every page as its own file in a ZIP.',
+          'Use Remove Pages when you want to keep almost everything and delete only a few pages.',
+        ],
+        links: [
+          { label: 'Split PDF by page range', href: '/tools/split-pdf' },
+          { label: 'Remove pages from a PDF', href: '/tools/remove-pages' },
+          { label: 'Merge extracted pages with another PDF', href: '/tools/merge-pdf' },
+        ],
       },
     ],
     faqs: [
       {
-        question: 'Does extraction affect the quality of vectors or images?',
-        answer: 'No. Extracted pages retain their original vector clarity, embedded fonts, and high-resolution assets.',
+        question: 'How do I extract pages from a PDF for free?',
+        answer: 'Open the PDF on this page, leave only the pages you want selected, and click "Extract Pages into New PDF". Then download the new file. It is free, with no account and no watermark.',
       },
       {
-        question: 'Can I extract multiple non-consecutive pages?',
-        answer: 'Yes. You can select any combination of non-adjacent pages (e.g., pages 1, 4, 7, and 12).',
+        question: 'Can I extract just one page from a PDF?',
+        answer: 'Yes. Leave that one page selected and extract it. In a long document it is quicker to type the page number in Split PDF, which also gives you a one-page PDF.',
       },
       {
-        question: 'Does the tool modify my source PDF?',
-        answer: 'No. Your original file remains untouched; a new PDF containing only the extracted pages is produced.',
+        question: 'Can I select pages that are not next to each other?',
+        answer: 'Yes. You can keep any mix of pages, for example 1, 4, 7 and 12. They stay in their original order in the new PDF.',
+      },
+      {
+        question: 'Is my PDF uploaded to a server?',
+        answer: 'No. The pages are extracted in your browser on your own device. Your document is not sent to our servers.',
+      },
+      {
+        question: 'Do extracted pages lose quality?',
+        answer: 'No. Pages are copied as they are, so text stays sharp and selectable and images keep their resolution.',
+      },
+      {
+        question: 'Can I extract pages on a phone, without Adobe Acrobat?',
+        answer: 'Yes. The tool runs in a current version of Chrome, Edge, Firefox or Safari on a phone, tablet or computer. You do not need to install anything.',
+      },
+      {
+        question: 'Can I extract pages from a password-protected PDF?',
+        answer: 'Remove the password first with Unlock PDF (you need to know it), then extract pages from the unlocked copy.',
       },
     ],
     relatedToolSlugs: ['split-pdf', 'remove-pages', 'organize-pdf', 'merge-pdf'],
-    relatedBlogSlug: 'how-to-organize-and-merge-pdf-files-efficiently',
+    relatedBlogSlug: 'how-to-split-pdf-pages',
   },
 
   'organize-pdf': {
@@ -370,51 +443,80 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
 
   // 2. OPTIMIZE PDF
   'compress-pdf': {
+    introHeading: 'Reduce PDF file size for email and uploads',
     introParagraph:
-      'Reduce oversized PDF documents to compliant email attachment limits without compromising typography or readability. PDFKitFree optimizes document streams, strips redundant font tables, and eliminates metadata bloat directly in your browser.',
+      'This free PDF compressor makes large PDF files smaller by shrinking the photos and scanned pages inside them. Text, fonts and line drawings are not touched, so they stay sharp and searchable. Pick one of three levels, compare the size before and after, and download the result. The file is compressed in your browser and never uploaded.',
+    howToHeading: 'How to compress a PDF',
     howToSteps: [
       {
-        title: 'Select a Large PDF',
-        description: 'Choose any document exceeding email limits, portal quotas, or cloud storage restrictions.',
+        title: 'Choose your PDF',
+        description: 'Click "Select PDF File" or drag the document onto the page. You will see its current size.',
       },
       {
-        title: 'Select Compression Intensity',
-        description: 'Choose balanced compression for general business sharing or high compression for maximum size reduction.',
+        title: 'Pick a compression level',
+        description: 'Balanced suits most files. Smallest is for strict upload limits. Light leaves images alone and only removes unused data.',
       },
       {
-        title: 'Download the Compact File',
-        description: 'Compare the original size versus optimized size and download your lightweight PDF file.',
+        title: 'Compress and download',
+        description: 'Click "Compress PDF", see how much space you saved, and download the smaller file.',
       },
     ],
     useCases: [
       {
-        title: 'Email Attachment Compliance',
-        description: 'Shrink PDFs that exceed strict 10MB or 25MB corporate email attachment restrictions.',
+        title: 'Email attachments',
+        description: 'Bring a PDF under the limit of your email service. Many services stop at 20 or 25 MB, and some company servers at 10 MB.',
       },
       {
-        title: 'Government & University Portals',
-        description: 'Meet strict file-size limits required when uploading passport scans, tax returns, or academic applications.',
+        title: 'Online forms and portals',
+        description: 'Shrink scanned certificates, ID copies and application documents to fit the size a website accepts.',
       },
       {
-        title: 'Fast Mobile Web Viewing',
-        description: 'Optimize PDF product catalogs or brochures for rapid download over mobile cellular connections.',
+        title: 'Sharing and storage',
+        description: 'Send brochures and photo-heavy reports that open faster on mobile data and take up less space.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'How much smaller will my PDF get?',
+        paragraphs: [
+          'It depends on what is inside. Scans and photo-heavy PDFs shrink the most. In our test, one scanned A4 page of text came to about 400 KB on Balanced and about 140 KB on Smallest.',
+          'A PDF exported from Word or Excel with no pictures is usually small already, so expect little change. If compressing would not make the file smaller, you get your original back.',
+          'Need a specific size, such as 100 KB or 1 MB? The exact-size pages try stronger settings step by step until the file fits, and tell you if it cannot. Leaving out pages you do not need also helps.',
+        ],
+        links: [
+          { label: 'Compress PDF to 100 KB', href: '/compress-pdf-to/100kb' },
+          { label: 'Compress PDF to 1 MB', href: '/compress-pdf-to/1mb' },
+          { label: 'Extract only the pages you need', href: '/tools/extract-pages' },
+        ],
       },
     ],
     faqs: [
       {
-        question: 'Does compression make the text blurry?',
-        answer: 'No. Vector text characters remain crisp and sharp at any zoom level. Compression primarily optimizes redundant font definitions and bitmap assets.',
+        question: 'How do I reduce the size of a PDF for free?',
+        answer: 'Open the PDF on this page, choose Balanced or Smallest, and click "Compress PDF". Then download the smaller file. It is free, with no account and no watermark.',
       },
       {
-        question: 'How much file size reduction can I expect?',
-        answer: 'Documents containing high-resolution scans often shrink by 40% to 75%. Documents with pure vector text already possess lean structures.',
+        question: 'Will compressing make my PDF blurry?',
+        answer: 'Real text stays sharp because it is not changed. Photos and scanned pages get softer, most of all on Smallest. If your PDF is a scan, zoom in on the result and check that small print is readable.',
       },
       {
-        question: 'Are my private files exposed during compression?',
-        answer: 'Never. The compression algorithm executes locally on your device hardware, guaranteeing complete data sovereignty.',
+        question: 'Why did my PDF not get smaller?',
+        answer: 'It probably contains mostly text, or its images were already compressed. In that case there is little left to remove, and the tool gives you the original file instead of a larger one.',
+      },
+      {
+        question: 'Is my PDF uploaded to a server?',
+        answer: 'No. Compression runs in your browser on your own device. Your document is not sent to our servers.',
+      },
+      {
+        question: 'Can I compress a PDF to an exact size?',
+        answer: 'You can set a maximum. Our exact-size pages cover limits from 20 KB to 2 MB and keep compressing until the file is under the limit, or tell you when it cannot get that small.',
+      },
+      {
+        question: 'Can I compress a password-protected PDF?',
+        answer: 'Remove the password first with Unlock PDF (you need to know it), then compress the unlocked copy.',
       },
     ],
-    relatedToolSlugs: ['merge-pdf', 'repair-pdf', 'optimize-web-pdf', 'video-compressor'],
+    relatedToolSlugs: ['merge-pdf', 'extract-pages', 'optimize-web-pdf', 'video-compressor'],
     relatedBlogSlug: 'how-to-compress-pdf-for-email',
   },
 
@@ -857,7 +959,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
         answer: 'No. Image rasterization happens locally on your HTML5 canvas; files never leave your computer.',
       },
     ],
-    relatedToolSlugs: ['pdf-to-png', 'jpg-to-pdf', 'extract-images', 'split-pdf'],
+    relatedToolSlugs: ['pdf-to-png', 'jpg-to-pdf', 'extract-images', 'extract-pages'],
     relatedBlogSlug: 'how-to-split-pdf-pages',
   },
 
@@ -2004,7 +2106,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       { question: 'Can I keep a page that was flagged as blank?', answer: 'Yes. Click any page badge in the scan summary to toggle Keep vs. Remove before exporting.' },
       { question: 'Does this re-compress the remaining pages?', answer: 'No. Remaining pages are copied directly with pdf-lib without quality loss.' },
     ],
-    relatedToolSlugs: ['remove-pages', 'organize-pdf', 'ocr-pdf', 'split-pdf'],
+    relatedToolSlugs: ['remove-pages', 'extract-pages', 'organize-pdf', 'ocr-pdf'],
     relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
   },
 
