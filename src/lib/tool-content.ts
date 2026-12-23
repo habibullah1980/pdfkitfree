@@ -115,48 +115,81 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   },
 
   'split-pdf': {
+    introHeading: 'Split a PDF by page range or into single pages',
     introParagraph:
-      'PDFKitFree Split PDF gives you full control to extract specific page ranges or break apart a massive document into individual page files. Everything runs locally in memory so you can separate confidential payroll records, legal exhibits, or book chapters without security concerns.',
+      'This free PDF splitter works in two ways. Enter page numbers to save just those pages as one new PDF, or split every page into its own file and download them together in a ZIP. Pages are copied as they are, so text stays sharp and selectable. Your document is split in your browser and is never uploaded.',
+    howToHeading: 'How to split a PDF',
     howToSteps: [
       {
-        title: 'Select Your Source PDF',
-        description: 'Upload the document you want to split by clicking the file selector or dropping it into the workspace.',
+        title: 'Open your PDF',
+        description: 'Click "Select PDF File" or drag the document onto the page. The tool shows how many pages it has.',
       },
       {
-        title: 'Define Page Ranges',
-        description: 'Specify which page ranges to extract (e.g., 1-5, 8, 12-15) or choose to separate every page into an individual file.',
+        title: 'Choose how to split it',
+        description: 'Pick "Extract specific page range" and type pages such as 1-3, 5, or pick "Split every page into separate files (ZIP)".',
       },
       {
-        title: 'Extract & Download',
-        description: 'Download your extracted pages as a newly generated PDF or an organized ZIP archive with zero waiting queues.',
+        title: 'Split and download',
+        description: 'Click "Split PDF Now", then download the new PDF or the ZIP. Your original file is not changed.',
       },
     ],
     useCases: [
       {
-        title: 'Extracting Agreement Signature Pages',
-        description: 'Isolate just the signed execution pages of a 50-page master services agreement to share with counterparties.',
+        title: 'A stack of scanned papers',
+        description: 'Scanners often save many papers in one PDF. Split it into single pages, then file or send each one.',
       },
       {
-        title: 'Separating Bulk Scans',
-        description: 'Take a batch scan from an office copy machine containing multiple invoices and separate them into individual vendor records.',
+        title: 'One part of a long document',
+        description: 'Save chapter 3 of a manual or the appendix of a report by typing its page range.',
       },
       {
-        title: 'Sharing Specific Presentation Sections',
-        description: 'Extract relevant slides or appendix exhibits from an executive pitch deck without emailing the complete sensitive deck.',
+        title: 'Forms that want separate files',
+        description: 'When a website asks for each page or certificate on its own, the ZIP gives you one PDF per page.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'How to split a PDF into several parts',
+        paragraphs: [
+          'A page range gives you one new PDF. To cut a 30 page file into three parts, run the tool once for each part: 1-10, then 11-20, then 21-30. You can change the range and split again without opening the file a second time.',
+          'If each part should be made of single pages joined together, split everything into a ZIP first and then join the pages you want with Merge PDF.',
+        ],
+        links: [
+          { label: 'Extract pages by clicking them', href: '/tools/extract-pages' },
+          { label: 'Remove a few pages instead', href: '/tools/remove-pages' },
+          { label: 'Merge PDF files', href: '/tools/merge-pdf' },
+          { label: 'Guide: split PDF pages', href: '/blog/how-to-split-pdf-pages' },
+        ],
       },
     ],
     faqs: [
       {
-        question: 'Can I split encrypted or password-protected PDFs?',
-        answer: 'You can split password-protected PDFs once you unlock the document with its valid authorization password in your browser.',
+        question: 'How do I split a PDF for free?',
+        answer: 'Open the PDF on this page, choose a page range or single pages, and click "Split PDF Now". Then download the result. It is free, with no account and no watermark.',
       },
       {
-        question: 'Does splitting a PDF damage bookmarks or hyperlinks?',
-        answer: 'Internal links within the retained page range are preserved, while links referencing excluded pages are safely handled.',
+        question: 'How do I split a PDF into separate pages?',
+        answer: 'Choose "Split every page into separate files (ZIP)". You get a ZIP with one PDF for each page, named with its page number.',
       },
       {
-        question: 'How fast is client-side splitting compared to cloud tools?',
-        answer: 'Because your browser does not need to upload 50MB across the internet, splitting takes place almost instantaneously.',
+        question: 'Can I split a PDF by page range?',
+        answer: 'Yes. Type numbers and ranges with commas and dashes, for example 1-3, 5, 8-10. Those pages are saved together as one new PDF.',
+      },
+      {
+        question: 'How do I open the ZIP file?',
+        answer: 'On Windows, right-click it and choose Extract All. On a Mac, double-click it. On a phone, open it in the Files app.',
+      },
+      {
+        question: 'Does splitting lower the quality?',
+        answer: 'No. Pages are copied without converting them, so text stays selectable and images keep their resolution.',
+      },
+      {
+        question: 'Is my PDF uploaded to a server?',
+        answer: 'No. The work is done in your browser on your own device. Your document is not sent to our servers.',
+      },
+      {
+        question: 'Can I split a password-protected PDF?',
+        answer: 'Remove the password first with Unlock PDF (you need to know it), then split the unlocked copy.',
       },
     ],
     relatedToolSlugs: ['merge-pdf', 'remove-pages', 'extract-pages', 'rotate-pdf'],
@@ -164,52 +197,84 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   },
 
   'remove-pages': {
+    introHeading: 'Delete pages from a PDF in your browser',
     introParagraph:
-      'Delete blank, duplicate, or irrelevant pages from your PDF documents in seconds. With PDFKitFree Remove PDF Pages, you visually inspect each sheet and discard unneeded pages with one click, preserving file integrity and reducing file size.',
+      'Use this free tool to delete pages you do not want in a PDF, such as a blank sheet, a cover page or an old appendix. Every page is shown as a numbered tile. Click the ones to delete, and download a copy with the rest in the same order. Your original file is not changed and nothing is uploaded.',
+    howToHeading: 'How to delete pages from a PDF',
     howToSteps: [
       {
-        title: 'Upload PDF',
-        description: 'Select the file containing pages you wish to eliminate.',
+        title: 'Open your PDF',
+        description: 'Click "Select PDF File" or drag the document onto the page. You will see a numbered tile for every page.',
       },
       {
-        title: 'Select Pages to Remove',
-        description: 'Click on the thumbnails of blank, redundant, or sensitive pages you want to delete.',
+        title: 'Click the pages to delete',
+        description: 'A page you click is marked "To Delete". Click it again to keep it.',
       },
       {
-        title: 'Generate Clean PDF',
-        description: 'Download your trimmed, professional PDF free of unnecessary pages.',
+        title: 'Download the new PDF',
+        description: 'Click "Delete Selected Pages", then download the copy without those pages.',
       },
     ],
     useCases: [
       {
-        title: 'Eliminating Blank Scanner Sheets',
-        description: 'Quickly remove accidental blank pages generated during duplex office scanning.',
+        title: 'Blank or bad scans',
+        description: 'Take out empty sheets, double scans and pages that came out crooked before you send a document.',
       },
       {
-        title: 'Stripping Confidential Addendums',
-        description: 'Remove internal billing notes or proprietary annexes before distributing documents to external partners.',
+        title: 'Pages that are not for everyone',
+        description: 'Leave out internal notes or a price list before you share a file with a customer.',
       },
       {
-        title: 'Pruning Lengthy Manuals',
-        description: 'Keep only relevant chapters or instructions from 200-page product guides.',
+        title: 'Covers and adverts',
+        description: 'Drop cover pages, adverts and long terms so a file is shorter to read and print.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Find the right pages first',
+        paragraphs: [
+          'The tiles show page numbers, not a picture of the page. Open the PDF in your usual viewer next to this tab and note the numbers you want to delete. Use the position of the page in the file, which can differ from the number printed on it.',
+          'If you only want to clear empty sheets from a long scan, Remove Blank Pages can find them for you. If you want to keep just a few pages, Extract Pages is quicker because you can type the numbers.',
+        ],
+        links: [
+          { label: 'Remove blank pages automatically', href: '/tools/remove-blank-pages' },
+          { label: 'Extract only the pages you need', href: '/tools/extract-pages' },
+          { label: 'Hide private text on a page', href: '/tools/redact-pdf' },
+        ],
       },
     ],
     faqs: [
       {
-        question: 'Will deleting pages renumber the remaining pages?',
-        answer: 'The remaining pages automatically shift into a continuous sequence. If your document has hardcoded printed page numbers, you can use our Add Page Numbers tool to update them.',
+        question: 'How do I delete pages from a PDF for free?',
+        answer: 'Open the PDF on this page, click the pages you do not want, and click "Delete Selected Pages". Then download the new file. There is no account and no watermark.',
       },
       {
-        question: 'Is it possible to recover deleted pages?',
-        answer: 'Your original file on your computer remains untouched. The downloaded file is a newly created, trimmed copy.',
+        question: 'Can I delete more than one page at once?',
+        answer: 'Yes. Click as many pages as you like. At least one page must stay in the document.',
       },
       {
-        question: 'Does page removal expose any of my data?',
-        answer: 'No. All page exclusion calculations happen locally in your browser memory without cloud processing.',
+        question: 'Can I get a deleted page back?',
+        answer: 'Yes, as long as you keep your original file. The tool saves a new copy and does not change the original.',
+      },
+      {
+        question: 'Will the page numbers change?',
+        answer: 'Your PDF viewer counts the remaining pages again from 1. Numbers printed on the pages stay as they were. You can add new ones with Add Page Numbers.',
+      },
+      {
+        question: 'Will the file get smaller?',
+        answer: 'Usually, because the content of the deleted pages is left out. If it is still too big, use Compress PDF afterwards.',
+      },
+      {
+        question: 'Is my PDF uploaded to a server?',
+        answer: 'No. The work is done in your browser on your own device. Your document is not sent to our servers.',
+      },
+      {
+        question: 'Can I delete pages from a password-protected PDF?',
+        answer: 'Remove the password first with Unlock PDF (you need to know it), then delete pages from the unlocked copy.',
       },
     ],
-    relatedToolSlugs: ['extract-pages', 'organize-pdf', 'split-pdf', 'merge-pdf'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedToolSlugs: ['remove-blank-pages', 'extract-pages', 'split-pdf', 'organize-pdf'],
+    relatedBlogSlug: 'how-to-split-pdf-pages',
   },
 
   'extract-pages': {
@@ -1308,100 +1373,169 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   },
 
   'annotate-pdf': {
+    introHeading: 'Add comments to a PDF for review',
     introParagraph:
-      'Add comments to a PDF for review or feedback. Each comment is saved two ways: as a real PDF comment that appears in the comments panel of Acrobat, Preview, Chrome and Edge, and as a yellow note on the page so it also shows when printed.',
+      'Use this free tool to add a written comment to a PDF. Choose one page or every page, pick one of nine positions, and type your note. It is saved in two ways: as a real PDF comment that PDF readers can list, and as a yellow note on the page that also prints. Your file stays on your device.',
+    howToHeading: 'How to annotate a PDF',
     howToSteps: [
       {
-        title: 'Add your PDF',
-        description: 'Choose the document you are reviewing.',
+        title: 'Open your PDF',
+        description: 'Click "Select PDF File" or drag the document you are reviewing onto the page.',
       },
       {
         title: 'Write your comment',
-        description: 'Type the comment and choose the page and position.',
+        description: 'Choose the page and the position, then type your comment.',
       },
       {
-        title: 'Download',
-        description: 'Press Add Annotation and save the commented PDF.',
+        title: 'Download the PDF',
+        description: 'Click "Add Annotation" and download the commented copy. Your original file is not changed.',
       },
     ],
     useCases: [
       {
         title: 'Contract review',
-        description: 'Flag a clause for the other side with a comment they will see in any PDF reader.',
+        description: 'Point out a clause and say what you want changed before you sign.',
       },
       {
         title: 'Feedback on drafts',
-        description: 'Leave notes on reports, essays or designs.',
+        description: 'Leave a note on a report, essay or design and send the file back.',
       },
       {
-        title: 'Notes for yourself',
-        description: 'Mark pages you need to come back to.',
+        title: 'Instructions for the reader',
+        description: 'Put a note such as "Please sign and return page 4" on the first page.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Which tool fits your markup?',
+        paragraphs: [
+          'Annotate PDF adds one written comment each time you run it. To comment on several pages with different text, download the result, open it here again and add the next comment.',
+          'It does not draw, highlight or underline. To put plain text on the page without the yellow box, use Add Text. To place a stamp, logo or picture, use Add Image. To hide something for good, use Redact, because a note on top of text does not remove it.',
+        ],
+        links: [
+          { label: 'Add text to a PDF', href: '/tools/add-text-pdf' },
+          { label: 'Add an image or stamp', href: '/tools/add-image-pdf' },
+          { label: 'Redact private text', href: '/tools/redact-pdf' },
+          { label: 'Sign a PDF', href: '/tools/sign-pdf' },
+        ],
       },
     ],
     faqs: [
       {
+        question: 'How do I add comments to a PDF for free?',
+        answer: 'Open the PDF on this page, choose the page and position, type your comment and click "Add Annotation". Then download the file. There is no account and no watermark.',
+      },
+      {
         question: 'Will the comment show in Adobe Acrobat?',
-        answer: 'Yes. It is a standard PDF comment, so it appears in the comments panel of Acrobat, Preview and browser PDF viewers.',
+        answer: 'Yes. It is saved as a standard PDF comment, so programs that support comments, such as Acrobat Reader, can show it. The yellow note is part of the page and shows in every viewer.',
       },
       {
-        question: 'Can I draw or highlight freehand?',
-        answer: 'Not yet. This tool adds written comments.',
+        question: 'Can I highlight or draw on the PDF?',
+        answer: 'Not with this tool. It adds written comments only.',
       },
       {
-        question: 'Is my file uploaded?',
-        answer: 'No. Everything happens in your browser.',
+        question: 'Can I put a comment exactly where I want?',
+        answer: 'You can choose from nine positions on the page, such as top left, centre or bottom right. Free placement is not available yet.',
+      },
+      {
+        question: 'Will the comment be printed?',
+        answer: 'Yes. The yellow note is part of the page, so it prints with the document.',
+      },
+      {
+        question: 'Which languages can I type in?',
+        answer: 'Comments support English and most Western European letters. Other scripts, such as Arabic, Urdu or Chinese, and emoji are not supported yet.',
+      },
+      {
+        question: 'Is my PDF uploaded to a server?',
+        answer: 'No. The work is done in your browser on your own device. Your document is not sent to our servers.',
       },
     ],
     relatedToolSlugs: ['add-text-pdf', 'add-image-pdf', 'flatten-pdf', 'redact-pdf'],
-    relatedBlogSlug: 'how-to-sign-pdf-on-phone',
+    relatedBlogSlug: 'how-to-redact-a-pdf-properly',
   },
 
   'add-watermark': {
+    introHeading: 'Put a text watermark on every page',
     introParagraph:
-      'Stamp a text watermark such as CONFIDENTIAL, DRAFT or SAMPLE diagonally across every page of a PDF. Choose the words and how see-through the watermark should be.',
+      'Use this free tool to stamp a word or short line, such as CONFIDENTIAL, DRAFT or a name, diagonally across every page of a PDF. Choose the text and how see-through it is. The words behind it stay readable. The watermark is added in your browser, so your document is never uploaded.',
+    howToHeading: 'How to add a watermark to a PDF',
     howToSteps: [
       {
-        title: 'Add your PDF',
-        description: 'Choose the file to mark.',
+        title: 'Open your PDF',
+        description: 'Click "Select PDF File" or drag the document onto the page.',
       },
       {
-        title: 'Set the watermark',
-        description: 'Type the text and set the opacity.',
+        title: 'Type the watermark',
+        description: 'Enter the text and move the opacity slider. A lower value makes it lighter.',
       },
       {
-        title: 'Download',
-        description: 'Press Apply Watermark and save the marked PDF.',
+        title: 'Apply and download',
+        description: 'Click "Apply Watermark" and download the marked copy. Your original file is not changed.',
       },
     ],
     useCases: [
       {
-        title: 'Protecting Confidential Business Plans',
-        description: 'Stamp "CONFIDENTIAL & PROPRIETARY" across pitch decks shared with third-party investors.',
+        title: 'Drafts',
+        description: 'Mark a contract or report DRAFT so nobody signs or publishes the wrong version.',
       },
       {
-        title: 'Marking Contract Revisions as DRAFT',
-        description: 'Prevent preliminary agreements from being mistakenly signed by stamping "DRAFT ONLY".',
+        title: 'Confidential files',
+        description: 'Remind readers that a business plan or price list should not be passed on.',
       },
       {
-        title: 'Copyrighting Digital Photography & Ebooks',
-        description: 'Protect creative intellectual property from unauthorized online redistribution.',
+        title: 'Copies for one person',
+        description: 'Stamp the name of the person who receives the file, so it is clear whose copy it is.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Choosing the text and opacity',
+        paragraphs: [
+          'Short words work best. The text is made smaller when it is long, so one or two words stay large and easy to see. For a page full of text, an opacity of about 20 to 30% keeps the document easy to read. For photos and drawings, go higher.',
+          'A watermark is a clear notice, not a lock. Someone with PDF editing software can take it out. To limit who can open the file, add a password as well. To use a logo, place it with Add Image and choose all pages.',
+        ],
+        links: [
+          { label: 'Protect the PDF with a password', href: '/tools/protect-pdf' },
+          { label: 'Add a logo to every page', href: '/tools/add-image-pdf' },
+          { label: 'Add page numbers', href: '/tools/add-page-numbers' },
+        ],
       },
     ],
     faqs: [
       {
-        question: 'Does it go on every page?',
-        answer: 'Yes. The watermark is added diagonally across the centre of each page.',
+        question: 'How do I add a watermark to a PDF for free?',
+        answer: 'Open the PDF on this page, type the watermark text, set the opacity and click "Apply Watermark". Then download the file. You do not need an account.',
       },
       {
-        question: 'Can people remove it?',
-        answer: 'It is part of the page content, so it cannot be switched off like a comment, but it can be removed with PDF editing software. Combine it with Protect PDF for more control.',
+        question: 'Does the watermark go on every page?',
+        answer: 'Yes. The same text is placed diagonally across the centre of every page.',
       },
       {
-        question: 'Can I use a logo instead of text?',
-        answer: 'Use Add Image to PDF with all pages selected to place a logo on every page.',
+        question: 'Do you add your own watermark or logo?',
+        answer: 'No. Only the text you type is added.',
+      },
+      {
+        question: 'Can I use an image or logo as the watermark?',
+        answer: 'Not here, because this tool adds text. Use Add Image to PDF with all pages selected to place a logo on every page.',
+      },
+      {
+        question: 'Can I change the colour or angle?',
+        answer: 'Not yet. The text is grey and runs at 45 degrees. You can change the words and the opacity.',
+      },
+      {
+        question: 'Can someone remove the watermark?',
+        answer: 'Yes, with PDF editing software. It is part of the page, so it cannot simply be hidden like a comment, but it is not a security feature.',
+      },
+      {
+        question: 'Which languages can I type in?',
+        answer: 'English and most Western European letters. Other scripts, such as Arabic, Urdu or Chinese, and emoji are not supported yet.',
+      },
+      {
+        question: 'Is my PDF uploaded to a server?',
+        answer: 'No. The work is done in your browser on your own device. Your document is not sent to our servers.',
       },
     ],
-    relatedToolSlugs: ['protect-pdf', 'flatten-pdf', 'add-page-numbers', 'redact-pdf'],
+    relatedToolSlugs: ['protect-pdf', 'add-image-pdf', 'flatten-pdf', 'add-page-numbers'],
     relatedBlogSlug: 'how-to-organize-and-merge-pdf-files-efficiently',
   },
 
@@ -1712,6 +1846,14 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
         answer: 'No. Many valid agreements only have a drawn or typed signature. It means there is no certificate in the file to verify.',
       },
       {
+        question: 'How do I validate a signature in Adobe Acrobat Reader?',
+        answer: 'Open the PDF in Acrobat Reader and open the Signatures panel. It shows the signer, whether the certificate is trusted and whether the document changed after signing. If the certificate is not trusted, ask the signer how you can confirm it.',
+      },
+      {
+        question: 'Can I check a signature on my phone?',
+        answer: 'You can run this check in a current phone browser. For the full check of the signer and certificate, a computer with Acrobat Reader is easier.',
+      },
+      {
         question: 'Is my signed document uploaded?',
         answer: 'No. The file is read in your browser and is not sent to our servers.',
       },
@@ -1722,51 +1864,85 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
 
   // 7. OTHER PDF TOOLS
   'extract-text': {
+    introHeading: 'Turn a PDF into plain text',
     introParagraph:
-      'Extract all raw text and structured copy from PDF files into clean, searchable plain text (.txt) or markdown. Copy paragraphs, quotations, and tables without wrestling with manual copy-paste formatting glitches.',
+      'This free tool reads the text in a PDF and gives it to you as plain text. The words from each page appear under a page heading, ready to read, copy or save as a .txt file. Fonts, images and layout are left out. The PDF is read in your browser and is not uploaded.',
+    howToHeading: 'How to extract text from a PDF',
     howToSteps: [
       {
-        title: 'Select PDF Document',
-        description: 'Upload the document from which you need to copy or extract text.',
+        title: 'Open your PDF',
+        description: 'Click "Select PDF File" or drag the document onto the page.',
       },
       {
-        title: 'Parse Text Streams',
-        description: 'The engine parses all readable character codes, preserving paragraph boundaries.',
+        title: 'Extract the text',
+        description: 'Click "Extract Text Now". The text of every page appears in a box on the page.',
       },
       {
-        title: 'Download or Copy Text',
-        description: 'Download your clean text file or copy directly to your clipboard.',
+        title: 'Copy or download it',
+        description: 'Select the part you need and copy it, or download everything as a .txt file.',
       },
     ],
     useCases: [
       {
-        title: 'Reclaiming Uncopyable Reading Text',
-        description: 'Extract reading copy from PDFs that disable right-click or copy-paste in standard viewer apps.',
+        title: 'Quotes and notes',
+        description: 'Copy passages from a report or paper into your notes without odd line breaks from the page layout.',
       },
       {
-        title: 'Feeding Documents into AI & NLP Pipelines',
-        description: 'Convert PDF manuals and articles into clean text streams for AI summarization and language models.',
+        title: 'Search and count',
+        description: 'Open the .txt file in any text editor to search it, or paste it into a word counter.',
       },
       {
-        title: 'Converting PDF Ebooks into Text',
-        description: 'Export chapters from public domain PDF books into plain text files for text-to-speech apps.',
+        title: 'Text for other programs',
+        description: 'Plain text works in scripts, translation tools and text-to-speech apps that cannot open a PDF.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'What the text file looks like',
+        paragraphs: [
+          'Each page starts with a line such as "=== Page 1 ===". The words on that page follow as one block of running text, so paragraphs and table columns are not kept. That suits searching, quoting and counting.',
+          'If you want to keep editing the document, convert it to Word instead. If the numbers in a table matter, convert it to Excel.',
+          'When a page shows "No selectable text detected", it is a scan or a picture. Run OCR on the file first to turn the picture into real text.',
+        ],
+        links: [
+          { label: 'OCR a scanned PDF', href: '/tools/ocr-pdf' },
+          { label: 'Convert PDF to Word', href: '/tools/pdf-to-word' },
+          { label: 'Convert PDF to Excel', href: '/tools/pdf-to-excel' },
+          { label: 'Count the words', href: '/text-toolkit' },
+        ],
       },
     ],
     faqs: [
       {
-        question: 'Does this tool work on scanned images of pages?',
-        answer: 'For image-only scans without underlying text layers, use our OCR Scanned PDF tool which runs optical character recognition.',
+        question: 'How do I extract text from a PDF for free?',
+        answer: 'Open the PDF on this page and click "Extract Text Now". Copy the text from the box or download the .txt file. It is free and needs no account.',
       },
       {
-        question: 'Are special characters and symbols preserved?',
-        answer: 'Yes. Unicode characters, accents, and mathematical symbols are parsed accurately according to document font tables.',
+        question: 'Why does it say no selectable text was detected?',
+        answer: 'That page is an image, such as a scan or a photo, so there is no text to read. Use OCR PDF to recognize the words first.',
       },
       {
-        question: 'Are my extracted texts sent to an external server?',
-        answer: 'No. Text parsing executes locally inside your web browser sandbox.',
+        question: 'Does it keep the formatting?',
+        answer: 'No. You get plain text without fonts, images, paragraphs or table columns. Use PDF to Word if you need a document you can edit.',
+      },
+      {
+        question: 'Can I extract text from one page only?',
+        answer: 'The tool reads the whole file, but every page has its own heading, so you can copy just the page you need.',
+      },
+      {
+        question: 'Does it work with other languages?',
+        answer: 'It works with any language if the PDF stores its letters properly. Some PDFs use fonts without that information, and their text can come out wrong.',
+      },
+      {
+        question: 'Is my PDF uploaded to a server?',
+        answer: 'No. The work is done in your browser on your own device. Your document is not sent to our servers.',
+      },
+      {
+        question: 'Can I extract text from a password-protected PDF?',
+        answer: 'Remove the password first with Unlock PDF (you need to know it), then extract the text from the unlocked copy.',
       },
     ],
-    relatedToolSlugs: ['pdf-to-word', 'ocr-pdf', 'extract-images', 'compare-pdf'],
+    relatedToolSlugs: ['ocr-pdf', 'pdf-to-word', 'pdf-to-excel', 'extract-images'],
     relatedBlogSlug: 'how-to-make-scanned-pdf-searchable',
   },
 

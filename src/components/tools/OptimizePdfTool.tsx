@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { PDFDocument } from 'pdf-lib';
+import { loadPdfLib } from '@/lib/load-pdf-lib';
 import { 
   Upload, 
   File as FileIcon, 
@@ -12,7 +12,6 @@ import {
   Trash2,
   Sparkles
 } from 'lucide-react';
-import { compressPdfImages } from '@/lib/pdf-image-compress';
 
 interface OptimizePdfToolProps {
   toolType: 'compress' | 'repair' | 'web';
@@ -100,6 +99,8 @@ export function OptimizePdfTool({ toolType, targetBytes, targetLabel }: Optimize
 
     try {
       const buffer = await file.arrayBuffer();
+      const { PDFDocument } = await loadPdfLib();
+      const { compressPdfImages } = await import('@/lib/pdf-image-compress');
       const base = file.name.replace(/\.[^/.]+$/, '');
       let finalBytes: Uint8Array;
 

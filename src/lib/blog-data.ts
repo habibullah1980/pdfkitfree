@@ -180,7 +180,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'Step 1: Open the PDFKitFree Split PDF tool in your browser.',
           'Step 2: Select your source PDF document or drop it onto the workspace.',
           'Step 3: Choose your split mode: enter custom page ranges (such as 1-3, 5, 8-10) or choose to extract all pages into separate files.',
-          'Step 4: Click "Split PDF". The engine extracts the selected page trees locally in memory.',
+          'Step 4: Click "Split PDF Now". The engine extracts the selected page trees locally in memory.',
           'Step 5: Download your extracted pages as a standalone PDF or as a convenient ZIP archive.'
         ]
       },
@@ -188,7 +188,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Pairing Split PDF with Other Document Tools',
         body: [
           'Once you have extracted the relevant sections, you can easily use our Merge PDF tool to combine them with new cover letters or supporting documentation.',
-          'If you only need to delete one or two erroneous pages from an otherwise complete document, our Remove PDF Pages tool offers an intuitive thumbnail-based alternative to page splitting.'
+          'If you only need to delete one or two erroneous pages from an otherwise complete document, our Remove PDF Pages tool lets you click the pages to delete and keep the rest.'
         ]
       }
     ],
@@ -211,7 +211,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'why-client-side-pdf-tools-are-safer',
     title: 'Why Client-Side PDF Tools Are Inherently More Private and Secure',
     seoTitle: 'Why Client-Side PDF Tools Are Safer | PDFKitFree',
-    excerpt: 'Traditional web-based PDF editors upload your sensitive legal contracts, tax forms, and IDs to remote servers. Learn how client-side WebAssembly keeps your data on your device.',
+    excerpt: 'Many online PDF editors upload your contracts, tax forms and IDs to a server. See how tools that run in your browser keep files on your device.',
     date: '2026-03-15',
     readTime: '4 min read',
     category: 'Privacy & Security',
@@ -270,19 +270,75 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'how-to-organize-and-merge-pdf-files-efficiently',
     title: 'How to Organize and Merge Large PDF Documents Efficiently',
     seoTitle: 'Organize & Merge Large PDFs Efficiently | PDFKitFree',
-    excerpt: 'Step-by-step best practices for combining presentations, invoices, receipts, and multi-chapter reports without quality degradation.',
+    excerpt: 'Joining long reports, scans and invoices into one PDF? Clean up each file first, merge in the right order, then number and shrink the result.',
     date: '2026-01-20',
-    readTime: '3 min read',
+    readTime: '4 min read',
     category: 'Tutorials',
     author: 'Product Productivity Team',
-    primaryToolSlug: 'organize-pdf',
-    primaryToolName: 'Organize PDF Pages',
-    relatedToolSlugs: ['organize-pdf', 'rotate-pdf', 'crop-pdf', 'add-page-numbers', 'add-watermark'],
+    primaryToolSlug: 'merge-pdf',
+    primaryToolName: 'Merge PDF',
+    relatedPostSlugs: ['how-to-merge-pdf-files-online', 'how-to-compress-pdf-for-email'],
+    relatedToolSlugs: ['organize-pdf', 'rotate-pdf', 'remove-blank-pages', 'resize-pdf-pages', 'add-page-numbers', 'compress-pdf'],
     content: [
-      'Consolidating multiple project deliverables into a unified deliverable keeps stakeholders aligned and ensures no critical pages get lost in email threads.',
-      'When merging PDF documents, verify consistent page sizing and orientations before finalizing. Using an interactive merge preview lets you easily reorder files before generating the final combined asset.',
-      'PDFKitFree provides seamless drag-and-drop merging that lets you combine documents in seconds with zero waiting queue or upload bottlenecks.'
-    ]
+      'Joining two short PDFs takes a few seconds. A big job, such as a report with appendices or a year of invoices, goes better with a little preparation.',
+      'The order matters: fix each file, merge, add page numbers, then compress. Doing it the other way round means repeating steps when you find a sideways page at the end.',
+    ],
+    sections: [
+      {
+        heading: '1. Clean up each file before you merge',
+        body: [
+          'Turn sideways scans the right way up with Rotate PDF. You can turn single pages or the whole file.',
+          'Take out empty sheets from double-sided scans with Remove Blank Pages, and delete pages you do not need with Remove Pages.',
+          'If pages inside one file are in the wrong order, fix them with Organize Pages, which moves each page with arrows.',
+        ],
+        links: [
+          { label: 'Rotate PDF', href: '/tools/rotate-pdf' },
+          { label: 'Remove blank pages', href: '/tools/remove-blank-pages' },
+          { label: 'Organize pages', href: '/tools/organize-pdf' },
+        ],
+      },
+      {
+        heading: '2. Name the files in the order you want',
+        body: [
+          'Put a number at the start of each file name, such as 01-cover, 02-report and 03-appendix. With ten or more files, this makes a wrong order easy to spot.',
+          'Add the files to Merge PDF and check the list from top to bottom. The top file comes first. Use the up and down arrows to move a file.',
+        ],
+        links: [{ label: 'Merge PDF files', href: '/tools/merge-pdf' }],
+      },
+      {
+        heading: '3. Make the pages match',
+        body: [
+          'Merging keeps every page at its own size, so A4 pages and US Letter pages can end up in one document. That is fine on screen but can cause trouble when printing.',
+          'If the document will be printed, run the merged file through Resize PDF Pages and choose one size for all pages.',
+        ],
+        links: [{ label: 'Resize PDF pages', href: '/tools/resize-pdf-pages' }],
+      },
+      {
+        heading: '4. Number and shrink the finished file',
+        body: [
+          'Add page numbers after merging, so they run through the whole document and not through each part.',
+          'Compress last. Scans and photos shrink the most. A file that is mostly text is often small already and will not change much.',
+        ],
+        links: [
+          { label: 'Add page numbers', href: '/tools/add-page-numbers' },
+          { label: 'Compress PDF', href: '/tools/compress-pdf' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many PDF files can I merge at once?',
+        answer: 'We do not set a limit on the number of files. Your browser holds them in memory, so very large jobs depend on your device. If it struggles, merge in smaller groups and then join the results.',
+      },
+      {
+        question: 'Does merging lower the quality?',
+        answer: 'No. Pages are copied as they are. Only compressing changes images.',
+      },
+      {
+        question: 'Are my files uploaded?',
+        answer: 'No. The PDF tools in this guide run in your browser, so your documents stay on your device.',
+      },
+    ],
   },
   {
     slug: 'how-to-compress-pdf-to-100kb',

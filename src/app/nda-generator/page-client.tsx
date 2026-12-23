@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import type { PDFDocument as PdfDoc } from 'pdf-lib';
+import { loadPdfLib } from '@/lib/load-pdf-lib';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SignatureCreator } from '@/components/SignatureCreator';
 import { PdfViewerAndSigner } from '@/components/PdfViewerAndSigner';
@@ -87,7 +88,8 @@ export default function NdaSignerPage() {
       const buffer = await selectedFile.arrayBuffer();
 
       // Validate integrity and inspect page count using pdf-lib
-      let loadedDoc: PDFDocument;
+      const { PDFDocument } = await loadPdfLib();
+      let loadedDoc: PdfDoc;
       try {
         loadedDoc = await PDFDocument.load(buffer, { ignoreEncryption: false });
       } catch (err: unknown) {
@@ -151,6 +153,7 @@ export default function NdaSignerPage() {
 
     try {
       // Load source PDF
+      const { PDFDocument, rgb, StandardFonts } = await loadPdfLib();
       const pdfDoc = await PDFDocument.load(fileArrayBuffer);
       const targetPage = pdfDoc.getPage(placementConfig.pageNumber - 1);
       const { width: pageWidth, height: pageHeight } = targetPage.getSize();

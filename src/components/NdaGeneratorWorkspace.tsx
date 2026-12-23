@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { loadPdfLib } from '@/lib/load-pdf-lib';
 import { SharedSignerWorkspace } from './SharedSignerWorkspace';
 import { 
   Download, 
@@ -13,6 +13,9 @@ import {
   Scale, 
   Loader2
 } from 'lucide-react';
+
+/** Small grey line at the top of each generated page. */
+const PDF_HEADER = 'NDA TEMPLATE • CREATED WITH PDFKITFREE';
 
 type NdaType = 'mutual' | 'unilateral';
 
@@ -128,6 +131,7 @@ Date: _________________________`;
 
   // Generate PDF from text helper
   const createPdfDocument = async (): Promise<Uint8Array> => {
+    const { PDFDocument, StandardFonts, rgb } = await loadPdfLib();
     const pdfDoc = await PDFDocument.create();
     const timesRoman = await pdfDoc.embedFont(StandardFonts.TimesRoman);
     const timesBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
@@ -142,7 +146,7 @@ Date: _________________________`;
     const lineHeight = 14;
 
     // Header disclaimer
-    page.drawText('FREEPDFKIT STANDARD AGREEMENT TEMPLATE • CLIENT-SIDE GENERATED', {
+    page.drawText(PDF_HEADER, {
       x: margin,
       y: 760,
       size: 7,
@@ -154,7 +158,7 @@ Date: _________________________`;
       if (yPosition < 60) {
         page = pdfDoc.addPage([612, 792]);
         yPosition = 740;
-        page.drawText('FREEPDFKIT STANDARD AGREEMENT TEMPLATE • CLIENT-SIDE GENERATED', {
+        page.drawText(PDF_HEADER, {
           x: margin,
           y: 760,
           size: 7,

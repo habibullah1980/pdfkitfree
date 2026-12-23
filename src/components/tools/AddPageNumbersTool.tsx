@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { loadPdfLib, pdfErrorMessage } from '@/lib/load-pdf-lib';
 import { 
   Upload, 
   File, 
@@ -52,11 +52,12 @@ export function AddPageNumbersTool() {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
+      const { PDFDocument } = await loadPdfLib();
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       setFile(selectedFile);
       setNumPages(doc.getPageCount());
-    } catch {
-      setErrorMessage('Failed to read PDF document.');
+    } catch (err: unknown) {
+      setErrorMessage(pdfErrorMessage(err, 'Failed to read PDF document.'));
     }
   };
 
@@ -67,6 +68,7 @@ export function AddPageNumbersTool() {
 
     try {
       const buffer = await file.arrayBuffer();
+      const { PDFDocument, rgb, StandardFonts } = await loadPdfLib();
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       const font = await doc.embedFont(StandardFonts.Helvetica);
       const total = doc.getPageCount();

@@ -1,9 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { PDFDocument } from 'pdf-lib';
-import { encryptPDF } from '@pdfsmaller/pdf-encrypt';
-import { decryptPDF } from '@pdfsmaller/pdf-decrypt';
+import { loadPdfLib, pdfErrorMessage } from '@/lib/load-pdf-lib';
 import { 
   Upload, 
   File as FileIcon, 
@@ -62,6 +60,7 @@ export function SecurityPdfTool({ toolType }: SecurityPdfToolProps) {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
+      const { PDFDocument } = await loadPdfLib();
       let hasSig = false;
       const textDecoder = new TextDecoder('latin1');
       const text = textDecoder.decode(buffer);
@@ -88,8 +87,10 @@ export function SecurityPdfTool({ toolType }: SecurityPdfToolProps) {
         pageCount,
         hasSignature: hasSig,
       });
-    } catch {
-      setFile(selectedFile);
+    } catch (err: unknown) {
+      const loadError = pdfErrorMessage(err, '');
+      if (loadError) setErrorMessage(loadError);
+      else setFile(selectedFile);
     }
   };
 
@@ -100,6 +101,7 @@ export function SecurityPdfTool({ toolType }: SecurityPdfToolProps) {
 
     try {
       const buffer = await file.arrayBuffer();
+      const { PDFDocument } = await loadPdfLib();
       const base = file.name.replace(/\.[^/.]+$/, '');
 
       if (toolType === 'protect') {
@@ -114,6 +116,7 @@ export function SecurityPdfTool({ toolType }: SecurityPdfToolProps) {
         const cleanBytes = await doc.save();
 
         // 2. Encrypt with AES-256 standard PDF encryption
+        const { encryptPDF } = await import('@pdfsmaller/pdf-encrypt');
         const encryptedBytes = await encryptPDF(new Uint8Array(cleanBytes), password.trim());
         const blob = new Blob([new Uint8Array(encryptedBytes)], { type: 'application/pdf' });
         const url = URL.createObjectURL(blob);
@@ -122,6 +125,7 @@ export function SecurityPdfTool({ toolType }: SecurityPdfToolProps) {
         setDownloadName(`${base}-protected.pdf`);
       } else if (toolType === 'unlock') {
         let decryptedBytes: Uint8Array | null = null;
+        const { decryptPDF } = await import('@pdfsmaller/pdf-decrypt');
         try {
           // Attempt decryption with user supplied password or blank password
           decryptedBytes = await decryptPDF(new Uint8Array(buffer), unlockPassword || '');
@@ -272,7 +276,6 @@ export function SecurityPdfTool({ toolType }: SecurityPdfToolProps) {
               <p>&bull; Document Encryption: <strong>{validationInfo.isEncrypted ? 'Password Protected / Encrypted' : 'Unencrypted'}</strong></p>
               <p className="text-xs text-slate-500">This checks whether a signature is present. It does not verify the signer&apos;s certificate or whether the document changed after signing; use Adobe Acrobat Reader for full validation.</p>
               <p>&bull; Total Pages: <strong>{validationInfo.pageCount > 0 ? validationInfo.pageCount : 'Available after unlock'}</strong></p>
-              <p>&bull; Structural Integrity: <strong className="text-teal-700">Valid PDF Container</strong></p>
             </div>
           )}
 

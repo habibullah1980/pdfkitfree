@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { PDFDocument } from 'pdf-lib';
+import type { PDFDocument as PdfDoc } from 'pdf-lib';
+import { loadPdfLib } from '@/lib/load-pdf-lib';
 import { SharedSignerWorkspace } from './SharedSignerWorkspace';
 import { Upload, FileText, AlertCircle, Lock } from 'lucide-react';
 
@@ -41,7 +42,8 @@ export function NdaUploadWorkspace({
       const buffer = await selectedFile.arrayBuffer();
 
       // Verify integrity with pdf-lib
-      let loadedDoc: PDFDocument;
+      const { PDFDocument } = await loadPdfLib();
+      let loadedDoc: PdfDoc;
       try {
         loadedDoc = await PDFDocument.load(buffer, { ignoreEncryption: false });
       } catch (err: unknown) {

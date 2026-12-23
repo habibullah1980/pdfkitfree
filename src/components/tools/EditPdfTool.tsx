@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { PDFDocument, PDFName, PDFString, rgb, StandardFonts, degrees } from 'pdf-lib';
+import { loadPdfLib, pdfErrorMessage } from '@/lib/load-pdf-lib';
+import { watermarkPlacement } from '@/lib/watermark-placement';
 import { 
   Upload, 
   File as FileIcon, 
@@ -39,9 +40,9 @@ function place(pageW: number, pageH: number, w: number, h: number, pos: Position
   return { x: Math.max(0, x), y: Math.max(0, y) };
 }
 
-function hexToRgb(hex: string) {
+function hexToRgb(hex: string): [number, number, number] {
   const n = parseInt(hex.replace('#', ''), 16);
-  return rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
 interface EditPdfToolProps {
@@ -51,7 +52,7 @@ interface EditPdfToolProps {
 export function EditPdfTool({ toolType }: EditPdfToolProps) {
   const [file, setFile] = useState<File | null>(null);
   const [numPages, setNumPages] = useState<number>(0);
-  const [customText, setCustomText] = useState<string>('FreePDFKit Note');
+  const [customText, setCustomText] = useState<string>('PDFKitFree Note');
   const [watermarkText, setWatermarkText] = useState<string>('CONFIDENTIAL');
   const [watermarkOpacity, setWatermarkOpacity] = useState<number>(0.3);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -98,11 +99,12 @@ export function EditPdfTool({ toolType }: EditPdfToolProps) {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
+      const { PDFDocument } = await loadPdfLib();
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       setFile(selectedFile);
       setNumPages(doc.getPageCount());
-    } catch {
-      setErrorMessage('Failed to open PDF document. File may be corrupted or encrypted.');
+    } catch (err: unknown) {
+      setErrorMessage(pdfErrorMessage(err, 'Failed to open PDF document. File may be corrupted or encrypted.'));
     }
   };
 
@@ -113,6 +115,7 @@ export function EditPdfTool({ toolType }: EditPdfToolProps) {
 
     try {
       const buffer = await file.arrayBuffer();
+      const { PDFDocument, PDFName, PDFString, rgb, StandardFonts, degrees } = await loadPdfLib();
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       const base = file.name.replace(/\.[^/.]+$/, '');
       const total = doc.getPageCount();
@@ -127,7 +130,7 @@ export function EditPdfTool({ toolType }: EditPdfToolProps) {
         for (const i of targetPages) {
           const page = doc.getPage(i);
           const { x, y } = place(page.getWidth(), page.getHeight(), w, h, position);
-          page.drawText(customText, { x, y, size: textSize, font, color: hexToRgb(textColor) });
+          page.drawText(customText, { x, y, size: textSize, font, color: rgb(...hexToRgb(textColor)) });
         }
         setDownloadName(`${base}-text-added.pdf`);
       } else if (toolType === 'add-image') {
@@ -171,19 +174,19 @@ export function EditPdfTool({ toolType }: EditPdfToolProps) {
         }
         setDownloadName(`${base}-image-stamped.pdf`);
       } else if (toolType === 'watermark') {
+        if (!watermarkText.trim()) throw new Error('Type the watermark text you want to add.');
         const font = await doc.embedFont(StandardFonts.HelveticaBold);
         const total = doc.getPageCount();
 
         for (let i = 0; i < total; i++) {
           const page = doc.getPage(i);
           const { width, height } = page.getSize();
-          const textSize = Math.min(width, height) / 10;
-          const textWidth = font.widthOfTextAtSize(watermarkText, textSize);
+          const { x, y, size } = watermarkPlacement(width, height, (s) => font.widthOfTextAtSize(watermarkText, s));
 
           page.drawText(watermarkText, {
-            x: (width - textWidth) / 2,
-            y: height / 2,
-            size: textSize,
+            x,
+            y,
+            size,
             font,
             color: rgb(0.65, 0.65, 0.65),
             opacity: watermarkOpacity,
@@ -292,7 +295,7 @@ export function EditPdfTool({ toolType }: EditPdfToolProps) {
           <h3 className="text-xl font-bold text-slate-900">
             {toolType === 'add-text' && 'Choose a PDF to add custom text'}
             {toolType === 'add-image' && 'Choose a PDF to insert an image'}
-            {toolType === 'annotate' && 'Choose a PDF to annotate & highlight'}
+            {toolType === 'annotate' && 'Choose a PDF to add comments to'}
             {toolType === 'watermark' && 'Choose a PDF to apply a watermark'}
             {toolType === 'crop' && 'Choose a PDF to trim and crop margins'}
             {toolType === 'flatten' && 'Choose a PDF to flatten form fields'}

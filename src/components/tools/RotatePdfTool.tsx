@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { PDFDocument, degrees } from 'pdf-lib';
+import { loadPdfLib, pdfErrorMessage } from '@/lib/load-pdf-lib';
 import { 
   Upload, 
   RotateCw, 
@@ -57,13 +57,14 @@ export function RotatePdfTool() {
 
     try {
       const buffer = await selectedFile.arrayBuffer();
+      const { PDFDocument } = await loadPdfLib();
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       const count = doc.getPageCount();
       setFile(selectedFile);
       setNumPages(count);
       setRotations(Array.from({ length: count }, (_, i) => ({ pageIndex: i, rotation: 0 })));
-    } catch {
-      setErrorMessage('Failed to parse PDF document.');
+    } catch (err: unknown) {
+      setErrorMessage(pdfErrorMessage(err, 'Failed to parse PDF document.'));
     }
   };
 
@@ -89,6 +90,7 @@ export function RotatePdfTool() {
 
     try {
       const buffer = await file.arrayBuffer();
+      const { PDFDocument, degrees } = await loadPdfLib();
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
 
       rotations.forEach((r) => {

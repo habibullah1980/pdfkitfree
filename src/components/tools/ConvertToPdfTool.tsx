@@ -23,7 +23,7 @@ interface ConvertToPdfToolProps {
 export function ConvertToPdfTool({ sourceType }: ConvertToPdfToolProps) {
   const [files, setFiles] = useState<{ id: string; file: File; previewUrl?: string }[]>([]);
   const [htmlContent, setHtmlContent] = useState<string>(
-    '<h1>FreePDFKit Document</h1>\n<p>Export clean, formatted content directly into standard PDF format with full client-side privacy.</p>'
+    '<h1>PDFKitFree Document</h1>\n<p>Export clean, formatted content directly into standard PDF format with full client-side privacy.</p>'
   );
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
