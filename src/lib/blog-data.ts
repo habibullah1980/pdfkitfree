@@ -11,6 +11,8 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   date: string;
+  /** Set when the text was rewritten after `date`. */
+  updated?: string;
   readTime: string;
   category: string;
   author: string;
@@ -32,180 +34,180 @@ export interface BlogPost {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-to-merge-pdf-files-online',
-    title: 'How to Merge PDF Files Online: The Complete Step-by-Step Guide',
-    seoTitle: 'How to Merge PDF Files Online Guide | PDFKitFree',
-    excerpt: 'Learn how to combine multiple PDF documents, receipts, and reports into a single organized file in seconds—completely client-side with zero server uploads.',
+    title: 'How to Merge PDF Files Without Losing Quality',
+    seoTitle: 'How to Merge PDF Files Without Losing Quality | PDFKitFree',
+    excerpt: 'Combine several PDFs into one file, in the right order and with no blurry pages. Works on a phone or computer, for free and without uploading.',
     date: '2026-03-20',
-    readTime: '5 min read',
+    updated: '2026-12-24',
+    readTime: '3 min read',
     category: 'Productivity & Tutorials',
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'merge-pdf',
-    primaryToolName: 'Merge PDF Online',
-    relatedPostSlugs: ['how-to-split-pdf-pages', 'how-to-compress-pdf-for-email'],
-    relatedToolSlugs: ['split-pdf', 'organize-pdf', 'word-to-pdf', 'excel-to-pdf', 'jpg-to-pdf', 'compare-pdf'],
+    primaryToolName: 'Merge PDF',
+    ctaText: 'Free, no account and no watermark. Your files are merged in your browser and are not uploaded.',
+    relatedPostSlugs: ['how-to-organize-and-merge-pdf-files-efficiently', 'how-to-split-pdf-pages', 'how-to-compress-pdf-without-losing-quality'],
+    relatedToolSlugs: ['merge-pdf', 'extract-pages', 'organize-pdf', 'jpg-to-pdf', 'compress-pdf'],
     content: [
-      'Whether you are preparing a multi-part mortgage application, consolidating monthly accounting statements, or packaging a portfolio for a prospective client, having separate, fragmented PDF files creates unnecessary confusion.',
-      'Historically, combining multiple PDFs required expensive desktop software licenses or uploading sensitive personal documents to third-party web servers with questionable data retention policies.',
-      'Modern browser technology has changed that. With PDFKitFree, you can merge any number of PDF documents directly in your browser session using high-performance WebAssembly and JavaScript engines, ensuring that confidential data never leaves your device hardware.'
+      'One PDF is easier to send, print and file than eight attachments. Joining files does not have to cost any quality: a good merge copies the pages exactly as they are.',
+      'Quality gets lost when pages are turned into pictures on the way, for example by printing and scanning them again or by taking screenshots. You can avoid that completely.',
     ],
     sections: [
       {
-        heading: 'Why Merge Multiple PDF Files into One Document?',
+        heading: 'Merge your files',
         body: [
-          'Sending clients or colleagues ten separate email attachments almost guarantees that important information will be overlooked or read out of order. A unified PDF document provides a cohesive, professional presentation.',
-          'Consolidated files are easier to archive, index, and back up. Legal filings, financial audits, and academic dissertations consistently mandate a single paginated deliverable rather than disconnected sections.'
-        ]
+          'Open Merge PDF and add two or more files. You can add more later.',
+          'Put them in order with the up and down arrows. The file at the top comes first.',
+          'Click the merge button, check the page count and download the new PDF. Your original files are not changed.',
+        ],
+        links: [{ label: 'Merge PDF files', href: '/tools/merge-pdf' }],
       },
       {
-        heading: 'Step-by-Step: How to Merge PDFs with PDFKitFree',
+        heading: 'What stays the same, and what does not',
         body: [
-          'Step 1: Open the PDFKitFree Merge PDF tool in any modern desktop or mobile browser.',
-          'Step 2: Drag and drop your source PDF files into the workspace, or click "Choose PDF Files" to select them from your file manager.',
-          'Step 3: Review the list of loaded documents. Use the up and down arrow controls to rearrange the files into your exact desired reading order.',
-          'Step 4: Click the "Merge PDF" button. The browser immediately stitches page trees and cross-reference tables in memory.',
-          'Step 5: Click "Download Merged PDF" to save your clean, unified file instantly.'
-        ]
+          'Text stays sharp, and you can still select and search it. Pictures are not compressed. Each page keeps its own size and direction, so A4 and US Letter pages can sit in the same file.',
+          'The bookmark list of each file is not copied. If a file has a certificate-based digital signature, that signature is not valid in the merged copy, so send such files separately.',
+        ],
       },
       {
-        heading: 'Best Practices for Clean Document Merging',
+        heading: 'Add photos or Word files',
         body: [
-          'Before merging, verify that all pages have the intended orientation. If scanned receipts or exhibits were captured sideways, run them through our Rotate PDF tool first to ensure uniform readability.',
-          'Check file size after combining. If the consolidated document contains high-resolution color scans, running it through our Compress PDF utility will help keep it under email attachment thresholds without sacrificing text clarity.'
-        ]
-      }
+          'Turn everything into a PDF first. Use JPG to PDF for photos. For Word files, export the PDF from Word or Google Docs, because that keeps the full layout. Then merge the PDFs.',
+        ],
+        links: [{ label: 'Convert JPG to PDF', href: '/tools/jpg-to-pdf' }],
+      },
+      {
+        heading: 'If the merged file is too big',
+        body: [
+          'The new file is about as large as all the originals together. If it does not fit in an email, compress it once at the end and start with the Balanced setting.',
+          'For a big job with many scans, it helps to clean up each file before you merge. We have a separate guide for that, linked below.',
+        ],
+        links: [{ label: 'Compress the merged PDF', href: '/tools/compress-pdf' }],
+      },
     ],
     faqs: [
-      {
-        question: 'Are my PDF documents uploaded to your servers when merging?',
-        answer: 'No. PDFKitFree processes your documents client-side inside your browser sandbox using pdf-lib. Your files never leave your device.'
-      },
-      {
-        question: 'Is there a limit on how many PDF files I can combine?',
-        answer: 'There is no artificial cap imposed by PDFKitFree. You can combine as many documents as your device memory and browser can handle.'
-      },
-      {
-        question: 'Will merging alter the quality of my images or text formatting?',
-        answer: 'No. The merging engine preserves original vector fonts, high-resolution imagery, links, and page dimensions without lossy re-encoding.'
-      }
-    ]
+      { question: 'Does merging PDFs reduce the quality?', answer: 'No. The pages are copied as they are. Only compressing changes pictures.' },
+      { question: 'Is there a limit on how many files I can merge?', answer: 'We do not set one. Very large jobs depend on the memory of your device, so merge in smaller groups if your browser slows down.' },
+      { question: 'Are my files uploaded?', answer: 'No. The files are merged in your browser and stay on your device.' },
+      { question: 'Can I merge only some pages?', answer: 'Yes. Save the pages you want with Extract Pages, then merge the smaller file.' },
+    ],
   },
   {
     slug: 'how-to-compress-pdf-for-email',
-    title: 'How to Compress Large PDF Files for Email Attachments',
-    seoTitle: 'Compress PDF for Email Attachments | PDFKitFree',
-    excerpt: 'Overcoming email file size limits: Discover how to shrink oversized PDF documents to under 10MB or 25MB while preserving crisp text and layout.',
+    title: 'How to Make a PDF Small Enough to Email',
+    seoTitle: 'How to Compress a PDF for Email | PDFKitFree',
+    excerpt: 'Is your PDF too large to attach? Learn which size is safe for email, how to shrink the file, and what to do when it still does not fit.',
     date: '2026-03-22',
-    readTime: '4 min read',
+    updated: '2026-12-24',
+    readTime: '3 min read',
     category: 'Guides & Optimization',
     author: 'PDFKitFree Technical Team',
     primaryToolSlug: 'compress-pdf',
-    primaryToolName: 'Compress PDF Online',
-    relatedPostSlugs: ['how-to-compress-pdf-to-100kb', 'how-to-compress-a-video-for-email'],
-    relatedToolSlugs: ['optimize-web-pdf', 'repair-pdf', 'powerpoint-to-pdf', 'pdf-to-powerpoint', 'compress-pdf'],
+    primaryToolName: 'Compress PDF',
+    ctaText: 'Free, no account and no watermark. Your PDF is compressed in your browser and is not uploaded.',
+    relatedPostSlugs: ['how-to-compress-pdf-without-losing-quality', 'how-to-compress-pdf-to-100kb', 'how-to-compress-a-video-for-email'],
+    relatedToolSlugs: ['compress-pdf', 'remove-pages', 'split-pdf', 'extract-pages'],
     content: [
-      'Almost everyone has encountered the frustrating email error: "Attachment size exceeds the maximum allowed limit." Most popular email providers, including Gmail, Microsoft Outlook, and Yahoo, cap attachments at 20MB to 25MB, while corporate enterprise servers frequently restrict files to 10MB.',
-      'Oversized PDFs are typically caused by uncompressed high-resolution images, duplicated embedded font subsets, or redundant PDF metadata streams accumulated across revisions.',
-      'Compressing a PDF does not have to mean making the text blurry or unreadable. With the right optimization techniques, you can drastically reduce file size while maintaining professional legibility.'
+      'Gmail accepts attachments of up to 25 MB in total, and other mail services have similar or lower limits. Company mail servers often stop at 10 MB.',
+      'Files also grow by about a third when they are sent, because of the way email packs attachments. So a PDF of 20 MB can already be too much.',
     ],
     sections: [
       {
-        heading: 'Understanding Email Attachment Restrictions',
+        heading: 'Aim for under 10 MB',
         body: [
-          'Email protocols use MIME encoding (Base64) to transmit binary files. This encoding increases raw file size by roughly 33%, meaning an 18MB PDF on your hard drive can expand to nearly 24MB during transmission, causing unexpected bounce-backs.',
-          'To ensure reliable delivery to any recipient inbox without triggering bounce notifications or mail server rejections, aiming for a final attachment size under 10MB is the safest standard.'
-        ]
+          'A PDF under 10 MB reaches most inboxes. If you send several files, their sizes count together. For someone who reads mail on a phone, 2 to 5 MB is kinder.',
+        ],
       },
       {
-        heading: 'How to Shrink Your PDF Using PDFKitFree',
+        heading: 'Compress the PDF',
         body: [
-          'Step 1: Open the PDFKitFree Compress PDF tool in your web browser.',
-          'Step 2: Drag your oversized PDF into the upload area or select it from your device.',
-          'Step 3: Review the file details. The tool inspects object streams and prepares structural optimization.',
-          'Step 4: Click "Compress PDF" to eliminate redundant object dictionaries and strip uncompressed cross-reference bloat.',
-          'Step 5: Compare the original size against the optimized size, then click "Download" to save your streamlined PDF.'
-        ]
+          'Open Compress PDF, choose the file and keep Balanced. It makes large pictures smaller and leaves the text as it is.',
+          'Compare the new size with the old one, then open the file and look at the pictures. If it is still too big, start again from the original and choose Smallest.',
+        ],
+        links: [
+          { label: 'Compress a PDF', href: '/tools/compress-pdf' },
+          { label: 'Get it under 2 MB', href: '/compress-pdf-to/2mb' },
+        ],
       },
       {
-        heading: 'Additional Tips to Keep PDFs Lightweight',
+        heading: 'If it still does not fit',
         body: [
-          'If your document contains numerous blank or duplicate pages, use our Remove PDF Pages tool prior to compression to discard unneeded sheets.',
-          'For massive multi-chapter documents or presentations that remain too large after compression, consider using our Split PDF tool to break the file into logical, independently emailable parts.'
-        ]
-      }
+          'Send only the pages the other person needs.',
+          'Split the document into parts and send them in separate emails. Save each page range as its own PDF, and put "1 of 3" in the subject.',
+          'Share a link from Google Drive, OneDrive or Dropbox. For very large files this is the best way, and you can remove the access later.',
+        ],
+        links: [
+          { label: 'Extract pages', href: '/tools/extract-pages' },
+          { label: 'Split a PDF', href: '/tools/split-pdf' },
+        ],
+      },
+      {
+        heading: 'Private documents',
+        body: [
+          'Before you email a contract, payslip or ID copy, add a password as the last step and send the password in another way.',
+        ],
+        links: [{ label: 'Protect a PDF', href: '/tools/protect-pdf' }],
+      },
     ],
     faqs: [
-      {
-        question: 'Does compressing a PDF make the text look fuzzy or pixelated?',
-        answer: 'No. Standard PDF text is stored as vector typography, which scales mathematically to any zoom level without pixelation. Compression targets redundant metadata, stream structures, and raster image overhead.'
-      },
-      {
-        question: 'Is it safe to compress confidential legal or tax documents?',
-        answer: 'Yes. PDFKitFree compresses your PDF entirely within your browser memory. No data is transmitted to external cloud servers.'
-      },
-      {
-        question: 'What is the ideal PDF size for job applications and resume portals?',
-        answer: 'Most applicant tracking systems (ATS) and university portals recommend submitting documents between 1MB and 5MB to ensure fast processing.'
-      }
-    ]
+      { question: 'Does compressing make the text blurry?', answer: 'Real text stays sharp. In a scan the text is part of a picture, so check it after using the Smallest setting.' },
+      { question: 'Why did my PDF hardly get smaller?', answer: 'Compression works on pictures. A file that is mostly text and fonts has little to remove. Send fewer pages or share a link.' },
+      { question: 'Is it safe for confidential files?', answer: 'The PDF is compressed in your browser and is not uploaded to us.' },
+    ],
   },
   {
     slug: 'how-to-split-pdf-pages',
-    title: 'How to Split PDF Pages & Extract Custom Sections for Free',
-    seoTitle: 'How to Split PDF Pages Online Guide | PDFKitFree',
-    excerpt: 'Learn how to extract specific page ranges, separate bulk scanner batches, or isolate single pages from large PDF files without compromising privacy.',
+    title: 'How to Split a PDF into Separate Files or Page Ranges',
+    seoTitle: 'How to Split a PDF into Separate Files | PDFKitFree',
+    excerpt: 'Cut a long PDF into chapters, single pages or just the part you need. Learn which free tool fits each case and how to type page ranges.',
     date: '2026-03-25',
-    readTime: '4 min read',
+    updated: '2026-12-24',
+    readTime: '3 min read',
     category: 'Productivity & Tutorials',
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'split-pdf',
-    primaryToolName: 'Split PDF Online',
-    relatedToolSlugs: ['extract-pages', 'remove-pages', 'extract-images', 'pdf-to-jpg'],
+    primaryToolName: 'Split PDF',
+    ctaText: 'Free and without an account. Your PDF is split in your browser and is not uploaded.',
+    relatedPostSlugs: ['how-to-merge-pdf-files-online', 'how-to-compress-pdf-for-email', 'how-to-convert-pdf-to-jpg'],
+    relatedToolSlugs: ['split-pdf', 'extract-pages', 'remove-pages', 'merge-pdf'],
     content: [
-      'Large PDF documents frequently bundle together content that needs to go to different people. A 50-page legal agreement may only require sharing the final execution signature pages with a vendor, or a bulk scanner batch may contain dozens of unrelated invoices that must be filed separately.',
-      'Splitting a PDF lets you isolate the exact pages you need while discarding unnecessary bulk.',
-      'PDFKitFree Split PDF provides rapid, precise page splitting right in your web browser, allowing you to extract custom page ranges or separate every single page into its own document with complete data confidentiality.'
+      'You may want to send one chapter, file each scanned invoice on its own, or get rid of a few pages. These are different jobs, and each has a quickest way.',
     ],
     sections: [
       {
-        heading: 'When Should You Split a PDF?',
+        heading: 'Every page as its own file',
         body: [
-          'Confidentiality & Redaction: When an extensive business report contains sensitive financial data, splitting off only the relevant public chapters prevents accidental disclosure of proprietary figures.',
-          'Meeting Portals & Upload Limits: Breaking a 100MB technical manual or quarterly board deck into individual sections makes it easy to distribute across team members or upload to restricted web portals.',
-          'Organizing Scanned Archives: Bulk document scanners frequently output a single monolithic PDF containing an entire stack of physical paperwork. Splitting makes it easy to catalog individual client records.'
-        ]
+          'Open Split PDF and choose "Split every page into separate files (ZIP)". You get one ZIP with a PDF for each page. This is handy after scanning a stack of single papers.',
+        ],
+        links: [{ label: 'Split a PDF', href: '/tools/split-pdf' }],
       },
       {
-        heading: 'How to Split PDF Documents with PDFKitFree',
+        heading: 'One part of the document',
         body: [
-          'Step 1: Open the PDFKitFree Split PDF tool in your browser.',
-          'Step 2: Select your source PDF document or drop it onto the workspace.',
-          'Step 3: Choose your split mode: enter custom page ranges (such as 1-3, 5, 8-10) or choose to extract all pages into separate files.',
-          'Step 4: Click "Split PDF Now". The engine extracts the selected page trees locally in memory.',
-          'Step 5: Download your extracted pages as a standalone PDF or as a convenient ZIP archive.'
-        ]
+          'In Split PDF, choose the page range option and type the pages. Use a dash for a range and commas between parts: 1-3, 5, 8-10.',
+          'All the pages you type go into one new PDF. The example gives you one file with seven pages, not three files.',
+        ],
       },
       {
-        heading: 'Pairing Split PDF with Other Document Tools',
+        heading: 'Several chapters as separate files',
         body: [
-          'Once you have extracted the relevant sections, you can easily use our Merge PDF tool to combine them with new cover letters or supporting documentation.',
-          'If you only need to delete one or two erroneous pages from an otherwise complete document, our Remove PDF Pages tool lets you click the pages to delete and keep the rest.'
-        ]
-      }
+          'Run the tool once for each chapter. Type 1-12 and download, then 13-30 and download, and so on. Give each file a clear name as you save it.',
+          'The numbers are the positions in the file, not the numbers printed on the pages. If a book has a cover and a contents list, its printed page 1 may be page 5 of the PDF.',
+        ],
+      },
+      {
+        heading: 'Everything except a few pages',
+        body: [
+          'Use Remove Pages. Click the pages you do not want and keep the rest. That is quicker than typing a long range.',
+        ],
+        links: [{ label: 'Remove pages', href: '/tools/remove-pages' }],
+      },
     ],
     faqs: [
-      {
-        question: 'Can I split password-protected PDF files?',
-        answer: 'If a PDF has an open password, you must first unlock the document before splitting so the browser can read the page tree.'
-      },
-      {
-        question: 'Will hyperlinks and vector graphics remain intact after splitting?',
-        answer: 'Yes. Internal links within the extracted page range, vector art, and embedded font tables remain completely intact.'
-      },
-      {
-        question: 'Are my split files stored on your servers?',
-        answer: 'Never. PDFKitFree performs all extraction locally inside your browser memory. Your documents are never uploaded to our servers.'
-      }
-    ]
+      { question: 'Can I split a PDF that has a password?', answer: 'Remove the password first with Unlock PDF. You need to know it.' },
+      { question: 'Does splitting reduce the quality?', answer: 'No. The pages are copied as they are, so text stays sharp and can still be selected.' },
+      { question: 'Can I put the pages back together?', answer: 'Yes, with Merge PDF. Your original file is also still there, because splitting makes new files.' },
+      { question: 'Are my files uploaded?', answer: 'No. The PDF is split in your browser.' },
+    ],
   },
   {
     slug: 'why-client-side-pdf-tools-are-safer',
@@ -218,7 +220,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Security Team',
     primaryToolSlug: 'merge-pdf',
     primaryToolName: 'Merge PDF Online',
-    relatedPostSlugs: ['how-to-redact-a-pdf-properly', 'how-to-create-and-sign-an-nda-online'],
+    relatedPostSlugs: ['how-to-password-protect-a-pdf', 'how-to-redact-a-pdf-properly', 'how-to-create-and-sign-an-nda-online'],
     relatedToolSlugs: ['protect-pdf', 'unlock-pdf', 'redact-pdf', 'html-to-pdf', 'validate-signature'],
     content: [
       'Every time you upload a financial statement, legal contract, or medical report to a typical online PDF converter, that document is transmitted over the internet and processed on a cloud server.',
@@ -277,7 +279,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Product Productivity Team',
     primaryToolSlug: 'merge-pdf',
     primaryToolName: 'Merge PDF',
-    relatedPostSlugs: ['how-to-merge-pdf-files-online', 'how-to-compress-pdf-for-email'],
+    relatedPostSlugs: ['how-to-rotate-pdf-and-save', 'how-to-merge-pdf-files-online', 'how-to-compress-pdf-for-email'],
     relatedToolSlugs: ['organize-pdf', 'rotate-pdf', 'remove-blank-pages', 'resize-pdf-pages', 'add-page-numbers', 'compress-pdf'],
     content: [
       'Joining two short PDFs takes a few seconds. A big job, such as a report with appendices or a year of invoices, goes better with a little preparation.',
@@ -351,7 +353,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'compress-pdf',
     primaryToolName: 'Compress PDF',
-    relatedPostSlugs: ['how-to-compress-an-image-to-50kb', 'how-to-make-scanned-pdf-searchable'],
+    relatedPostSlugs: ['how-to-compress-pdf-without-losing-quality', 'how-to-compress-an-image-to-50kb', 'how-to-make-scanned-pdf-searchable'],
     relatedToolSlugs: ['compress-pdf', 'optimize-web-pdf', 'repair-pdf', 'jpg-to-pdf'],
     content: [
       'Many online application forms set a strict upload limit, often 100 KB, 200 KB or 500 KB per document. A phone scan of a single page can easily be 2 to 5 MB, so the upload fails.',
@@ -399,7 +401,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'ocr-pdf',
     primaryToolName: 'OCR PDF',
-    relatedPostSlugs: ['how-to-redact-a-pdf-properly', 'how-to-compress-pdf-to-100kb'],
+    relatedPostSlugs: ['how-to-convert-pdf-to-word', 'how-to-redact-a-pdf-properly', 'how-to-compress-pdf-to-100kb'],
     relatedToolSlugs: ['ocr-pdf', 'extract-text', 'pdf-to-word', 'pdf-to-excel', 'pdf-to-pdfa'],
     content: [
       'When you scan a contract or a book chapter, the PDF holds an image of each page. Pressing Ctrl+F finds nothing, and you cannot copy a sentence into an email.',
@@ -524,7 +526,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'compress-pdf',
     primaryToolName: 'Video Compressor',
     primaryToolHref: '/compress-video-to/25mb',
-    relatedPostSlugs: ['how-to-compress-video-without-losing-quality', 'how-to-compress-an-image-to-50kb'],
+    relatedPostSlugs: ['how-to-compress-video-for-whatsapp', 'how-to-compress-video-without-losing-quality', 'how-to-compress-an-image-to-50kb'],
     ctaText: 'Free, no watermark and no account. Most videos are compressed on your own device.',
     relatedToolSlugs: ['video-compressor', 'video-trimmer', 'video-to-mp3'],
     content: [
@@ -576,7 +578,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'jpg-to-pdf',
     primaryToolName: 'Compress Image to 50 KB',
     primaryToolHref: '/compress-image-to/50kb',
-    relatedPostSlugs: ['how-to-compress-pdf-to-100kb', 'how-to-compress-a-video-for-email'],
+    relatedPostSlugs: ['how-to-convert-heic-to-jpg', 'how-to-compress-pdf-to-100kb', 'how-to-compress-a-video-for-email'],
     relatedToolSlugs: ['jpg-to-pdf', 'png-to-pdf', 'pdf-to-jpg', 'pdf-to-png'],
     content: [
       'Visa forms, exam registrations, job portals and government services often ask for a passport photo or signature under a tiny size such as 20 KB or 50 KB. A photo straight from a phone is usually 2 to 5 MB.',
@@ -618,7 +620,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'sign-pdf',
     primaryToolName: 'NDA & eSign',
     primaryToolHref: '/nda-esign',
-    relatedPostSlugs: ['how-to-send-a-pdf-for-signature-free', 'electronic-signature-legality-guide'],
+    relatedPostSlugs: ['one-way-vs-mutual-nda', 'how-to-send-a-pdf-for-signature-free', 'electronic-signature-legality-guide'],
     relatedToolSlugs: ['nda-generator', 'sign-pdf', 'validate-signature', 'fill-pdf-form', 'protect-pdf'],
     content: [
       'A non-disclosure agreement (NDA) is a short contract in which one or both sides promise to keep shared information confidential. Startups use them before pitching, companies use them with contractors, and freelancers use them with clients.',
@@ -683,7 +685,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolHref: '/video-compressor',
     ctaText: 'Free, no watermark and no account. Most videos are compressed on your own device.',
     relatedToolSlugs: ['video-compressor', 'video-trimmer', 'video-muter', 'video-to-gif'],
-    relatedPostSlugs: ['how-to-compress-a-video-for-email', 'how-to-compress-an-image-to-50kb'],
+    relatedPostSlugs: ['how-to-compress-video-for-whatsapp', 'how-to-compress-a-video-for-email', 'how-to-compress-an-image-to-50kb'],
     content: [
       'Compressing a video almost always removes some information. What you can do is remove detail that nobody will notice. A phone recording often uses far more data than it needs for a small screen, so there is usually room to shrink it.',
       'The steps below go from no visible loss to more. Stop as soon as the file is small enough.',
@@ -859,6 +861,648 @@ export const BLOG_POSTS: BlogPost[] = [
       { question: 'Can I verify a PDF signature online?', answer: 'You can check online whether a PDF contains a digital signature. To confirm the signer and see later changes, use software that checks certificates, such as Adobe Acrobat Reader.' },
       { question: 'Why does a valid signature disappear after printing or scanning?', answer: 'The digital signature is part of the original file, not of the picture on the page. A scan or a new PDF made by printing does not contain it, so always keep the original.' },
       { question: 'Do signatures made with PDFKitFree Sign PDF pass this check?', answer: 'No. Sign PDF adds a visible electronic signature without a certificate, so this check reports that no digital signature was found.' },
+    ],
+  },
+  {
+    slug: 'how-to-compress-pdf-without-losing-quality',
+    title: 'How to Compress a PDF Without Losing Quality You Can See',
+    seoTitle: 'Compress PDF Without Losing Quality, Free | PDFKitFree',
+    excerpt: 'Find out what makes your PDF big, then pick the setting that shrinks it and keeps text sharp. Includes what to do when the file hardly gets smaller.',
+    date: '2026-12-24',
+    readTime: '4 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'compress-pdf',
+    primaryToolName: 'Compress PDF',
+    ctaText: 'Free, no account and no watermark. Your PDF is compressed in your browser and is not uploaded.',
+    relatedToolSlugs: ['compress-pdf', 'remove-pages', 'extract-pages', 'grayscale-pdf'],
+    relatedPostSlugs: ['how-to-compress-pdf-to-100kb', 'how-to-compress-pdf-for-email'],
+    content: [
+      'In most large PDFs, nearly all of the size comes from pictures: photos, scans and screenshots. The text takes very little space. So a good way to shrink a PDF is to make the pictures smaller and leave the text alone.',
+      'That is how our compressor works. Text and drawn graphics stay as sharp as before, and only the pictures lose some detail.',
+    ],
+    sections: [
+      {
+        heading: 'First, find out what kind of PDF you have',
+        body: [
+          'Try to select a sentence with the mouse or your finger. If you can select words, the page has real text. If you can only select the whole page, or nothing at all, it is a scan, which means every page is one large picture.',
+          'A PDF with real text and some photos can shrink a lot with no change to the text. A scan can shrink a lot too, but the letters are part of the picture, so go one step at a time and check them.',
+        ],
+      },
+      {
+        heading: 'Pick the gentlest setting that is small enough',
+        body: [
+          'Light removes unused data only and does not touch the pictures. Use it when nothing may change. The saving is often small.',
+          'Balanced reduces very large pictures to a size that is still sharp on a screen. Start here for most files.',
+          'Smallest makes pictures clearly softer. Keep it for upload limits, and check small print in scans.',
+          'If the file does not get smaller, you get the original back, so you cannot end up with a bigger file.',
+        ],
+        links: [{ label: 'Compress a PDF', href: '/tools/compress-pdf' }],
+      },
+      {
+        heading: 'Remove what nobody needs',
+        body: [
+          'Taking out pages costs no quality at all. Delete blank backs of scans, old drafts and attachments that were already sent.',
+          'If the other person needs only a few pages, send just those.',
+        ],
+        links: [
+          { label: 'Remove pages', href: '/tools/remove-pages' },
+          { label: 'Remove blank pages', href: '/tools/remove-blank-pages' },
+          { label: 'Extract pages', href: '/tools/extract-pages' },
+        ],
+      },
+      {
+        heading: 'Why some PDFs hardly shrink',
+        body: [
+          'A file that is mostly text is often small already, and there is little left to remove. Embedded fonts also take space, and the compressor does not change them.',
+          'Pictures in print colours (CMYK) and some unusual formats are left as they are, because changing them could shift the colours.',
+          'If you made the document yourself, go back to Word or PowerPoint, make the photos smaller there and export the PDF again.',
+        ],
+      },
+      {
+        heading: 'Compress once, from the original',
+        body: [
+          'Every round of picture compression removes more detail. If the result is not right, go back to the original file and choose another setting. Do not compress the compressed copy.',
+          'If a form asks for an exact limit, use a page that aims for that size.',
+        ],
+        links: [
+          { label: 'Under 200 KB', href: '/compress-pdf-to/200kb' },
+          { label: 'Under 500 KB', href: '/compress-pdf-to/500kb' },
+          { label: 'Under 1 MB', href: '/compress-pdf-to/1mb' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Can I compress a PDF with no quality loss at all?', answer: 'Yes, with the Light setting, which only removes unused data. The saving is often small. Larger savings come from the pictures, and those always lose a little detail.' },
+      { question: 'Will the text get blurry?', answer: 'Real text stays sharp at every setting. In a scan the text is part of the picture, so it gets softer at the strongest setting.' },
+      { question: 'Can I still search and copy text afterwards?', answer: 'Yes. Text that could be selected before can still be selected.' },
+    ],
+  },
+  {
+    slug: 'how-to-convert-pdf-to-word',
+    title: 'How to Convert a PDF to Word: Which Free Way Fits Your File',
+    seoTitle: 'How to Convert PDF to Word for Free | PDFKitFree',
+    excerpt: 'Do you need the words, the layout, a table or a scan? Each one has a different best way to get from PDF to Word. Here is how to choose, for free.',
+    date: '2026-12-24',
+    readTime: '4 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'pdf-to-word',
+    primaryToolName: 'PDF to Word',
+    ctaText: 'Free and without an account. It copies the text of your PDF into a .docx file, in your browser.',
+    relatedToolSlugs: ['pdf-to-word', 'ocr-pdf', 'pdf-to-excel', 'add-text-pdf'],
+    relatedPostSlugs: ['how-to-make-scanned-pdf-searchable', 'how-to-send-a-pdf-for-signature-free'],
+    content: [
+      'A PDF stores where each letter sits on the page. It usually does not store paragraphs, headings or tables the way Word does. Every converter has to guess these, which is why the result often needs some work.',
+      'So decide first what you want to do with the file. That tells you which way is quickest.',
+    ],
+    sections: [
+      {
+        heading: 'You only need the words',
+        body: [
+          'Use our PDF to Word tool. It puts the text of each page into a .docx file that opens in Word, Google Docs and LibreOffice.',
+          'It does not keep the layout. Pictures, tables, columns and paragraph breaks are left out, and each page arrives as one block of text. That is fine when you want to quote, translate or rewrite something.',
+        ],
+        links: [{ label: 'Convert PDF to Word', href: '/tools/pdf-to-word' }],
+      },
+      {
+        heading: 'You need the same layout',
+        body: [
+          'If you have Microsoft Word on a computer, choose File, then Open, and pick the PDF. Word makes an editable copy and leaves the PDF as it is.',
+          'Microsoft says this works best with documents that are mostly text, such as business letters and legal papers. Pages with many graphics, tables with spaced cells and footnotes that run over two pages often come out wrong.',
+          'Compare the new document with the PDF before you use it, above all numbers and lists.',
+        ],
+      },
+      {
+        heading: 'Your PDF is a scan',
+        body: [
+          'A scan is a picture, so there are no words to convert yet. Run text recognition (OCR) first, download the searchable PDF, and convert that file.',
+          'Our OCR reads English text. Check names, dates and amounts, because OCR can mix up characters that look alike.',
+        ],
+        links: [{ label: 'Run OCR on a scan', href: '/tools/ocr-pdf' }],
+      },
+      {
+        heading: 'You want the table',
+        body: [
+          'Take it to a spreadsheet and not to Word. PDF to Excel rebuilds rows and columns, and you can paste the finished table into Word from there.',
+        ],
+        links: [{ label: 'Convert PDF to Excel', href: '/tools/pdf-to-excel' }],
+      },
+      {
+        heading: 'You may not need Word at all',
+        body: [
+          'For a small change, work on the PDF itself. You can add a line of text, fill in a form, sign it or remove a page, and the rest of the layout stays as it was.',
+        ],
+        links: [
+          { label: 'Add text', href: '/tools/add-text-pdf' },
+          { label: 'Fill in a form', href: '/tools/fill-pdf-form' },
+          { label: 'Sign the PDF', href: '/tools/sign-pdf' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Can I convert PDF to Word for free?', answer: 'Yes. Our tool is free and needs no account. It copies the text only. To keep the layout, open the PDF in Microsoft Word if you have it.' },
+      { question: 'Why does my converted file look different?', answer: 'A PDF does not store paragraphs, columns and tables the way Word does, so a converter has to guess or leave them out.' },
+      { question: 'Is my PDF uploaded?', answer: 'Not with our tools. PDF to Word, OCR and PDF to Excel all work in your browser.' },
+    ],
+  },
+  {
+    slug: 'how-to-compress-video-for-whatsapp',
+    title: 'How to Compress a Video for WhatsApp and Keep It Clear',
+    seoTitle: 'How to Compress a Video for WhatsApp Free | PDFKitFree',
+    excerpt: 'WhatsApp makes videos smaller by itself, often too much. Learn how to prepare a clip, send it in better quality and handle videos that are too long.',
+    date: '2026-12-24',
+    readTime: '4 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'video-compressor',
+    primaryToolName: 'Video Compressor',
+    primaryToolHref: '/video-compressor',
+    ctaText: 'Free, no watermark and no account. Most videos are compressed on your own device.',
+    relatedToolSlugs: ['video-compressor', 'video-trimmer', 'video-muter', 'video-rotator'],
+    relatedPostSlugs: ['how-to-compress-video-without-losing-quality', 'how-to-compress-a-video-for-email'],
+    content: [
+      'When you send a video in a WhatsApp chat, the app compresses it so that it travels quickly. A clip that looked sharp on your phone can look soft on the other side.',
+      'You get a better result when you prepare the clip yourself and choose how it is sent.',
+    ],
+    sections: [
+      {
+        heading: '1. Trim it first',
+        body: [
+          'Cut the start and the end so that only the important part is left. A shorter clip is smaller, uploads faster and is more likely to be watched.',
+          'Our trimmer saves clips of up to two minutes. For a longer part, use the edit button in your phone gallery.',
+        ],
+        links: [{ label: 'Trim a video', href: '/tools/video-trimmer' }],
+      },
+      {
+        heading: '2. Compress it to a size that suits you',
+        body: [
+          'For a clip you want to look good, open the Video Compressor and choose Balanced at 720p. On a phone screen that usually looks clear.',
+          'If your connection is slow, or the other person pays for mobile data, use the page for 16 MB. It lowers the quality only as far as it has to.',
+          'Keep the tab open while it works. A clip that lasts one minute takes about one minute.',
+        ],
+        links: [
+          { label: 'Open the Video Compressor', href: '/video-compressor' },
+          { label: 'Compress a video to 16 MB', href: '/compress-video-to/16mb' },
+        ],
+      },
+      {
+        heading: '3. Choose how WhatsApp sends it',
+        body: [
+          'As a video: attach it from the gallery and tap the HD button before you send, if WhatsApp shows one. HD keeps more detail than the standard setting, but the video is still compressed.',
+          'As a document: attach it with the Document option and pick the file. WhatsApp then sends the file as it is. The other person sees a file and not a preview, and has to download it first.',
+          'If you have already compressed the clip yourself, sending it as a document avoids a second round of compression.',
+        ],
+      },
+      {
+        heading: 'If the video still will not send',
+        body: [
+          'Check the length and size first. WhatsApp has limits for both, and they change between versions, so the message in the app is the best guide.',
+          'Choose MP4 as the output format. Some browsers can only save WebM, and not every phone plays WebM in a chat. The compressor shows you which format you got.',
+          'For a whole wedding or match, share a link from a cloud drive. Compressing an hour of video to chat size leaves very little to look at.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Why are my WhatsApp videos blurry?', answer: 'WhatsApp compresses videos sent as media to save data. Choose HD before sending, or send the file as a document to skip that step.' },
+      { question: 'What is a good size for a WhatsApp video?', answer: 'About 16 MB is quick to send and download for a short clip. Larger files work too, but they take longer and use more mobile data.' },
+      { question: 'Is my video uploaded when I compress it here?', answer: VIDEO_UPLOAD_ANSWER },
+    ],
+  },
+  {
+    slug: 'one-way-vs-mutual-nda',
+    title: 'One-Way or Mutual NDA: Which One Do You Need?',
+    seoTitle: 'One-Way vs Mutual NDA: Which Do You Need? | PDFKitFree',
+    excerpt: 'A one-way NDA protects one side, a mutual NDA protects both. See examples for freelancers, investors and partners, and the mistakes to avoid.',
+    date: '2026-12-24',
+    readTime: '4 min read',
+    category: 'Business',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'nda-esign',
+    primaryToolName: 'the NDA templates',
+    primaryToolHref: '/nda-esign',
+    ctaText: 'Choose a one-way or mutual template, fill it in and sign it online. Needs a free account.',
+    relatedToolSlugs: ['nda-esign', 'nda-generator', 'sign-pdf', 'compare-pdf'],
+    relatedPostSlugs: ['how-to-create-and-sign-an-nda-online', 'electronic-signature-legality-guide', 'how-to-send-a-pdf-for-signature-free'],
+    content: [
+      'A non-disclosure agreement (NDA) is a promise to keep certain information private. The first choice is who makes that promise: one side or both.',
+      'Ask one question. During this work, who will hear something they should not pass on? The answer tells you which type to use.',
+    ],
+    sections: [
+      {
+        heading: 'When a one-way NDA is enough',
+        body: [
+          'In a one-way (unilateral) NDA, one side shares and the other side keeps it private.',
+          'You brief a freelancer or agency on a product that is not public yet.',
+          'You show a supplier your drawings so that they can quote a price.',
+          'A new employee gets access to customer lists or source code.',
+        ],
+      },
+      {
+        heading: 'When you need a mutual NDA',
+        body: [
+          'In a mutual (bilateral) NDA, both sides share and both sides keep it private.',
+          'Two companies talk about a joint product and show each other their plans.',
+          'A buyer looks at a business and explains how the purchase would be paid for.',
+          'A software company sees customer data while the customer sees its future prices.',
+        ],
+      },
+      {
+        heading: 'If you are not sure',
+        body: [
+          'A mutual NDA is often quicker to agree on, because both sides have the same duties. But do not promise more than you need to. If you will not receive anything private, you have no reason to accept duties of your own.',
+          'If the other side sends a one-way NDA that protects only them, and you will share private information too, ask for a mutual version before you start.',
+          'Many investors do not sign NDAs before a first meeting. In that case, keep the details that matter most for later.',
+        ],
+      },
+      {
+        heading: 'Four mistakes to avoid',
+        body: [
+          'Wrong names. Use the registered company name, not the brand, and make sure the person who signs is allowed to.',
+          'A definition that is too wide. "Everything we ever say" is hard to follow. Name the project and the kinds of information.',
+          'No end date. Agree how long the duty lasts, and whether trade secrets are protected for longer.',
+          'Signing too late. An NDA normally covers what you share after it starts. If you have already shared something, say so in the text.',
+        ],
+      },
+      {
+        heading: 'Create it and sign it',
+        body: [
+          'Our templates come in both types. Choose one, fill in the parties, purpose, length and law, and read the full text before you sign.',
+          'If the other side sent you their NDA as a PDF, you can sign it without an account.',
+          'This guide is general information and not legal advice. Rules differ between countries, so ask a lawyer when a lot depends on it.',
+        ],
+        links: [
+          { label: 'Create an NDA', href: '/nda-esign' },
+          { label: 'Sign an NDA you received', href: '/nda-generator' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Is a unilateral NDA the same as a one-way NDA?', answer: 'Yes. One side shares private information and the other promises to protect it. A mutual NDA is also called bilateral.' },
+      { question: 'Do both sides sign a one-way NDA?', answer: 'It is common for both to sign, so that each side has a complete copy. The side that receives the information must sign, because it makes the promise.' },
+      { question: 'Can I change a one-way NDA into a mutual one?', answer: 'Yes, if the other side agrees. Starting from a mutual template is easier than rewriting each clause.' },
+    ],
+  },
+  {
+    slug: 'how-to-convert-jpg-to-pdf',
+    title: 'How to Turn Photos into One PDF on iPhone, Android or Computer',
+    seoTitle: 'How to Convert JPG to PDF on Any Device | PDFKitFree',
+    excerpt: 'Turn phone photos of documents into one PDF in the right order, with no app. Includes tips for sharp pages, iPhone HEIC photos and small file sizes.',
+    date: '2026-12-24',
+    readTime: '3 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'jpg-to-pdf',
+    primaryToolName: 'JPG to PDF',
+    ctaText: 'Free and without an account. Your photos stay on your device.',
+    relatedToolSlugs: ['jpg-to-pdf', 'image-to-pdf', 'png-to-pdf', 'compress-pdf'],
+    relatedPostSlugs: ['how-to-compress-pdf-to-100kb', 'how-to-convert-heic-to-jpg', 'how-to-make-scanned-pdf-searchable'],
+    content: [
+      'Schools, banks and offices often want one PDF, but what you have is a row of photos on your phone. You can join them in your browser on any device, without a scanner or an app.',
+    ],
+    sections: [
+      {
+        heading: 'Take photos that look like a scan',
+        body: [
+          'Put the paper on a dark, flat surface near a window. Hold the phone straight above it and keep your shadow off the page.',
+          'Crop each photo to the edges of the paper in your gallery app, and turn it the right way up. Cropping also makes the PDF smaller.',
+        ],
+      },
+      {
+        heading: 'Make the PDF',
+        body: [
+          'Open JPG to PDF and choose all the photos at once. On a phone, the picker opens your gallery.',
+          'Put them in order with the up and down arrows. Each photo becomes one page.',
+          'Choose A4, or US Letter if you are in the US or Canada, when the document may be printed. Keep Auto if it will only be read on a screen.',
+          'Press Create PDF, then Download PDF. On an iPhone, the file goes to the Downloads folder in the Files app.',
+        ],
+        links: [{ label: 'Convert JPG to PDF', href: '/tools/jpg-to-pdf' }],
+      },
+      {
+        heading: 'If your iPhone photos are HEIC files',
+        body: [
+          'iPhones save photos as HEIC by default. JPG to PDF accepts only JPG files, so use Image to PDF for HEIC. It also takes PNG and WebP, and you can mix them.',
+        ],
+        links: [{ label: 'Convert HEIC and other images to PDF', href: '/tools/image-to-pdf' }],
+      },
+      {
+        heading: 'When the PDF is too big to upload',
+        body: [
+          'A few phone photos can add up to 20 MB or more. Compress the finished PDF, or use a page for the exact limit of the form.',
+          'Check the smallest print before you send it.',
+        ],
+        links: [
+          { label: 'Compress a PDF', href: '/tools/compress-pdf' },
+          { label: 'Get it under 200 KB', href: '/compress-pdf-to/200kb' },
+          { label: 'Get it under 1 MB', href: '/compress-pdf-to/1mb' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Can I add photos to a PDF I already have?', answer: 'Turn the photos into a PDF first, then join the two files with Merge PDF.' },
+      { question: 'Is it safe for photos of an ID card?', answer: 'The PDF is made in your browser and the photos are not uploaded to us. Take care with where you send the finished file.' },
+      { question: 'Can I get one PDF per photo?', answer: 'Yes. Add one photo at a time, or make one PDF and split it into single pages with Split PDF.' },
+    ],
+  },
+  {
+    slug: 'how-to-password-protect-a-pdf',
+    title: 'How to Password Protect a PDF for Free',
+    seoTitle: 'How to Password Protect a PDF for Free | PDFKitFree',
+    excerpt: 'Lock a PDF so only the right person can open it. How to add a password without Acrobat, choose a strong one and send it safely.',
+    date: '2026-12-24',
+    readTime: '3 min read',
+    category: 'Security',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'protect-pdf',
+    primaryToolName: 'Protect PDF',
+    ctaText: 'Free and without an account. The file is encrypted in your browser, and we never see it or the password.',
+    relatedToolSlugs: ['protect-pdf', 'unlock-pdf', 'redact-pdf', 'edit-pdf-metadata'],
+    relatedPostSlugs: ['how-to-remove-password-from-pdf', 'how-to-redact-a-pdf-properly', 'why-client-side-pdf-tools-are-safer'],
+    content: [
+      'An email can reach the wrong person, and a shared computer keeps old downloads. A password on the PDF means that whoever finds the file still cannot read it.',
+    ],
+    sections: [
+      {
+        heading: 'Add a password in your browser',
+        body: [
+          'Finish the document first. Sign it, merge it and compress it before you lock it, because most tools cannot change a protected file.',
+          'Open Protect PDF, choose the file and type a password. You type it once and it is hidden, so go slowly.',
+          'Click Encrypt & Protect PDF and download the new file. Open it once to test the password. Your original stays unprotected on your device.',
+        ],
+        links: [{ label: 'Protect a PDF', href: '/tools/protect-pdf' }],
+      },
+      {
+        heading: 'Choose a password that holds',
+        body: [
+          'Length matters most. Three or four unrelated words, such as a colour, an animal and a place with a number between them, are easier to type than random signs and hard to guess.',
+          'Avoid birthdays, phone numbers and the name on the document. Someone with the file can try as many passwords as they like, without being locked out.',
+          'Save the password in a password manager. Nobody can reset it for you.',
+        ],
+      },
+      {
+        heading: 'Send the password separately',
+        body: [
+          'If the PDF goes by email, send the password by text message or tell the person on the phone. When both are in the same email, the password protects nothing.',
+          'If you send documents to the same person often, agree on one password for all of them in person.',
+        ],
+      },
+      {
+        heading: 'What a password cannot do',
+        body: [
+          'The person who has the password can print, copy and forward the document, or save a version without a password.',
+          'If part of the page is not meant for them, remove that part with redaction. If you want to discourage sharing, add a watermark with their name.',
+        ],
+        links: [
+          { label: 'Redact a PDF', href: '/tools/redact-pdf' },
+          { label: 'Add a watermark', href: '/tools/add-watermark' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Can I protect a PDF without Adobe Acrobat?', answer: 'Yes. You can add a password in your browser for free with Protect PDF. LibreOffice and Preview on a Mac can do it too.' },
+      { question: 'Will the other person need special software?', answer: 'No. Current versions of Acrobat Reader, Chrome, Edge and Apple Preview ask for the password and then show the file.' },
+      { question: 'What if I forget the password?', answer: 'We cannot help, because the password is never sent to us. Go back to your original file and protect it again.' },
+    ],
+  },
+  {
+    slug: 'how-to-remove-password-from-pdf',
+    title: 'How to Remove a Password from a PDF You Can Open',
+    seoTitle: 'How to Remove a Password from a PDF | PDFKitFree',
+    excerpt: 'Know the password but tired of typing it? Two free ways to save a copy of your PDF without it, and what to do if you have forgotten it.',
+    date: '2026-12-24',
+    readTime: '3 min read',
+    category: 'Security',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'unlock-pdf',
+    primaryToolName: 'Unlock PDF',
+    ctaText: 'Free and without an account. Your PDF and password stay in your browser.',
+    relatedToolSlugs: ['unlock-pdf', 'protect-pdf', 'merge-pdf', 'compress-pdf'],
+    relatedPostSlugs: ['how-to-password-protect-a-pdf', 'how-to-merge-pdf-files-online'],
+    content: [
+      'Banks, employers and phone companies often send PDFs with a password. That makes sense in an email, but it is a nuisance in your own records, and years later you may not remember the password.',
+      'If you know it, you can save a copy without it. This guide does not cover breaking into files that belong to someone else.',
+    ],
+    sections: [
+      {
+        heading: 'Way 1: unlock it in your browser',
+        body: [
+          'Open Unlock PDF and choose the file. Type the password and click Unlock PDF, then download the copy.',
+          'Text, links and pages stay as they were. The file and the password are not uploaded.',
+        ],
+        links: [{ label: 'Unlock a PDF', href: '/tools/unlock-pdf' }],
+      },
+      {
+        heading: 'Way 2: print it to a new PDF',
+        body: [
+          'Our tool opens the common RC4 and 256-bit AES encryption types. Many files use 128-bit AES, which it does not support. If you are sure the password is right and it still fails, that is the likely reason.',
+          'In that case, open the PDF in Chrome or Edge and enter the password. Choose Print, set the printer to Save as PDF and save it. The new file has no password.',
+          'Printing can remove links, form fields and bookmarks, so keep the original too. It does not work if the author has blocked printing.',
+        ],
+      },
+      {
+        heading: 'If the file opens but you cannot print or copy',
+        body: [
+          'Some PDFs open without a password and only restrict what you can do. Try Unlock PDF with the password box empty, and do it only if you have the right to use the document that way.',
+        ],
+      },
+      {
+        heading: 'If you forgot the password',
+        body: [
+          'Look at the email that came with the file. Banks often describe the password there, for example the last digits of your phone number and your year of birth.',
+          'Ask the sender for a new copy, or download the document again from your account. Be careful with sites that promise to unlock any PDF, because you would be giving them the document.',
+        ],
+      },
+      {
+        heading: 'Store the unlocked copy safely',
+        body: [
+          'Anyone who can open your folder can now read the file. Keep it on a device with a screen lock, and use the protected version when you send it on.',
+        ],
+        links: [{ label: 'Add a new password', href: '/tools/protect-pdf' }],
+      },
+    ],
+    faqs: [
+      { question: 'Can I remove a password I do not know?', answer: 'No. Our tool needs the password that opens the file. Ask the sender for it or for a new copy.' },
+      { question: 'Can I unlock several PDFs at once?', answer: 'No, one at a time. Afterwards you can join the unlocked files with Merge PDF.' },
+      { question: 'Does it work on an iPhone or Android phone?', answer: 'Yes. Open the page in your phone browser, choose the file and enter the password.' },
+    ],
+  },
+  {
+    slug: 'how-to-convert-pdf-to-jpg',
+    title: 'How to Save a PDF as a JPG Picture',
+    seoTitle: 'How to Convert PDF to JPG: One Page or All | PDFKitFree',
+    excerpt: 'Turn one page or a whole PDF into pictures on any device, choose between JPG and PNG, and keep small text easy to read.',
+    date: '2026-12-24',
+    readTime: '3 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'pdf-to-jpg',
+    primaryToolName: 'PDF to JPG',
+    ctaText: 'Free and without an account. Your PDF is converted in your browser.',
+    relatedToolSlugs: ['pdf-to-jpg', 'pdf-to-png', 'extract-images', 'extract-pages'],
+    relatedPostSlugs: ['how-to-convert-jpg-to-pdf', 'how-to-compress-an-image-to-50kb', 'how-to-split-pdf-pages'],
+    content: [
+      'A picture is easier to share than a document. It shows up straight away in a chat, fits on a slide and can be posted on social media. Here is how to get one from a PDF.',
+    ],
+    sections: [
+      {
+        heading: 'Convert the whole PDF',
+        body: [
+          'Open PDF to JPG, choose your file and click Export as JPG. You get a ZIP file with one numbered picture per page.',
+          'On Windows, right-click the ZIP and choose Extract All. On a Mac, double-click it. On a phone, tap it in the Files app.',
+        ],
+        links: [{ label: 'Convert PDF to JPG', href: '/tools/pdf-to-jpg' }],
+      },
+      {
+        heading: 'Convert just one page',
+        body: [
+          'First save that page as its own PDF with Extract Pages: type the page number and download the small file. Then convert it to JPG.',
+          'For a quick message, a screenshot of the page can be enough. The converted picture is usually sharper, because it does not depend on the size of your screen.',
+        ],
+        links: [{ label: 'Extract a page', href: '/tools/extract-pages' }],
+      },
+      {
+        heading: 'Get only the photos inside the PDF',
+        body: [
+          'If you want a photo or logo from a brochure and not the whole page, use Extract Images. It takes the pictures out of the file at the size they were saved in.',
+        ],
+        links: [{ label: 'Extract images', href: '/tools/extract-images' }],
+      },
+      {
+        heading: 'JPG or PNG?',
+        body: [
+          'Choose JPG for pages with photos, and whenever the file should be small.',
+          'Choose PNG for tables, plans and small text. The edges stay cleaner, but the files are larger.',
+        ],
+        links: [{ label: 'Convert PDF to PNG', href: '/tools/pdf-to-png' }],
+      },
+      {
+        heading: 'If the picture has to be small',
+        body: [
+          'An upload form may ask for a photo under 100 KB. Convert the page first, then compress the JPG to that size.',
+        ],
+        links: [
+          { label: 'Compress an image to 100 KB', href: '/compress-image-to/100kb' },
+          { label: 'Compress an image to 200 KB', href: '/compress-image-to/200kb' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'What size are the pictures?', answer: 'About 1190 by 1680 pixels for an A4 page, which is 144 DPI. That is sharp on screens. For large prints, use the PDF itself.' },
+      { question: 'Can I turn the pictures back into a PDF?', answer: 'Yes, with JPG to PDF. The text will then be part of the picture and can no longer be selected, so keep the original PDF.' },
+      { question: 'Is my PDF uploaded?', answer: 'No. The pages are drawn and saved in your browser.' },
+    ],
+  },
+  {
+    slug: 'how-to-convert-heic-to-jpg',
+    title: 'How to Open and Convert HEIC Photos from an iPhone',
+    seoTitle: 'How to Convert HEIC to JPG for Free | PDFKitFree',
+    excerpt: 'iPhone photos that will not open or upload are usually HEIC files. Convert them to JPG for free, and set your iPhone to take JPG photos from now on.',
+    date: '2026-12-24',
+    readTime: '3 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'heic-to-jpg',
+    primaryToolName: 'HEIC to JPG',
+    primaryToolHref: '/heic-to-jpg',
+    ctaText: 'Free, up to 50 photos at once. Your photos are converted in your browser and are not uploaded.',
+    relatedToolSlugs: ['heic-to-jpg', 'heic-to-png', 'image-to-pdf', 'resize-image'],
+    relatedPostSlugs: ['how-to-compress-an-image-to-50kb', 'how-to-convert-jpg-to-pdf'],
+    content: [
+      'iPhones and iPads save photos as HEIC files by default. The format keeps photos small, but some websites, forms and older programs do not accept it.',
+      'You can convert the photos you already have, and change one setting so that new ones are JPG.',
+    ],
+    sections: [
+      {
+        heading: 'Convert photos you already have',
+        body: [
+          'Open HEIC to JPG on your phone or computer and add up to 50 photos.',
+          'Keep the quality at 90%, which looks the same as the original to most people. A lower value makes smaller files.',
+          'Save each photo, or download all of them in one ZIP file.',
+        ],
+        links: [{ label: 'Convert HEIC to JPG', href: '/heic-to-jpg' }],
+      },
+      {
+        heading: 'Make your iPhone take JPG photos',
+        body: [
+          'Open Settings, tap Camera, then Formats, and choose Most Compatible. New photos are then saved as JPG.',
+          'JPG photos take more space on the phone. If storage is tight, keep High Efficiency and convert only the photos you need to share.',
+        ],
+      },
+      {
+        heading: 'Good to know when you share',
+        body: [
+          'Your iPhone may convert photos by itself when you send them by email or Messages to a device that cannot show HEIC. That is why some people get a JPG and others a HEIC file.',
+          'The JPG made by our tool contains the picture only. The place and time the photo was taken are not copied. That is good for privacy, but keep the original if you need those details.',
+        ],
+      },
+      {
+        heading: 'If a form asks for something else',
+        body: [
+          'For a document, turn HEIC photos straight into a PDF. For a photo with a size limit, convert it to JPG first and then compress it.',
+        ],
+        links: [
+          { label: 'HEIC photos to PDF', href: '/tools/image-to-pdf' },
+          { label: 'Compress an image to 50 KB', href: '/compress-image-to/50kb' },
+          { label: 'Resize an image', href: '/resize-image' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Does converting HEIC to JPG lower the quality?', answer: 'Slightly, because JPG compresses the picture again. At 90% quality you are unlikely to see it.' },
+      { question: 'Can I just rename .heic to .jpg?', answer: 'No. That changes the name and not the format, and many programs will still not open the file.' },
+      { question: 'What happens to Live Photos?', answer: 'Only the still picture is converted, not the short video that belongs to it.' },
+    ],
+  },
+  {
+    slug: 'how-to-rotate-pdf-and-save',
+    title: 'How to Rotate a PDF and Save It That Way',
+    seoTitle: 'How to Rotate a PDF and Save It for Good | PDFKitFree',
+    excerpt: 'Turned a page in your PDF reader, but it is sideways again the next day? Here is how to rotate one page or all pages and keep the change.',
+    date: '2026-12-24',
+    readTime: '2 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'rotate-pdf',
+    primaryToolName: 'Rotate PDF',
+    ctaText: 'Free and without an account. Your PDF is rotated in your browser and is not uploaded.',
+    relatedToolSlugs: ['rotate-pdf', 'organize-pdf', 'crop-pdf', 'ocr-pdf'],
+    relatedPostSlugs: ['how-to-organize-and-merge-pdf-files-efficiently', 'how-to-make-scanned-pdf-searchable'],
+    content: [
+      'Most PDF readers have a rotate button, but in many of them it turns only the view. Close the file, or send it to someone, and the page is sideways again. To fix it for everyone, the new position has to be saved in the file.',
+    ],
+    sections: [
+      {
+        heading: 'Rotate and save in three steps',
+        body: [
+          'Open Rotate PDF and choose your file. You see one numbered tile for each page.',
+          'To turn one page, use the arrows under its tile. To turn all pages, click Rotate All 90° Clockwise. Click twice for a page that is upside down.',
+          'Click Save Rotated PDF and download the new file. It now opens the right way up on every device.',
+        ],
+        links: [{ label: 'Rotate a PDF', href: '/tools/rotate-pdf' }],
+      },
+      {
+        heading: 'Which way should you turn it?',
+        body: [
+          'If the top of the text points to the left, turn the page clockwise once. If it points to the right, turn it anticlockwise once.',
+          'The tiles show page numbers and not the pages themselves, so note the sideways pages in your PDF reader first.',
+        ],
+      },
+      {
+        heading: 'Pages that are only slightly crooked',
+        body: [
+          'Rotating works in steps of 90 degrees, so it cannot straighten a page that is a few degrees off. Scan that page again, then swap it in: remove the bad page, merge the new one and move it into place.',
+        ],
+        links: [
+          { label: 'Remove a page', href: '/tools/remove-pages' },
+          { label: 'Merge PDF files', href: '/tools/merge-pdf' },
+          { label: 'Reorder pages', href: '/tools/organize-pdf' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Why does my PDF turn back after I close it?', answer: 'Your reader changed only the view on your screen. Save the rotation in the file with a rotate tool to keep it.' },
+      { question: 'Can I rotate a PDF on a phone?', answer: 'Yes. The tool works in the browser on iPhone and Android.' },
+      { question: 'Does rotating make the text blurry?', answer: 'No. The file only stores a new direction for the page. The content is not changed.' },
     ],
   },
 ];

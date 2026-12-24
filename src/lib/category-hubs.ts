@@ -43,7 +43,7 @@ const HUB_CONFIGS: HubConfig[] = [
     metaDescription:
       'Merge, split, compress, convert, edit, sign and OCR PDFs in your browser. Free PDF tools with no sign-up, no watermark and no file uploads. Pick a tool.',
     sizeRoute: 'compress-pdf-to',
-    guideSlugs: ['how-to-compress-pdf-to-100kb', 'how-to-merge-pdf-files-online', 'how-to-make-scanned-pdf-searchable'],
+    guideSlugs: ['how-to-compress-pdf-without-losing-quality', 'how-to-merge-pdf-files-online', 'how-to-convert-pdf-to-word', 'how-to-convert-jpg-to-pdf', 'how-to-password-protect-a-pdf', 'how-to-make-scanned-pdf-searchable'],
   },
   {
     id: 'video',
@@ -53,7 +53,7 @@ const HUB_CONFIGS: HubConfig[] = [
     metaDescription:
       'Free video tools in your browser: compress MP4 and MOV files for email or WhatsApp, convert video to MP3, trim clips and make GIFs. No watermark and no sign-up.',
     sizeRoute: 'compress-video-to',
-    guideSlugs: ['how-to-compress-a-video-for-email', 'how-to-compress-video-without-losing-quality'],
+    guideSlugs: ['how-to-compress-video-for-whatsapp', 'how-to-compress-a-video-for-email', 'how-to-compress-video-without-losing-quality'],
   },
   {
     id: 'image',
@@ -63,7 +63,7 @@ const HUB_CONFIGS: HubConfig[] = [
     metaDescription:
       'Free image tools: convert HEIC to JPG or PNG, resize photos, compress images to a set KB size and make QR codes. Runs in your browser, nothing uploaded.',
     sizeRoute: 'compress-image-to',
-    guideSlugs: ['how-to-compress-an-image-to-50kb'],
+    guideSlugs: ['how-to-compress-an-image-to-50kb', 'how-to-convert-heic-to-jpg', 'how-to-convert-jpg-to-pdf'],
   },
   {
     id: 'developer',

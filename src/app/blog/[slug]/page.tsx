@@ -48,6 +48,7 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
       description: post.excerpt,
       type: 'article',
       publishedTime: post.date,
+      ...(post.updated ? { modifiedTime: post.updated } : {}),
       authors: [post.author],
       url: `https://www.pdfkitfree.online/blog/${post.slug}`,
     },
@@ -68,6 +69,7 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
+    dateModified: post.updated ?? post.date,
     author: {
       '@type': 'Organization',
       name: post.author,
@@ -125,7 +127,7 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
             <span className="text-slate-400">•</span>
             <span className="flex items-center gap-1 text-slate-500 font-normal">
               <Calendar className="h-3.5 w-3.5" />
-              {post.date}
+              {post.updated ? `Updated ${post.updated}` : post.date}
             </span>
             <span className="text-slate-400">•</span>
             <span className="flex items-center gap-1 text-slate-500 font-normal">

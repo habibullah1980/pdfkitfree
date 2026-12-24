@@ -360,149 +360,125 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   },
 
   'organize-pdf': {
+    introHeading: 'Put PDF pages in a new order',
     introParagraph:
-      'Put the pages of a PDF in the right order. Each page appears as a thumbnail with arrows to move it earlier or later, and the reordered file downloads in seconds without leaving your browser.',
+      'Move the pages of a PDF until they are in the right order, then save a new file. Every page is shown as a numbered tile with arrows to move it forward or back. Pages are copied as they are, so nothing gets blurry. The work happens in your browser and your PDF is never uploaded.',
+    howToHeading: 'How to rearrange PDF pages',
     howToSteps: [
-      {
-        title: 'Add your PDF',
-        description: 'Choose the file. Every page appears as a numbered thumbnail.',
-      },
-      {
-        title: 'Move pages',
-        description: 'Use the left and right arrows under a thumbnail to move that page earlier or later.',
-      },
-      {
-        title: 'Save the new order',
-        description: 'Press Save Reordered PDF and download the result.',
-      },
+      { title: 'Open your PDF', description: 'Click "Select PDF File" or drag the document onto the page.' },
+      { title: 'Move the pages', description: 'Use the left and right arrows under a page. Each click moves it one place, and the tile keeps its old page number.' },
+      { title: 'Save the new order', description: 'Click "Save Reordered PDF" and download the result.' },
     ],
     useCases: [
+      { title: 'Scans in the wrong order', description: 'Sort pages that were fed into the scanner back to front.' },
+      { title: 'A page that was added later', description: 'Merge the missing page into the document, then move it to its place.' },
+      { title: 'Applications and proposals', description: 'Put the summary first and the attachments at the end.' },
+    ],
+    sections: [
       {
-        title: 'Curating Presentation Slide Handouts',
-        description: 'Rearrange slide decks to ensure meeting handouts follow your updated agenda.',
-      },
-      {
-        title: 'Organizing Loose Document Scans',
-        description: 'Put multi-page bank statements or medical records in chronological order after scanning.',
-      },
-      {
-        title: 'Preparing Professional Client Proposals',
-        description: 'Ensure executive summaries, pricing tables, and case studies flow logically.',
+        heading: 'Quicker ways for bigger changes',
+        paragraphs: [
+          'Moving a page a long way takes many clicks. For a large change, extract each part of the document as its own PDF and merge the parts in the order you want.',
+          'The tiles show numbers and not pictures of the pages, so keep the document open in another window to see what is on each one.',
+        ],
+        links: [
+          { label: 'Extract pages', href: '/tools/extract-pages' },
+          { label: 'Merge PDF files', href: '/tools/merge-pdf' },
+          { label: 'Delete pages', href: '/tools/remove-pages' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Can I delete pages here too?',
-        answer: 'Use Remove Pages for that. It works the same way and keeps the rest of the file untouched.',
-      },
-      {
-        question: 'Does reordering change quality?',
-        answer: 'No. Pages are moved as they are, so text, images and links stay exactly the same.',
-      },
-      {
-        question: 'Is my file uploaded?',
-        answer: 'No. Everything happens in your browser on your own device.',
-      },
+      { question: 'Can I drag pages with the mouse?', answer: 'No. Pages move with the arrows under each tile, which also works well on a phone.' },
+      { question: 'Can I delete pages here?', answer: 'No. Use Remove Pages first, then put the rest in order.' },
+      { question: 'Can I add pages from another PDF?', answer: 'Merge the two files first, then move the new pages to the right place here.' },
+      { question: 'Does reordering change the quality?', answer: 'No. Text stays sharp and selectable, and images are not compressed.' },
+      { question: 'Are bookmarks kept?', answer: 'No. The bookmark list of the original PDF is not copied to the new file.' },
+      { question: 'Is my file uploaded?', answer: 'No. Everything happens in your browser on your own device.' },
     ],
     relatedToolSlugs: ['remove-pages', 'extract-pages', 'rotate-pdf', 'merge-pdf'],
     relatedBlogSlug: 'how-to-organize-and-merge-pdf-files-efficiently',
   },
 
   'rotate-pdf': {
+    introHeading: 'Turn sideways PDF pages and save them that way',
     introParagraph:
-      'Fix pages that were scanned sideways or upside down. Rotate the whole document in 90° steps and save a corrected PDF that opens the right way up in every reader.',
+      'Turn a single page or the whole document in steps of 90 degrees and save the result. PDF readers often let you turn the view, but the page is sideways again the next time you open it. Here the new position is stored in the file, so it opens the right way up for everyone. Your PDF is never uploaded.',
+    howToHeading: 'How to rotate a PDF',
     howToSteps: [
-      {
-        title: 'Add your PDF',
-        description: 'Choose the file with sideways or upside-down pages.',
-      },
-      {
-        title: 'Rotate',
-        description: 'Press Rotate All 90° Clockwise once for a quarter turn, twice for upside down, three times for a quarter turn the other way.',
-      },
-      {
-        title: 'Save',
-        description: 'Press Save Rotated PDF and download the corrected file.',
-      },
+      { title: 'Open your PDF', description: 'Click "Select PDF File" or drag the document onto the page. Every page appears as a numbered tile.' },
+      { title: 'Turn the pages', description: 'Use the two arrows under a page to turn just that page, or "Rotate All 90° Clockwise" to turn every page.' },
+      { title: 'Save and download', description: 'Click "Save Rotated PDF" and download the corrected file.' },
     ],
     useCases: [
+      { title: 'Sideways scans', description: 'Fix pages that went through the scanner the wrong way round.' },
+      { title: 'Wide tables in a report', description: 'Turn only the landscape pages, so nobody has to tilt their head.' },
+      { title: 'Upside-down phone scans', description: 'Turn a page twice to put it the right way up.' },
+    ],
+    sections: [
       {
-        title: 'Fixing Scanned Contracts & Receipts',
-        description: 'Correct pages scanned upside down or sideways so colleagues and clients can read them without rotating their screens.',
-      },
-      {
-        title: 'Adjusting Mixed Landscape & Portrait Reports',
-        description: 'Orient wide financial spreadsheets to landscape while keeping narrative chapters in portrait.',
-      },
-      {
-        title: 'Architectural & Engineering Drawings',
-        description: 'Rotate blueprints and schematics to match standard presentation viewports.',
+        heading: 'Find the page you need to turn',
+        paragraphs: [
+          'The tiles show page numbers, not pictures of the pages. Keep the PDF open in another tab or window and note which pages are sideways.',
+          'Turn pages before you merge files, run OCR or add page numbers. Those steps work better when every page is already the right way up.',
+        ],
+        links: [
+          { label: 'Guide: rotate a PDF and save it', href: '/blog/how-to-rotate-pdf-and-save' },
+          { label: 'Merge PDF files', href: '/tools/merge-pdf' },
+          { label: 'Make a scan searchable', href: '/tools/ocr-pdf' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Is the rotation permanent?',
-        answer: 'Yes. The rotation is saved in the file, so it shows correctly in Acrobat, Preview, Chrome and on phones.',
-      },
-      {
-        question: 'Can I rotate just one page?',
-        answer: 'This tool rotates every page. To fix a single page, use Extract Pages to pull it out, rotate it, and put it back with Merge and Organize.',
-      },
-      {
-        question: 'Does rotating reduce quality?',
-        answer: 'No. Rotation does not re-encode text or images.',
-      },
+      { question: 'Can I rotate just one page?', answer: 'Yes. Use the arrows under that page. The other pages stay as they are.' },
+      { question: 'Is the rotation permanent?', answer: 'Yes. It is saved in the new file. Your original PDF is not changed.' },
+      { question: 'Can I straighten a page that is slightly crooked?', answer: 'No. Pages turn in steps of 90 degrees. Scan a crooked page again.' },
+      { question: 'Does rotating reduce the quality?', answer: 'No. Text and images are not changed, only the direction in which the page is shown.' },
+      { question: 'Can I rotate a PDF on my phone?', answer: 'Yes. It works in the browser on iPhone and Android.' },
+      { question: 'Is my file uploaded?', answer: 'No. The pages are rotated on your own device.' },
     ],
-    relatedToolSlugs: ['organize-pdf', 'remove-pages', 'split-pdf', 'merge-pdf'],
-    relatedBlogSlug: 'how-to-organize-and-merge-pdf-files-efficiently',
+    relatedToolSlugs: ['organize-pdf', 'merge-pdf', 'crop-pdf', 'ocr-pdf'],
+    relatedBlogSlug: 'how-to-rotate-pdf-and-save',
   },
 
   'add-page-numbers': {
+    introHeading: 'Number the pages of a finished PDF',
     introParagraph:
-      'Insert uniform page numbers, header labels, or footer counters onto your PDF documents. PDFKitFree Add Page Numbers provides control over positioning, numbering style, typography, and starting index so your reports conform to corporate and legal submission standards.',
+      'Add page numbers to a PDF when you no longer have the original document, or after joining several files. Choose "Page 1 of 10" or just the number, put it at the bottom centre, bottom right or top right, and set the text size. The numbers are added in your browser and your file is never uploaded.',
+    howToHeading: 'How to add page numbers to a PDF',
     howToSteps: [
-      {
-        title: 'Choose Your PDF',
-        description: 'Select the document you want to number.',
-      },
-      {
-        title: 'Configure Numbering Style & Position',
-        description: 'Select position (bottom-center, bottom-right, header), starting number, and format (e.g., "Page 1 of 10" or "1").',
-      },
-      {
-        title: 'Apply & Download',
-        description: 'Download your numbered PDF with clean, standardized pagination applied across all pages.',
-      },
+      { title: 'Open your PDF', description: 'Click "Select PDF File" and choose the document.' },
+      { title: 'Choose place, style and size', description: 'Pick one of three positions, "Page X of Y" or the number only, and a text size from 8 to 18.' },
+      { title: 'Insert and download', description: 'Click "Insert Page Numbers" and download the numbered PDF.' },
     ],
     useCases: [
+      { title: 'Merged documents', description: 'Give a report with appendices one row of numbers from the first page to the last.' },
+      { title: 'Contracts', description: 'With "Page 3 of 12" on every page, both sides can see that none is missing.' },
+      { title: 'Printed handouts', description: 'Help people find the page you are talking about.' },
+    ],
+    sections: [
       {
-        title: 'Legal Briefs & Court Filings',
-        description: 'Ensure trial exhibits and filings meet court formatting rules requiring continuous pagination.',
-      },
-      {
-        title: 'Theses, Dissertations & Research Papers',
-        description: 'Add standard academic page numbers to compiled research chapters and appendices.',
-      },
-      {
-        title: 'Corporate Proposals & Formal Reports',
-        description: 'Ensure client-facing pitch decks and RFP submissions feature numbered pages for easy reference during conference calls.',
+        heading: 'Leave the cover page without a number',
+        paragraphs: [
+          'Numbering starts at 1 on the first page and covers every page. To skip a cover, extract the cover as its own PDF, number the remaining pages, and merge the two files again. The page after the cover then has number 1.',
+          'If numbers land on top of existing text, choose another position. Rotated pages can also show the number in an unexpected place, so check them before you print.',
+        ],
+        links: [
+          { label: 'Extract the cover page', href: '/tools/extract-pages' },
+          { label: 'Merge the files again', href: '/tools/merge-pdf' },
+          { label: 'Bates numbering for legal files', href: '/tools/bates-numbering-pdf' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Can I exclude the cover page from numbering?',
-        answer: 'Yes. You can set the starting page offset so your title or cover page remains unnumbered while page 2 begins as Page 1.',
-      },
-      {
-        question: 'Can I customize the numbering format?',
-        answer: 'Yes. Choose between simple numerals (1, 2, 3), "Page X of Y", or custom prefix formats.',
-      },
-      {
-        question: 'Will numbers overlap with existing text?',
-        answer: 'You can adjust vertical and horizontal margins to position the numbering in clear white space.',
-      },
+      { question: 'Can I start with a number other than 1?', answer: 'Not in this tool. Bates numbering lets you choose the first number and add a prefix.' },
+      { question: 'Can I leave out some pages?', answer: 'No, every page gets a number. Take those pages out first and merge them back in afterwards.' },
+      { question: 'Can I change the font or colour?', answer: 'You can change the size. The font is Helvetica in dark grey.' },
+      { question: 'Can I remove the numbers later?', answer: 'Not with this tool. Keep your original file, which is not changed.' },
+      { question: 'Should I number before or after merging?', answer: 'After. The numbers then run through the whole document.' },
+      { question: 'Is my PDF uploaded?', answer: 'No. The numbers are added on your own device.' },
     ],
-    relatedToolSlugs: ['merge-pdf', 'organize-pdf', 'add-watermark', 'add-text-pdf'],
+    relatedToolSlugs: ['merge-pdf', 'bates-numbering-pdf', 'organize-pdf', 'add-watermark'],
     relatedBlogSlug: 'how-to-organize-and-merge-pdf-files-efficiently',
   },
 
@@ -685,247 +661,207 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
 
   // 3. CONVERT TO PDF
   'jpg-to-pdf': {
+    introHeading: 'Put your JPG photos into one PDF',
     introParagraph:
-      'Convert JPG and JPEG photos, receipts, identity documents, and mobile snapshots into clean, consolidated PDF documents. Choose page orientation, margins, and paper sizing (A4, US Letter, or Fit to Image) right in your browser.',
+      'Turn one photo or a whole set of JPG files into a single PDF, with one picture on each page. Set the order with arrows, choose A4, US Letter, US Legal or a page that matches the picture, and pick a margin. Your photos stay on your device, which matters when they show an ID card, a passport or a bank document.',
+    howToHeading: 'How to convert JPG to PDF',
     howToSteps: [
-      {
-        title: 'Select or Drag JPG Images',
-        description: 'Upload one or multiple JPEG files from your phone, tablet, or desktop computer.',
-      },
-      {
-        title: 'Arrange Sequence & Page Layout',
-        description: 'Reorder images and select your desired page orientation (portrait, landscape, or auto).',
-      },
-      {
-        title: 'Convert & Save PDF',
-        description: 'Click "Convert to PDF" to generate a standardized, printable PDF file instantly.',
-      },
+      { title: 'Add your photos', description: 'Click the box and choose one or more JPG files, or drag them in. On a phone you can pick them from your gallery.' },
+      { title: 'Set order and page size', description: 'Move photos with the up and down arrows. Choose A4 or US Letter if the PDF will be printed.' },
+      { title: 'Create and download', description: 'Click "Create PDF", then "Download PDF".' },
     ],
     useCases: [
+      { title: 'Both sides of an ID card', description: 'Put the front and back into one file for a form that accepts a single upload.' },
+      { title: 'Receipts for a claim', description: 'Send a month of receipts as one document and not as twenty separate photos.' },
+      { title: 'Homework and handwritten notes', description: 'Photograph each page, put the pages in order and hand in one PDF.' },
+    ],
+    sections: [
       {
-        title: 'Expense Receipt Submissions',
-        description: 'Combine photographed receipts into a single expense report document for finance approval.',
-      },
-      {
-        title: 'Photographing ID & Passport Documents',
-        description: 'Package front and back photos of driver licenses or passports into an official application PDF.',
-      },
-      {
-        title: 'Portfolio & Photography Compilations',
-        description: 'Assemble high-resolution photography proofs into a client presentation document.',
+        heading: 'Make photos of documents easy to read',
+        paragraphs: [
+          'Hold the phone flat above the paper, use daylight and keep your shadow off the page. Crop away the table in your photo app first. This also makes the PDF smaller.',
+          'Phone photos are large, so ten of them can make a PDF of 30 MB or more. Compress the finished PDF if you have to email it or upload it to a form with a size limit.',
+        ],
+        links: [
+          { label: 'Guide: photos to PDF on any phone', href: '/blog/how-to-convert-jpg-to-pdf' },
+          { label: 'Compress the PDF', href: '/tools/compress-pdf' },
+          { label: 'Get the PDF under 100 KB', href: '/compress-pdf-to/100kb' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Does JPG to PDF reduce image sharpness?',
-        answer: 'No. The image byte streams are embedded directly into the PDF container without lossy re-encoding.',
-      },
-      {
-        question: 'Can I combine multiple JPG files into a single multi-page PDF?',
-        answer: 'Yes. You can select dozens of images and combine them into one unified, sequential PDF.',
-      },
-      {
-        question: 'What paper sizes are supported?',
-        answer: 'Standard A4, US Letter, and "Fit to Image" are fully supported with configurable margins.',
-      },
+      { question: 'Does converting JPG to PDF reduce the quality?', answer: 'Most JPG files are placed in the PDF unchanged. Photos that a phone saved with a rotation mark are turned upright and saved again at high quality, a change you will hardly see.' },
+      { question: 'How many photos can I add?', answer: 'We do not set a limit. Very large sets depend on the memory of your device, so make two PDFs and merge them if your browser slows down.' },
+      { question: 'Can I use iPhone HEIC photos?', answer: 'Not in this tool, but Image to PDF accepts HEIC, PNG, WebP and other formats, and you can mix them.' },
+      { question: 'Can I put two photos on one page?', answer: 'No. Each photo gets its own page.' },
+      { question: 'Are my photos uploaded?', answer: 'No. The PDF is made in your browser, on your own device.' },
+      { question: 'Can I search the text in the photos?', answer: 'Not yet, because the page is still a picture. Run OCR PDF on the finished file to make English text searchable.' },
     ],
-    relatedToolSlugs: ['png-to-pdf', 'merge-pdf', 'pdf-to-jpg', 'compress-pdf'],
-    relatedBlogSlug: 'how-to-merge-pdf-files-online',
+    relatedToolSlugs: ['image-to-pdf', 'compress-pdf', 'merge-pdf', 'ocr-pdf'],
+    relatedBlogSlug: 'how-to-convert-jpg-to-pdf',
   },
 
   'png-to-pdf': {
+    introHeading: 'Combine PNG images and screenshots in a PDF',
     introParagraph:
-      'Convert transparent PNG graphics, screenshots, diagrams, and digital sketches into high-fidelity PDF documents with lossless color fidelity and custom page formatting. Preserves transparency and sharp UI borders.',
+      'Put one or more PNG files into a single PDF, one image per page. The images go in without any loss of quality, so small text in screenshots stays as sharp as it was. Choose the page size, orientation and margin, and set the order with arrows. Nothing is uploaded.',
+    howToHeading: 'How to convert PNG to PDF',
     howToSteps: [
-      {
-        title: 'Select PNG Files',
-        description: 'Choose your PNG graphics, screenshots, or design assets.',
-      },
-      {
-        title: 'Configure Page Geometry',
-        description: 'Choose page orientation, margin spacing, and paper format.',
-      },
-      {
-        title: 'Export PDF',
-        description: 'Download your compiled, high-resolution PDF document.',
-      },
+      { title: 'Add PNG files', description: 'Click the box or drag your images in. You can add several at once.' },
+      { title: 'Choose the layout', description: 'Keep "Auto" to make each page the size of its image, or choose A4, US Letter or US Legal for printing.' },
+      { title: 'Create and download', description: 'Click "Create PDF", then "Download PDF".' },
     ],
     useCases: [
+      { title: 'Screenshots in order', description: 'Show the steps of a problem or a chat in one file for support or a complaint.' },
+      { title: 'Designs for feedback', description: 'Send a set of drafts as one document that opens on any device.' },
+      { title: 'Diagrams and charts', description: 'Print exported charts on proper A4 or Letter pages.' },
+    ],
+    sections: [
       {
-        title: 'Software UI Screenshots & Bug Reports',
-        description: 'Stitch application screenshots into a structured QA report for engineering review.',
-      },
-      {
-        title: 'Design Mockups & Graphic Portfolios',
-        description: 'Export brand guidelines, vector logos, and UI prototypes into client deliverables.',
-      },
-      {
-        title: 'Academic Flowcharts & Schematics',
-        description: 'Compile transparent scientific charts and diagrams into publication-ready PDFs.',
+        heading: 'PNG or JPG for your PDF?',
+        paragraphs: [
+          'PNG is best for screenshots, text and drawings, because the edges stay clean. For photos it makes very large files, so convert photos from JPG instead.',
+          'If the finished PDF is too big, Compress PDF can shrink the images in it. Check small text afterwards, because it is the first thing to get softer.',
+        ],
+        links: [
+          { label: 'JPG to PDF', href: '/tools/jpg-to-pdf' },
+          { label: 'Compress the PDF', href: '/tools/compress-pdf' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Are transparent backgrounds preserved in the PDF?',
-        answer: 'Yes. PNG transparency alpha channels are accurately mapped onto the PDF page canvas.',
-      },
-      {
-        question: 'Can I convert multiple PNGs at once?',
-        answer: 'Yes. Upload all your PNG files in a single batch to combine them into one multi-page PDF.',
-      },
-      {
-        question: 'Is client-side PNG conversion secure?',
-        answer: 'Entirely. Images remain in your local browser memory and are never uploaded across the web.',
-      },
+      { question: 'Will my PNG lose quality?', answer: 'No. The image is placed in the PDF at its full quality.' },
+      { question: 'What happens to a transparent background?', answer: 'Transparent areas stay transparent in the PDF, so they show the white page behind them.' },
+      { question: 'Can I combine PNG and JPG files?', answer: 'Yes, with Image to PDF. This tool accepts PNG files only.' },
+      { question: 'Can I change the page order?', answer: 'Yes. Use the up and down arrows next to each image before you create the PDF.' },
+      { question: 'Why does it say my file is damaged?', answer: 'The PNG is incomplete, often because a download stopped early. Get a fresh copy and add it again.' },
+      { question: 'Are my images uploaded?', answer: 'No. The PDF is made in your browser.' },
     ],
-    relatedToolSlugs: ['jpg-to-pdf', 'pdf-to-png', 'merge-pdf', 'crop-pdf'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedToolSlugs: ['jpg-to-pdf', 'image-to-pdf', 'merge-pdf', 'compress-pdf'],
+    relatedBlogSlug: 'how-to-convert-jpg-to-pdf',
   },
 
   'word-to-pdf': {
+    introHeading: 'Turn a Word document into a simple PDF',
     introParagraph:
-      'Convert Word (.docx) documents to PDF right in your browser, without Microsoft Office. Headings, paragraphs and table text are carried over into a clean, readable PDF. Complex layouts, images and custom fonts are simplified, so for pixel-perfect output export from Word itself.',
+      'Convert a .docx or .txt file to PDF without Microsoft Office. The text of your document is placed on clean A4 pages in one standard font, with the file name as the title. Headings, bold text, pictures and table lines are not copied, so use it for plain letters, notes and drafts. The document is converted in your browser and is never uploaded.',
+    howToHeading: 'How to convert Word to PDF',
     howToSteps: [
-      {
-        title: 'Add your DOCX',
-        description: 'Choose a .docx file from your phone or computer.',
-      },
-      {
-        title: 'Convert',
-        description: 'The text, headings and tables are read in your browser and laid out on PDF pages.',
-      },
-      {
-        title: 'Download',
-        description: 'Save the PDF and share it.',
-      },
+      { title: 'Choose the document', description: 'Click "Select File" and pick a .docx or .txt file from your phone or computer.' },
+      { title: 'Convert it', description: 'Click "Convert to PDF". The text is read in your browser and wrapped to fit the page.' },
+      { title: 'Check and download', description: 'Download the PDF and read it through once before you send it.' },
     ],
     useCases: [
+      { title: 'A plain letter or statement', description: 'Send a text that everyone can open and that will not shift when they read it on a phone.' },
+      { title: 'Forms that only take PDF', description: 'Some upload pages reject .docx files. Convert the text first, then upload the PDF.' },
+      { title: 'A computer without Office', description: 'Turn notes into a PDF on a shared or school computer without installing anything.' },
+    ],
+    sections: [
       {
-        title: 'Sending a quick read-only copy',
-        description: 'Turn a draft into a PDF so people can read it on any device without Word.',
-      },
-      {
-        title: 'Applications that only accept PDF',
-        description: 'Many forms and portals reject .docx files. Convert first, then upload.',
-      },
-      {
-        title: 'Working on a computer without Office',
-        description: 'Convert documents on a shared or school computer without installing anything.',
+        heading: 'When the PDF must look exactly like Word',
+        paragraphs: [
+          'For a CV, a contract with numbered clauses or anything with a logo, export the PDF from the program that made it. In Word, use File, then Save As or Export, and choose PDF. In Google Docs, which is free, use File, Download, PDF Document. Both keep the full layout.',
+          'You can then finish the PDF here: sign it, join it with other files, or make it smaller for an upload limit.',
+        ],
+        links: [
+          { label: 'Sign the PDF', href: '/tools/sign-pdf' },
+          { label: 'Merge it with other PDFs', href: '/tools/merge-pdf' },
+          { label: 'Make the PDF smaller', href: '/tools/compress-pdf' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Do I need Microsoft Word?',
-        answer: 'No. The conversion runs in your browser.',
-      },
-      {
-        question: 'Will it look exactly like Word?',
-        answer: 'The text, headings and tables come across, but fonts, images and complex layouts are simplified. For an exact copy, use File > Save as PDF in Word.',
-      },
-      {
-        question: 'Is my document uploaded?',
-        answer: 'No. It is converted on your own device.',
-      },
+      { question: 'Do I need Microsoft Word?', answer: 'No. The text is read and converted in your browser.' },
+      { question: 'Will the PDF look the same as my Word file?', answer: 'No. The words are the same, but the design is not. Headings become normal text, and pictures, bold text, colours and table lines are left out.' },
+      { question: 'Can I convert an old .doc file?', answer: 'Not reliably. Open it in Word, Google Docs or LibreOffice, save it as .docx and convert that file.' },
+      { question: 'Which languages work?', answer: 'Languages written in Latin letters, such as English, Spanish, French and German. Text in Arabic, Hindi, Chinese, Russian and other scripts cannot be converted here. Export the PDF from Word or Google Docs instead.' },
+      { question: 'Is my document uploaded?', answer: 'No. It is converted on your own device.' },
+      { question: 'What page size does it use?', answer: 'A4. If you need US Letter, change it afterwards with Resize PDF Pages.' },
     ],
-    relatedToolSlugs: ['excel-to-pdf', 'powerpoint-to-pdf', 'pdf-to-word', 'nda-generator'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedToolSlugs: ['sign-pdf', 'merge-pdf', 'pdf-to-word', 'excel-to-pdf'],
+    relatedBlogSlug: 'how-to-send-a-pdf-for-signature-free',
   },
 
   'excel-to-pdf': {
+    introHeading: 'Turn a small spreadsheet into a PDF table',
     introParagraph:
-      'Convert Excel spreadsheets (.xlsx, .xls) and CSV datasets into clean, paginated PDF tables ready for boardroom presentations, financial audits, and client reporting. Prevent accidental spreadsheet formula modifications.',
+      'Convert an .xlsx or .csv file into a plain PDF table on landscape A4 pages, with the first row as a header. It is made for short lists: the PDF shows the first sheet, up to 8 columns and up to 24 characters in each cell. Colours, charts and number formats are not copied. The spreadsheet is read in your browser and is never uploaded.',
+    howToHeading: 'How to convert Excel to PDF',
     howToSteps: [
-      {
-        title: 'Select Spreadsheet File',
-        description: 'Upload your .xlsx or .csv data file.',
-      },
-      {
-        title: 'Configure Tabular Layout',
-        description: 'Preview table column boundaries, page orientation, and sheet margins.',
-      },
-      {
-        title: 'Export PDF Table',
-        description: 'Download your finalized, printable PDF spreadsheet report.',
-      },
+      { title: 'Prepare the sheet', description: 'Put the table on the first sheet, with headings in the first row and no more than 8 columns.' },
+      { title: 'Choose the file', description: 'Click "Select File", pick the .xlsx or .csv file, then click "Convert to PDF".' },
+      { title: 'Check the table', description: 'Download the PDF and look for text that was cut off in long cells.' },
     ],
     useCases: [
+      { title: 'Price lists', description: 'Share item names and prices in a file that customers can read without Excel.' },
+      { title: 'Contact and attendance lists', description: 'Print a short list of names, numbers or shifts from a CSV export.' },
+      { title: 'Read-only copies', description: 'Send the values without the formulas behind them.' },
+    ],
+    sections: [
       {
-        title: 'Corporate Financial Statements',
-        description: 'Export quarterly Profit & Loss statements and balance sheets into PDF reports that print and share cleanly.',
-      },
-      {
-        title: 'Price Lists & Product Inventories',
-        description: 'Share non-editable wholesale pricing catalogues with distributors.',
-      },
-      {
-        title: 'Timesheets & Attendance Records',
-        description: 'Convert employee timesheet spreadsheets into official payroll archives.',
+        heading: 'For wide sheets, charts and formatted numbers',
+        paragraphs: [
+          'Dates and formatted amounts are stored in .xlsx files as plain numbers, so a date can appear as a number such as 46000 and a currency sign can be missing. Saving the sheet as CSV first avoids this, because CSV keeps the values as you see them.',
+          'If your sheet has charts, colours or many columns, export the PDF from Excel or Google Sheets. In Excel, set the page to landscape and choose to fit all columns on one page before you export.',
+        ],
+        links: [
+          { label: 'Get a PDF table into Excel', href: '/tools/pdf-to-excel' },
+          { label: 'Add page numbers', href: '/tools/add-page-numbers' },
+          { label: 'Merge it into a report', href: '/tools/merge-pdf' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'How are wide columns handled in the PDF conversion?',
-        answer: 'The converter fits columns neatly onto standard landscape or portrait pages with automatic table scaling.',
-      },
-      {
-        question: 'Are formula calculation values preserved?',
-        answer: 'Yes. The computed numerical results and formatted values are printed directly to the PDF table.',
-      },
-      {
-        question: 'Can I convert CSV files too?',
-        answer: 'Yes. Standard comma-separated and semicolon-separated CSV files convert seamlessly into tabular PDFs.',
-      },
+      { question: 'Which languages work?', answer: 'Languages written in Latin letters. For Arabic, Hindi, Chinese, Russian and other scripts, export the PDF from Excel or Google Sheets.' },
+      { question: 'Why are some columns missing?', answer: 'The PDF shows up to 8 columns. Delete or move the columns you do not need, or export a wide sheet from Excel itself.' },
+      { question: 'Why is some text cut off?', answer: 'Each cell shows up to 24 characters. Shorten long text before you convert.' },
+      { question: 'Are formulas converted?', answer: 'The PDF shows the last saved result of each formula, not the formula.' },
+      { question: 'Can it convert several sheets?', answer: 'No, only the first sheet. Save each sheet as its own file, convert them one by one and join them with Merge PDF.' },
+      { question: 'Can I use old .xls files?', answer: 'Open the file in Excel, Google Sheets or LibreOffice and save it as .xlsx or .csv first.' },
+      { question: 'Is my spreadsheet uploaded?', answer: 'No. It is read and converted in your browser, on your own device.' },
     ],
-    relatedToolSlugs: ['word-to-pdf', 'powerpoint-to-pdf', 'pdf-to-excel', 'add-page-numbers'],
+    relatedToolSlugs: ['pdf-to-excel', 'word-to-pdf', 'merge-pdf', 'add-page-numbers'],
     relatedBlogSlug: 'how-to-organize-and-merge-pdf-files-efficiently',
   },
 
   'powerpoint-to-pdf': {
+    introHeading: 'Get the text of your slides as a PDF',
     introParagraph:
-      'Turn a PowerPoint (.pptx) file into a PDF with one page per slide. Each slide\'s titles and bullet text are carried over so the deck can be read, printed or shared anywhere. Pictures, backgrounds and slide designs are not copied, so for a visual copy export from PowerPoint itself.',
+      'Turn a .pptx file into a text handout with one PDF page per slide. The first text on a slide becomes the page title and the rest is listed below it. Pictures, charts, backgrounds and slide designs are not copied. The presentation is converted in your browser and is never uploaded.',
+    howToHeading: 'How to convert PowerPoint to PDF',
     howToSteps: [
-      {
-        title: 'Add your PPTX',
-        description: 'Choose a .pptx presentation.',
-      },
-      {
-        title: 'Convert',
-        description: 'The text on each slide is placed on its own PDF page.',
-      },
-      {
-        title: 'Download',
-        description: 'Save the PDF handout.',
-      },
+      { title: 'Choose the presentation', description: 'Click "Select File" and pick a .pptx file.' },
+      { title: 'Convert it', description: 'Click "Convert to PDF". The text of each slide is placed on its own page.' },
+      { title: 'Download the handout', description: 'Save the PDF, then print it or share it.' },
     ],
     useCases: [
+      { title: 'Notes for listeners', description: 'Give people the points of your talk in a file that is quick to print.' },
+      { title: 'Reading without PowerPoint', description: 'See what a deck says on a phone or a computer without Office.' },
+      { title: 'Searching a deck', description: 'Find a word in a long presentation with the search of any PDF reader.' },
+    ],
+    sections: [
       {
-        title: 'Text handouts',
-        description: 'Give attendees a printable outline of your talk.',
-      },
-      {
-        title: 'Reading a deck without PowerPoint',
-        description: 'Open the content of a .pptx on any device.',
-      },
-      {
-        title: 'Searching a presentation',
-        description: 'Get the slide text into a searchable PDF.',
+        heading: 'When you need the slides to look the same',
+        paragraphs: [
+          'To keep pictures and design, export the deck from the program itself. In PowerPoint, use File, then Export or Save As, and choose PDF. In Google Slides, use File, Download, PDF Document.',
+          'Decks with many photos make large PDFs. Compress the exported file before you email it, or save single slides as pictures for a chat or a web page.',
+        ],
+        links: [
+          { label: 'Compress the PDF', href: '/tools/compress-pdf' },
+          { label: 'Save slides as JPG pictures', href: '/tools/pdf-to-jpg' },
+          { label: 'Turn a PDF into slides', href: '/tools/pdf-to-powerpoint' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Will the slides look the same as in PowerPoint?',
-        answer: 'No. Only the text is converted. For a visual copy with pictures and design, use File > Export > PDF in PowerPoint or Google Slides.',
-      },
-      {
-        question: 'How many pages will I get?',
-        answer: 'One PDF page per slide, in order.',
-      },
-      {
-        question: 'Is my file uploaded?',
-        answer: 'No. It is converted in your browser.',
-      },
+      { question: 'Will the slides look the same as in PowerPoint?', answer: 'No. Only the text is converted. For a copy with pictures and design, export the PDF from PowerPoint or Google Slides.' },
+      { question: 'How many pages will I get?', answer: 'One page for each slide that has text. Slides with only pictures are left out. If you moved slides around in PowerPoint, check the page order.' },
+      { question: 'Is all the text included?', answer: 'Very full slides can lose text at the bottom, and long lines are cut off. Check dense slides against the original.' },
+      { question: 'Which languages work?', answer: 'Languages written in Latin letters. For Arabic, Hindi, Chinese, Russian and other scripts, export the PDF from PowerPoint or Google Slides.' },
+      { question: 'Are speaker notes included?', answer: 'No, only the text on the slides.' },
+      { question: 'Is my presentation uploaded?', answer: 'No. It is converted in your browser.' },
     ],
-    relatedToolSlugs: ['word-to-pdf', 'excel-to-pdf', 'pdf-to-powerpoint', 'compress-pdf'],
+    relatedToolSlugs: ['pdf-to-powerpoint', 'compress-pdf', 'pdf-to-jpg', 'word-to-pdf'],
     relatedBlogSlug: 'how-to-compress-pdf-for-email',
   },
 
@@ -980,199 +916,165 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
 
   // 4. CONVERT FROM PDF
   'pdf-to-jpg': {
+    introHeading: 'Save every PDF page as a JPG picture',
     introParagraph:
-      'Extract PDF pages as high-resolution JPG images. Perfect for embedding document pages into blog articles, PowerPoint presentations, social media teasers, or graphic editing software with client-side speed.',
+      'Turn the pages of a PDF into JPG images you can post, put in a chat or place in a presentation. Every page is saved as its own picture at 144 DPI, about 1190 by 1680 pixels for an A4 page, and all pictures come in one ZIP file. The pages are converted in your browser and your PDF is never uploaded.',
+    howToHeading: 'How to convert PDF to JPG',
     howToSteps: [
-      {
-        title: 'Upload Source PDF',
-        description: 'Choose the PDF document containing pages you want to turn into images.',
-      },
-      {
-        title: 'Render Pages to Canvas',
-        description: 'The browser renders each page at high DPI using hardware-accelerated graphics.',
-      },
-      {
-        title: 'Download JPGs (Single or ZIP)',
-        description: 'Download individual JPG files or a consolidated ZIP archive of all pages.',
-      },
+      { title: 'Open your PDF', description: 'Click "Select PDF File" or drag the document onto the page.' },
+      { title: 'Export the pages', description: 'Click "Export as JPG". Long documents take a little longer, because each page is drawn one by one.' },
+      { title: 'Download the ZIP', description: 'Save the ZIP file and open it. The pictures are numbered by page.' },
     ],
     useCases: [
+      { title: 'Sharing in a chat or on social media', description: 'Many apps show a picture at once but only an icon for a PDF. Send the page as a JPG.' },
+      { title: 'Pages in slides and documents', description: 'Place a certificate, chart or flyer in PowerPoint, Google Slides or Word.' },
+      { title: 'Forms that only accept pictures', description: 'Turn a one-page PDF into a JPG when an upload page refuses PDF files.' },
+    ],
+    sections: [
       {
-        title: 'Social Media & Blog Previews',
-        description: 'Generate crisp JPG thumbnails of reports and magazines to share on LinkedIn or Twitter.',
-      },
-      {
-        title: 'Presentations & Marketing Collateral',
-        description: 'Insert specific PDF diagrams or customer quotes into Keynote or Google Slides.',
-      },
-      {
-        title: 'Digital Signage & Menus',
-        description: 'Display restaurant menus or event brochures on digital TV displays requiring image formats.',
+        heading: 'Only one page, or only the photos?',
+        paragraphs: [
+          'The tool exports all pages. To get just one, extract that page from the PDF first and convert the small file.',
+          'To get the original photos out of a PDF, without the text around them, use Extract Images. It saves them at the size they have inside the file, which is often larger than a page picture.',
+        ],
+        links: [
+          { label: 'Extract one page first', href: '/tools/extract-pages' },
+          { label: 'Extract the images in a PDF', href: '/tools/extract-images' },
+          { label: 'Guide: convert PDF to JPG', href: '/blog/how-to-convert-pdf-to-jpg' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'What image quality and DPI is generated?',
-        answer: 'Pages are rendered at high-resolution 1.5x to 2x viewport scale, producing sharp, readable JPG images.',
-      },
-      {
-        question: 'Can I download all pages in a single ZIP file?',
-        answer: 'Yes. Multi-page documents automatically package all extracted JPGs into a downloadable ZIP archive.',
-      },
-      {
-        question: 'Are my document images uploaded to a cloud server?',
-        answer: 'No. Image rasterization happens locally on your HTML5 canvas; files never leave your computer.',
-      },
+      { question: 'What resolution are the JPG files?', answer: '144 DPI, twice the size of the page in points. That is sharp on screens. For large prints, keep the PDF.' },
+      { question: 'Can I choose which pages to convert?', answer: 'Not here. Use Extract Pages first to make a PDF with only the pages you want.' },
+      { question: 'Why do I get a ZIP file?', answer: 'Browsers handle one download better than many. The ZIP holds one JPG per page and opens with a double click on Windows and Mac, or in the Files app on phones.' },
+      { question: 'Should I use JPG or PNG?', answer: 'JPG makes smaller files and suits photos and sharing. PNG keeps edges cleaner, so it suits drawings and small text.' },
+      { question: 'Can I convert a PDF with a password?', answer: 'Remove the password first with Unlock PDF. You need to know it.' },
+      { question: 'Is my PDF uploaded?', answer: 'No. The pages are drawn and saved in your browser.' },
     ],
-    relatedToolSlugs: ['pdf-to-png', 'jpg-to-pdf', 'extract-images', 'extract-pages'],
-    relatedBlogSlug: 'how-to-split-pdf-pages',
+    relatedToolSlugs: ['pdf-to-png', 'extract-pages', 'extract-images', 'jpg-to-pdf'],
+    relatedBlogSlug: 'how-to-convert-pdf-to-jpg',
   },
 
   'pdf-to-png': {
+    introHeading: 'Save PDF pages as PNG images',
     introParagraph:
-      'Convert PDF document pages into crisp, lossless PNG graphics with pixel-perfect typography and vector rendering. Ideal for diagrams, technical schematics, and archival artwork where compression artifacting must be avoided.',
+      'Turn each page of a PDF into a PNG picture. PNG does not blur edges the way JPG can, so it suits diagrams, plans, tables and pages with small text. Every page is saved at 144 DPI on a white background, and all images come in one ZIP file. The work happens in your browser and nothing is uploaded.',
+    howToHeading: 'How to convert PDF to PNG',
     howToSteps: [
-      {
-        title: 'Upload PDF Document',
-        description: 'Select the file you want to export as lossless PNG images.',
-      },
-      {
-        title: 'Select Rendering Fidelity',
-        description: 'The engine parses vector paths and renders crisp pixel matrices.',
-      },
-      {
-        title: 'Download Lossless PNGs',
-        description: 'Save individual PNG images or download all pages in a single ZIP archive.',
-      },
+      { title: 'Open your PDF', description: 'Click "Select PDF File" or drag the document onto the page.' },
+      { title: 'Export the pages', description: 'Click "Export as PNG". Each page is drawn one by one.' },
+      { title: 'Download the ZIP', description: 'Save the ZIP and open it to find one numbered PNG for each page.' },
     ],
     useCases: [
+      { title: 'Diagrams and plans', description: 'Keep thin lines and labels clean when you place a drawing in a document.' },
+      { title: 'Help pages and manuals', description: 'Show a page of a manual on a website without asking people to open a PDF.' },
+      { title: 'Marking up a page', description: 'Open the picture in any image editor to draw arrows or notes on it.' },
+    ],
+    sections: [
       {
-        title: 'Technical Schematics & Blueprints',
-        description: 'Export architectural plans where fine vector lines must remain razor-sharp without blur.',
-      },
-      {
-        title: 'Product Mockups & UI Wireframes',
-        description: 'Extract app wireframes from design specifications into image editors for client review.',
-      },
-      {
-        title: 'High-Fidelity Print Proofs',
-        description: 'Verify typography kerning and graphic alignment prior to offset printing.',
+        heading: 'Keep the files small',
+        paragraphs: [
+          'A PNG of a page with photos can be several times larger than the same page as JPG. If size matters more than perfect edges, export as JPG.',
+          'For a website, you can turn the PNG into WebP, which usually takes less space at a similar quality.',
+        ],
+        links: [
+          { label: 'PDF to JPG', href: '/tools/pdf-to-jpg' },
+          { label: 'PNG to WebP', href: '/tools/png-to-webp' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'What is the advantage of PNG over JPG?',
-        answer: 'PNG uses lossless compression, preventing compression artifacts around text borders and sharp edges.',
-      },
-      {
-        question: 'Does PDF to PNG preserve transparent layers?',
-        answer: 'Yes. Where PDF pages specify transparent backgrounds, PNG output retains transparency.',
-      },
-      {
-        question: 'Is there a limit on how many pages can be exported?',
-        answer: 'You can export hundreds of pages; large batches are automatically packaged into a convenient ZIP.',
-      },
+      { question: 'Is PNG better than JPG?', answer: 'For text, lines and flat colours, yes. For photos, JPG looks nearly the same and is much smaller.' },
+      { question: 'Is the background transparent?', answer: 'No. Pages are saved on a white background, as you see them in a PDF reader.' },
+      { question: 'What size are the images?', answer: 'About 1190 by 1680 pixels for an A4 page, which is 144 DPI.' },
+      { question: 'Can I export only one page?', answer: 'Make a PDF with just that page in Extract Pages, then convert it here.' },
+      { question: 'Is there a page limit?', answer: 'We do not set one, but PNG files are large. Split long documents if your browser runs out of memory.' },
+      { question: 'Is my PDF uploaded?', answer: 'No. The pages are converted in your browser.' },
     ],
-    relatedToolSlugs: ['pdf-to-jpg', 'png-to-pdf', 'extract-images', 'crop-pdf'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedToolSlugs: ['pdf-to-jpg', 'extract-images', 'png-to-pdf', 'extract-pages'],
+    relatedBlogSlug: 'how-to-convert-pdf-to-jpg',
   },
 
   'pdf-to-word': {
+    introHeading: 'Get the text of a PDF into Word',
     introParagraph:
-      'Extract editable text, headings, and paragraph blocks from PDF documents into editable Word (.doc / .docx) files. Reclaim uneditable contracts, research papers, and legacy memos for quick revision without manual retyping.',
+      'This tool copies the text of a PDF into a Word document (.docx) that you can edit in Word, Google Docs or LibreOffice. It takes the words only: pictures, tables, columns, fonts and line breaks are not kept. That makes it a good fit when you want to reuse or rewrite text, and a poor fit when the new file has to look like the PDF. The file is converted in your browser and is never uploaded.',
+    howToHeading: 'How to convert PDF to Word',
     howToSteps: [
-      {
-        title: 'Select PDF File',
-        description: 'Choose the document you need to convert into an editable Word document.',
-      },
-      {
-        title: 'Extract Content & Layout',
-        description: 'The parser extracts text streams, headings, and paragraph boundaries.',
-      },
-      {
-        title: 'Download Editable Word File',
-        description: 'Download your .doc file and open it in Word, Google Docs, or LibreOffice.',
-      },
+      { title: 'Open your PDF', description: 'Click "Select PDF File" or drag the document onto the page. The tool shows how many pages it found.' },
+      { title: 'Convert it', description: 'Click "Convert to Word (.docx)". A short preview shows the text that was found, so you can see at once if the PDF is a scan.' },
+      { title: 'Download and tidy up', description: 'Open the .docx file. Each page starts with a line such as "--- Page 1 ---", followed by the text of that page as one block.' },
     ],
     useCases: [
+      { title: 'Rewriting an old text', description: 'The original Word file is lost and only the PDF is left. Get the words back without typing them again.' },
+      { title: 'Quoting from a report', description: 'Pull the text of a long document into your own draft, then copy the parts you need.' },
+      { title: 'Translating or checking text', description: 'Bring the text into Word or Google Docs to use spelling, translation and word count.' },
+    ],
+    sections: [
       {
-        title: 'Revising Expired Contracts',
-        description: 'Quickly modify terms in old contract PDFs when the original Word source file has been lost.',
-      },
-      {
-        title: 'Updating Old Resumes & CVs',
-        description: 'Extract formatted text from your previous resume PDF to update job history.',
-      },
-      {
-        title: 'Quoting Long Research Reports',
-        description: 'Extract multi-page excerpts into your working essay or proposal draft.',
+        heading: 'When you need to keep the layout',
+        paragraphs: [
+          'If you have Microsoft Word on a computer, open the PDF in Word itself. Word makes an editable copy and tries to match the original layout. It works best on documents that are mostly text.',
+          'If you only need to fix or add a few words, you may not need Word at all. You can write on the PDF, fill in its form fields or sign it as it is.',
+        ],
+        links: [
+          { label: 'Guide: convert PDF to Word', href: '/blog/how-to-convert-pdf-to-word' },
+          { label: 'Add text to a PDF', href: '/tools/add-text-pdf' },
+          { label: 'Get tables into Excel', href: '/tools/pdf-to-excel' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Can I edit the downloaded file in Microsoft Word and Google Docs?',
-        answer: 'Yes. The output file opens seamlessly in Microsoft Word, Google Docs, Apple Pages, and LibreOffice.',
-      },
-      {
-        question: 'How are paragraph breaks and headings preserved?',
-        answer: 'The extractor reconstructs semantic line breaks and structural spacing between document paragraphs.',
-      },
-      {
-        question: 'What if my PDF is a photo of paper?',
-        answer: 'For scanned documents containing image-only text, use our OCR Scanned PDF tool to transcribe characters first.',
-      },
+      { question: 'Will the Word file look like my PDF?', answer: 'No. Only the text is copied. Pictures, tables, columns, fonts and paragraph breaks are not kept, so plan to format the document again.' },
+      { question: 'Can I convert a scanned PDF to Word?', answer: 'Not directly, because a scan is a picture with no text in it. Run OCR PDF first, then convert the searchable PDF it gives you. OCR works on English text.' },
+      { question: 'Can I edit the result in Google Docs?', answer: 'Yes. The .docx file opens in Google Docs, Microsoft Word, LibreOffice and Apple Pages.' },
+      { question: 'Is my PDF uploaded?', answer: 'No. The text is read and the Word file is made in your browser, on your own device.' },
+      { question: 'What happens with a password-protected PDF?', answer: 'It cannot be opened here. If you know the password, remove it with Unlock PDF and convert the unlocked copy.' },
+      { question: 'Does it make a .doc or a .docx file?', answer: 'A .docx file, the format Word has used since 2007.' },
     ],
-    relatedToolSlugs: ['word-to-pdf', 'extract-text', 'ocr-pdf', 'pdf-to-excel'],
-    relatedBlogSlug: 'how-to-make-scanned-pdf-searchable',
+    relatedToolSlugs: ['ocr-pdf', 'extract-text', 'word-to-pdf', 'pdf-to-excel'],
+    relatedBlogSlug: 'how-to-convert-pdf-to-word',
   },
 
   'pdf-to-excel': {
+    introHeading: 'Get a PDF table into a spreadsheet',
     introParagraph:
-      'Get tables out of a PDF and into a spreadsheet. The tool reads where each piece of text sits on the page, rebuilds rows and columns, and saves a CSV file that opens in Excel, Google Sheets and Numbers.',
+      'Copying a table out of a PDF usually ends with everything in one column. This tool looks at where each piece of text sits on the page, rebuilds the rows and columns, and saves an Excel (.xlsx) or CSV file. It works on PDFs with real text, such as statements and reports made on a computer. Your file is read in your browser and is never uploaded.',
+    howToHeading: 'How to convert PDF to Excel',
     howToSteps: [
-      {
-        title: 'Add your PDF',
-        description: 'Choose a statement, invoice or report with tables.',
-      },
-      {
-        title: 'Convert',
-        description: 'Rows and columns are rebuilt from the position of the text on each page.',
-      },
-      {
-        title: 'Open in Excel',
-        description: 'Download the CSV and open it in Excel, Google Sheets or Numbers.',
-      },
+      { title: 'Open your PDF', description: 'Click "Select PDF File" and choose a document with tables.' },
+      { title: 'Choose Excel or CSV', description: 'Pick .xlsx for Excel and Google Sheets, or .csv to import the data into another program. Then click convert.' },
+      { title: 'Check the columns', description: 'Look at the preview, download the file and compare a few rows and the totals with the PDF.' },
     ],
     useCases: [
+      { title: 'Bank statements', description: 'Get dates, descriptions and amounts into a sheet where you can sort and add them up.' },
+      { title: 'Invoices and price lists', description: 'Reuse item lines and prices without typing them again.' },
+      { title: 'Published statistics', description: 'Bring tables from public reports into a spreadsheet for your own charts.' },
+    ],
+    sections: [
       {
-        title: 'Bank Statement Reconciliation',
-        description: 'Convert PDF bank statements into CSV format to import into QuickBooks, Xero, or Excel.',
-      },
-      {
-        title: 'Auditing Vendor Invoices',
-        description: 'Extract line items, quantities, and totals from vendor billings for accounting verification.',
-      },
-      {
-        title: 'Government Census & Economic Data',
-        description: 'Extract statistical tables published in PDF format into spreadsheets for quantitative research.',
+        heading: 'Get cleaner columns',
+        paragraphs: [
+          'Convert only the pages with tables. Letters and long paragraphs on other pages also end up in rows and get in the way.',
+          'Amounts with a currency sign or a thousands comma, such as 1,250.00, arrive as text. In Excel, use Find and Replace to remove the comma or sign, and the cells turn into numbers. In Google Sheets, change the number format of the column.',
+        ],
+        links: [
+          { label: 'Extract the table pages', href: '/tools/extract-pages' },
+          { label: 'Run OCR on a scan first', href: '/tools/ocr-pdf' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Why CSV and not .xlsx?',
-        answer: 'CSV opens directly in Excel, Google Sheets and Numbers and imports into accounting tools. Save it as .xlsx from Excel if you need to.',
-      },
-      {
-        question: 'Does it work on scanned PDFs?',
-        answer: 'Scans have no text to read. Run OCR PDF first, then convert the searchable result.',
-      },
-      {
-        question: 'How accurate are the columns?',
-        answer: 'Clearly spaced tables convert well. Tables with merged cells or text that wraps inside a cell may need a quick tidy-up.',
-      },
+      { question: 'Does it work on scanned PDFs?', answer: 'Not directly, because a scan is a picture. Run OCR PDF first and convert the searchable copy. Check the numbers with extra care.' },
+      { question: 'Do I get one sheet per page?', answer: 'No. All pages go into one sheet, with a line such as "Page 2" before the rows of each page.' },
+      { question: 'How accurate are the columns?', answer: 'Tables with clear gaps between columns convert well. Empty cells can move the values after them to the left, and merged cells or wrapped text may need fixing by hand.' },
+      { question: 'Are colours, borders and formulas kept?', answer: 'No. You get the values only. A PDF does not contain the formulas of the original sheet.' },
+      { question: 'Will long account numbers stay correct?', answer: 'Numbers that start with zero or have more than 15 digits are saved as text in the Excel file, so no digits are lost. A CSV file has no such marking, and Excel may shorten them when it opens one.' },
+      { question: 'Is my bank statement uploaded?', answer: 'No. The PDF is read and converted on your own device.' },
     ],
-    relatedToolSlugs: ['excel-to-pdf', 'pdf-to-word', 'extract-text', 'split-pdf'],
-    relatedBlogSlug: 'how-to-organize-and-merge-pdf-files-efficiently',
+    relatedToolSlugs: ['ocr-pdf', 'extract-pages', 'excel-to-pdf', 'pdf-to-word'],
+    relatedBlogSlug: 'how-to-make-scanned-pdf-searchable',
   },
 
   'pdf-to-powerpoint': {
@@ -1540,51 +1442,43 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   },
 
   'crop-pdf': {
+    introHeading: 'Trim the margins of a PDF',
     introParagraph:
-      'Trim unwanted white margins, crop out printer bleed marks, or resize page viewports across single pages or entire documents. Create clean, framed documents optimized for tablet reading and printing.',
+      'Cut wide white margins or dark scanner edges from a PDF, so the text appears larger on phones, tablets and e-readers. One slider trims the same amount from all four sides of every page. The file is cropped in your browser and is never uploaded.',
+    howToHeading: 'How to crop a PDF',
     howToSteps: [
-      {
-        title: 'Upload PDF Document',
-        description: 'Open the document containing excessive margins or scanner borders.',
-      },
-      {
-        title: 'Adjust Margin Crop Box',
-        description: 'Configure the crop margin slider to trim top, bottom, and side white space.',
-      },
-      {
-        title: 'Save Cropped Document',
-        description: 'Download your trimmed, professionally framed PDF file.',
-      },
+      { title: 'Open your PDF', description: 'Click "Select PDF File" and choose the document.' },
+      { title: 'Set the trim', description: 'Move the slider between 10 and 100 points. 72 points are one inch, and 28 points are about one centimetre.' },
+      { title: 'Crop and check', description: 'Click "Crop PDF Margins", download the file and make sure no text was cut off.' },
     ],
     useCases: [
+      { title: 'Reading on a small screen', description: 'Less white space means larger text on a phone or e-reader.' },
+      { title: 'Dark edges in scans', description: 'Trim the shadow around a scanned page.' },
+      { title: 'Printer marks', description: 'Hide the crop marks around a print-ready file for a clean preview.' },
+    ],
+    sections: [
       {
-        title: 'Trimming Scanner Borders & Dark Edges',
-        description: 'Remove dirty scanner margins and dark crop artifacts from scanned book pages.',
-      },
-      {
-        title: 'Optimizing PDFs for E-Readers & Tablets',
-        description: 'Crop wide textbook margins so reading text fills small e-ink tablet displays.',
-      },
-      {
-        title: 'Preparing Printing Proofs',
-        description: 'Remove external registration marks and printer color bars before final publication.',
+        heading: 'Cropping hides, it does not delete',
+        paragraphs: [
+          'The trimmed part is no longer shown, but it is still inside the file, and someone with a PDF editor can bring it back. Never crop a page to hide private details. Redact them instead.',
+          'For the same reason, cropping does not make the file much smaller. Use Compress PDF for that.',
+        ],
+        links: [
+          { label: 'Redact private details', href: '/tools/redact-pdf' },
+          { label: 'Compress the PDF', href: '/tools/compress-pdf' },
+          { label: 'Change the page size', href: '/tools/resize-pdf-pages' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Does cropping delete the underlying vector content?',
-        answer: 'Cropping adjusts the official PDF CropBox coordinate boundary, instructing readers to display only the desired viewport.',
-      },
-      {
-        question: 'Can I crop all pages uniformly?',
-        answer: 'Yes. The margin trim is applied consistently across all pages in your document.',
-      },
-      {
-        question: 'How do points correspond to inches or millimeters?',
-        answer: 'PDF coordinates measure 72 points per inch (approximately 2.83 points per millimeter).',
-      },
+      { question: 'Can I crop only one page?', answer: 'The trim applies to every page. To crop one page, extract it, crop it and merge it back.' },
+      { question: 'Can I crop each side by a different amount?', answer: 'No. The same amount is taken from the top, bottom, left and right.' },
+      { question: 'Can I undo it?', answer: 'Keep your original file, which is not changed. Start again from it if you trimmed too much.' },
+      { question: 'Does cropping reduce the quality?', answer: 'No. Text and images are not changed.' },
+      { question: 'How much should I trim?', answer: 'Start with 36 points, half an inch. Many documents have margins of about one inch, or 72 points.' },
+      { question: 'Is my file uploaded?', answer: 'No. It is cropped on your own device.' },
     ],
-    relatedToolSlugs: ['rotate-pdf', 'organize-pdf', 'compress-pdf', 'flatten-pdf'],
+    relatedToolSlugs: ['resize-pdf-pages', 'redact-pdf', 'rotate-pdf', 'compress-pdf'],
     relatedBlogSlug: 'how-to-organize-and-merge-pdf-files-efficiently',
   },
 
@@ -1639,149 +1533,123 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
 
   // 6. PDF SECURITY
   'protect-pdf': {
+    introHeading: 'Lock a PDF with a password',
     introParagraph:
-      'Encrypt sensitive PDF documents with robust user passwords and AES encryption. Safeguard employee payroll sheets, trade secrets, and legal agreements from unauthorized viewing or distribution.',
+      'Add a password to a PDF so that only people who know it can open the file. The document is encrypted with AES-256, a standard that current PDF readers support. The encryption runs in your browser, so neither the file nor the password is sent to us. That also means we cannot recover a password you forget.',
+    howToHeading: 'How to password protect a PDF',
     howToSteps: [
-      {
-        title: 'Select PDF to Secure',
-        description: 'Choose the confidential document you need to password-protect.',
-      },
-      {
-        title: 'Enter Strong Password',
-        description: 'Input your secret encryption passphrase.',
-      },
-      {
-        title: 'Download Encrypted File',
-        description: 'Download your protected PDF, which will now require the password to open.',
-      },
+      { title: 'Open your PDF', description: 'Click "Select PDF File" and choose the document you want to lock.' },
+      { title: 'Type a strong password', description: 'Use at least 12 characters. Check your typing, because the password is hidden and you enter it once.' },
+      { title: 'Protect and test', description: 'Click "Encrypt & Protect PDF", download the file and open it once with the password before you send it.' },
     ],
     useCases: [
+      { title: 'Payslips and tax papers', description: 'Email a document with personal details so that a wrong recipient cannot read it.' },
+      { title: 'Contracts and offers', description: 'Share a draft with one person and keep it closed to everyone else.' },
+      { title: 'Copies of ID documents', description: 'Lock a passport or ID scan before you store it in a cloud folder.' },
+    ],
+    sections: [
       {
-        title: 'Protecting Employee Salary Slips',
-        description: 'Encrypt monthly payroll statements sent to employees over open email networks.',
-      },
-      {
-        title: 'Securing Sensitive Corporate NDAs & IP',
-        description: 'Lock trade secrets and patent applications before distributing them to prospective partners.',
-      },
-      {
-        title: 'Confidential Medical Records',
-        description: 'Comply with healthcare privacy mandates by password-locking patient diagnostic reports.',
+        heading: 'What a password does and does not do',
+        paragraphs: [
+          'A password controls who can open the file. Someone who has it can read, print and copy everything, and could share the file with others. If a part must stay secret from the reader, redact it instead.',
+          'Send the password another way than the file, for example by phone or text message when the PDF goes by email. Add signatures before you lock the document, because a protected PDF has to be unlocked before it can be signed here.',
+        ],
+        links: [
+          { label: 'Guide: password protect a PDF', href: '/blog/how-to-password-protect-a-pdf' },
+          { label: 'Redact private details', href: '/tools/redact-pdf' },
+          { label: 'Sign the PDF first', href: '/tools/sign-pdf' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Which encryption standard is used?',
-        answer: 'PDFKitFree applies industry-standard PDF document security encryption compatible with Adobe Acrobat and modern viewers.',
-      },
-      {
-        question: 'Can PDFKitFree recover my password if I forget it?',
-        answer: 'No. Because encryption occurs client-side with zero-knowledge architecture, we never receive or store your password. Keep a secure copy.',
-      },
-      {
-        question: 'Are my passwords transmitted across the internet?',
-        answer: 'Never. The cryptography keys are derived locally in your browser memory; zero bytes leave your device.',
-      },
+      { question: 'Which encryption does it use?', answer: 'AES with a 256-bit key. Current versions of Adobe Acrobat Reader, Chrome, Edge and Apple Preview can open such files. Very old readers may not.' },
+      { question: 'What if I forget the password?', answer: 'We cannot recover it, because it never reaches us. Keep the original file without a password in a safe place.' },
+      { question: 'Can I block printing or copying only?', answer: 'No. This tool sets a password to open the file. There are no separate settings for printing or copying.' },
+      { question: 'Is my file uploaded?', answer: 'No. The PDF is encrypted in your browser, on your own device.' },
+      { question: 'How do I remove the password later?', answer: 'Open the file in Unlock PDF, enter the password and save an unlocked copy.' },
+      { question: 'Can I protect a PDF that has a digital signature?', answer: 'Do not do this. Encrypting saves the file again, and a certificate-based signature will then no longer be valid.' },
     ],
-    relatedToolSlugs: ['unlock-pdf', 'redact-pdf', 'validate-signature', 'nda-esign'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedToolSlugs: ['unlock-pdf', 'redact-pdf', 'sign-pdf', 'edit-pdf-metadata'],
+    relatedBlogSlug: 'how-to-password-protect-a-pdf',
   },
 
   'unlock-pdf': {
+    introHeading: 'Remove a password you know from a PDF',
     introParagraph:
-      'Remove password restrictions and owner security permissions from PDF documents you own or are authorized to edit. Enable hassle-free printing, copying, and text editing without entering the password every time.',
+      'Tired of typing the same password each time you open a statement or payslip? Enter it once here and save a copy that opens without it. If a PDF opens normally but blocks printing or copying, leave the password empty and try. This tool does not guess or crack passwords. Your file and password stay in your browser and are never sent to us.',
+    howToHeading: 'How to unlock a PDF',
     howToSteps: [
-      {
-        title: 'Upload Locked PDF',
-        description: 'Select the password-protected document you are authorized to decrypt.',
-      },
-      {
-        title: 'Enter Authorized Password',
-        description: 'Provide the valid document passphrase to unlock the cryptographic container.',
-      },
-      {
-        title: 'Save Unlocked Document',
-        description: 'Download an unencrypted, open PDF file for seamless viewing and archiving.',
-      },
+      { title: 'Open the PDF', description: 'Click "Select PDF File" and choose the protected document.' },
+      { title: 'Enter the password', description: 'Type the password you use to open the file. Leave the box empty if the PDF opens without one but is restricted.' },
+      { title: 'Unlock and download', description: 'Click "Unlock PDF" and save the new copy. Your original file keeps its password.' },
     ],
     useCases: [
+      { title: 'Bank statements and payslips', description: 'Save copies without a password in your own records, so you can still open them years later.' },
+      { title: 'Before you edit or merge', description: 'Most PDF tools cannot work with a protected file. Unlock it first, then merge, sign or compress it.' },
+      { title: 'Files with a shared password', description: 'Remove the password when a document no longer needs one.' },
+    ],
+    sections: [
       {
-        title: 'Archiving Monthly Bank Statements',
-        description: 'Remove annoying password prompts from personal bank statements before consolidating them into tax folders.',
-      },
-      {
-        title: 'Automating Invoicing Workflows',
-        description: 'Unlock utility bills so accounting automation tools can parse line items without manual password entry.',
-      },
-      {
-        title: 'Enabling Text Copying & Translation',
-        description: 'Strip copy-protection restrictions to translate or quote foreign language research papers.',
+        heading: 'If the tool cannot open your file',
+        paragraphs: [
+          'Some PDFs use an encryption type this tool does not support, such as 128-bit AES. You then see a message and no file is made. If you know the password, open the PDF in Chrome or Edge, choose Print and save it as a PDF. The new file has no password, though links and form fields may be lost.',
+          'If you forgot the password, ask the person or company that sent the file. Banks often explain the password in the email, for example a part of your date of birth.',
+        ],
+        links: [
+          { label: 'Guide: remove a PDF password', href: '/blog/how-to-remove-password-from-pdf' },
+          { label: 'Set a new password', href: '/tools/protect-pdf' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'Can I unlock a PDF without knowing the password?',
-        answer: 'No. To prevent unauthorized access and adhere to Google publisher standards, you must enter the correct authorization password to decrypt the file.',
-      },
-      {
-        question: 'Does unlocking degrade document formatting?',
-        answer: 'Not at all. The underlying text, vector graphics, and page layouts are preserved with 100% fidelity.',
-      },
-      {
-        question: 'Is my password sent to your servers?',
-        answer: 'No. Decryption takes place locally inside your browser session using client-side JavaScript runtimes.',
-      },
+      { question: 'Can I unlock a PDF without the password?', answer: 'Not if it needs a password to open. If it opens normally and only printing, copying or editing is blocked, try it with the password box empty.' },
+      { question: 'Is it legal to unlock a PDF?', answer: 'Removing the password from your own documents is normally fine. Only unlock files that you own or have permission to change.' },
+      { question: 'Is my password sent to you?', answer: 'No. The file is unlocked in your browser. Neither the password nor the PDF is uploaded.' },
+      { question: 'Does unlocking change the document?', answer: 'The pages stay the same. Only the protection is removed.' },
+      { question: 'Why does it say the password is wrong?', answer: 'Check capital letters, spaces and the keyboard language. The same message appears when the file uses an encryption type the tool does not support.' },
+      { question: 'Does it work on a phone?', answer: 'Yes, in the browser of an iPhone or Android phone. There is no app to install.' },
     ],
-    relatedToolSlugs: ['protect-pdf', 'validate-signature', 'flatten-pdf', 'compress-pdf'],
-    relatedBlogSlug: 'why-client-side-pdf-tools-are-safer',
+    relatedToolSlugs: ['protect-pdf', 'merge-pdf', 'compress-pdf', 'sign-pdf'],
+    relatedBlogSlug: 'how-to-remove-password-from-pdf',
   },
 
   'redact-pdf': {
+    introHeading: 'Black out text so it is really gone',
     introParagraph:
-      'Permanently black out and redact sensitive personal identifiable information (PII), Social Security Numbers, banking details, and trade secrets with true vector sanitization. Underlying text is completely removed, not just hidden.',
+      'Remove names, account numbers and other private details from a PDF before you share it. Search for words or draw boxes over them. Each page is then saved as a new picture with the black boxes in it, so there is no hidden text left to copy. The file is redacted in your browser and is never uploaded.',
+    howToHeading: 'How to redact a PDF',
     howToSteps: [
-      {
-        title: 'Open Document in Redactor',
-        description: 'Upload the document containing sensitive or confidential information.',
-      },
-      {
-        title: 'Mark Sensitive Regions',
-        description: 'Highlight confidential numbers, names, or draw redaction boxes across target areas.',
-      },
-      {
-        title: 'Apply Permanent Sanitization',
-        description: 'Download your sanitized PDF with sensitive vector data permanently purged.',
-      },
+      { title: 'Open your PDF', description: 'Choose a file up to 100 MB. The first page appears on the screen.' },
+      { title: 'Mark what must go', description: 'Type words or phrases and click "Find matches", or drag a box over any area with the mouse or your finger.' },
+      { title: 'Apply and check', description: 'Click "Apply", wait for the check for leftover text, download the file and look at every page.' },
     ],
     useCases: [
+      { title: 'Bank statements', description: 'Hide account numbers and other payments when someone needs proof of one transaction.' },
+      { title: 'Contracts and court papers', description: 'Take out addresses, names and prices before a document goes to other people.' },
+      { title: 'Customer and staff records', description: 'Share an example without giving away who it is about.' },
+    ],
+    sections: [
       {
-        title: 'Court & Legal Case Filings',
-        description: 'Sanitize minor names, bank account numbers, and home addresses before submitting public court records.',
-      },
-      {
-        title: 'FOIA & Public Record Requests',
-        description: 'Redact classified intelligence, proprietary trade figures, and private employee identities from public records.',
-      },
-      {
-        title: 'Customer Receipt Protection',
-        description: 'Black out customer credit card digits and phone numbers before publishing case studies.',
+        heading: 'Check these before you share',
+        paragraphs: [
+          'The search finds exact text only. A name that is written another way, split over two lines or part of a picture is not found, so go through each page and draw boxes by hand where needed. In a scan, always use boxes.',
+          'The file name can also give something away. Rename the document if it contains a name or number.',
+        ],
+        links: [
+          { label: 'Guide: redact a PDF properly', href: '/blog/how-to-redact-a-pdf-properly' },
+          { label: 'Make the result searchable again', href: '/tools/ocr-pdf' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'How does true redaction differ from black highlighting?',
-        answer: 'Black highlighting merely places a colored bar over text that can still be copied or searched. True redaction permanently purges the underlying character codes from the PDF stream.',
-      },
-      {
-        question: 'Can redacted content be retrieved by someone inspecting the PDF code?',
-        answer: 'No. The text and pixel streams inside the redacted bounding box are permanently eliminated and replaced with solid pixels.',
-      },
-      {
-        question: 'Is redaction performed in the cloud?',
-        answer: 'No. All sanitization takes place on your local computer; confidential data never leaves your device.',
-      },
+      { question: 'Can someone remove the black boxes?', answer: 'No. The boxes are part of the page picture and the content under them is not in the new file.' },
+      { question: 'Why can I no longer select text?', answer: 'Every page is saved as a picture, which makes sure nothing hidden remains. Run OCR PDF on the redacted file if you need searchable English text.' },
+      { question: 'Does the quality change?', answer: 'Pages are saved at 144 DPI. That is easy to read on screen and prints well, though very small text gets a little softer.' },
+      { question: 'Is drawing a black shape in another app enough?', answer: 'Often not. Many apps put the shape on top and leave the text under it, where it can still be copied.' },
+      { question: 'Is my document uploaded?', answer: 'No. Searching and redacting both happen in your browser.' },
+      { question: 'Can I undo a redaction?', answer: 'Before you apply it, yes: remove the box. Afterwards the new file cannot be changed back, so keep your original.' },
     ],
-    relatedToolSlugs: ['protect-pdf', 'flatten-pdf', 'validate-signature', 'extract-text'],
+    relatedToolSlugs: ['protect-pdf', 'ocr-pdf', 'edit-pdf-metadata', 'extract-pages'],
     relatedBlogSlug: 'how-to-redact-a-pdf-properly',
   },
 
@@ -2045,100 +1913,84 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   },
 
   'fill-pdf-form': {
+    introHeading: 'Fill in a PDF form without printing it',
     introParagraph:
-      'Fill out interactive PDF form fields, text inputs, radio buttons, and checkboxes directly in your web browser. Type your responses and export a completed, printable document without installing desktop software.',
+      'Open a fillable PDF form, type your answers, tick boxes, choose from lists and save the completed form. The tool finds the fields in the file and shows them as a simple list, which is easy to use on a phone. What you type stays in your browser and is never uploaded.',
+    howToHeading: 'How to fill out a PDF form',
     howToSteps: [
-      {
-        title: 'Upload Interactive PDF Form',
-        description: 'Select your application form, tax document, or questionnaire.',
-      },
-      {
-        title: 'Fill Fields & Check Boxes',
-        description: 'Type information into recognized form inputs and select appropriate checkboxes.',
-      },
-      {
-        title: 'Save Completed Form',
-        description: 'Download your filled PDF with all responses preserved and ready for submission.',
-      },
+      { title: 'Open the form', description: 'Click "Select PDF File". The tool lists every field it finds, with the name the author of the form gave it.' },
+      { title: 'Type your answers', description: 'Fill in the text, tick the boxes and pick from the lists. Keep the form open in another tab to see where each field belongs.' },
+      { title: 'Save and check', description: 'Click "Save & Export Form", download it and look at each page before you send it.' },
     ],
     useCases: [
+      { title: 'Applications', description: 'Complete a school, visa or job form so that it is easy to read.' },
+      { title: 'New job paperwork', description: 'Fill in tax and bank details without sending them through an online service.' },
+      { title: 'Patient and insurance forms', description: 'Prepare the form at home and bring it or email it.' },
+    ],
+    sections: [
       {
-        title: 'Completing Visa & Passport Applications',
-        description: 'Fill out official government immigration forms cleanly without handwritten errors.',
-      },
-      {
-        title: 'Employee Onboarding Forms (W-9 / I-9)',
-        description: 'Complete new hire tax declarations and direct deposit forms securely in your browser.',
-      },
-      {
-        title: 'Medical History Questionnaires',
-        description: 'Fill patient intake paperwork privately prior to clinic appointments.',
+        heading: 'If no fields are found',
+        paragraphs: [
+          'Many forms are just a printed page saved as a PDF and have no fields to fill. Write on them with Add Text to PDF, or use Sign PDF for a signature, initials and a date.',
+          'Some official forms are made only for Adobe Acrobat Reader and may show a "please wait" page here. Fill those in with Acrobat Reader, which is free.',
+        ],
+        links: [
+          { label: 'Write on a PDF', href: '/tools/add-text-pdf' },
+          { label: 'Sign the form', href: '/tools/sign-pdf' },
+          { label: 'Lock the answers', href: '/tools/flatten-pdf' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'What types of form fields are supported?',
-        answer: 'Standard text inputs, multiline text boxes, radio buttons, dropdown menus, and checkboxes are supported.',
-      },
-      {
-        question: 'Can I lock or flatten form fields after filling?',
-        answer: 'Yes. You can use our Flatten PDF tool to make your completed entries permanent and non-editable.',
-      },
-      {
-        question: 'Is my sensitive form data kept private?',
-        answer: 'Yes. All data entered into form fields remains strictly in your device memory and is never logged on our servers.',
-      },
+      { question: 'Which fields can I fill in?', answer: 'Text boxes, tick boxes, drop-down lists and single-choice buttons. Signature fields are left as they are.' },
+      { question: 'Can I sign the form too?', answer: 'Yes. Save the filled form, then open it in Sign PDF and add your signature.' },
+      { question: 'Can the other person change my answers?', answer: 'Yes, the saved form can still be filled in. Use Flatten PDF to turn your answers into fixed text.' },
+      { question: 'Why do the field names look strange?', answer: 'They come from the person who made the form, and some use codes such as "Text12". Open the form beside this page to match them.' },
+      { question: 'Can I type in any language?', answer: 'Text in Latin letters works. Arabic, Hindi, Chinese, Russian and other scripts cannot be saved here.' },
+      { question: 'Is my personal data uploaded?', answer: 'No. The form is filled in and saved on your own device.' },
     ],
-    relatedToolSlugs: ['flatten-pdf', 'sign-pdf', 'add-text-pdf', 'nda-generator'],
+    relatedToolSlugs: ['sign-pdf', 'add-text-pdf', 'flatten-pdf', 'protect-pdf'],
     relatedBlogSlug: 'how-to-sign-pdf-on-phone',
   },
 
   'ocr-pdf': {
+    introHeading: 'Make a scanned PDF searchable',
     introParagraph:
-      'Run optical character recognition (OCR) on scanned documents, photocopies, and image-based PDFs to transform unselectable pictures into searchable, copyable, and indexable text directly in your browser.',
+      'A scan is a picture of a page, so you cannot search it or copy from it. OCR (text recognition) reads the letters and adds them behind the picture. The page looks the same, but you can now search, select and copy the text. This tool reads English and works on scanned PDFs and on JPG, PNG and WebP images. It runs in your browser and your file is never uploaded.',
+    howToHeading: 'How to OCR a PDF',
     howToSteps: [
-      {
-        title: 'Upload Scanned PDF',
-        description: 'Choose the photocopied document or image scan you need to transcribe.',
-      },
-      {
-        title: 'Execute In-Browser OCR',
-        description: 'The optical recognition engine analyzes pixel shapes to detect letters and words.',
-      },
-      {
-        title: 'Download Searchable Text',
-        description: 'Save your transcribed text file or copy recognized content directly to your clipboard.',
-      },
+      { title: 'Choose a scan or photo', description: 'Pick a PDF of up to 200 pages and 100 MB, or an image of up to 50 MB.' },
+      { title: 'Run OCR', description: 'Click "Run OCR". The first time, your browser loads about 7 MB. Keep the tab open while it reads the pages.' },
+      { title: 'Save the result', description: 'Download the searchable PDF or a text file, or copy the text straight away.' },
     ],
     useCases: [
+      { title: 'Finding things in old papers', description: 'Scan letters, contracts and receipts once, then find them later by searching for a word.' },
+      { title: 'Copying from a printed page', description: 'Get a paragraph from a book or handout into your notes without typing it.' },
+      { title: 'Preparing for Word or Excel', description: 'Give a scan real text first, then convert it with PDF to Word or PDF to Excel.' },
+    ],
+    sections: [
       {
-        title: 'Digitizing Paper Document Archives',
-        description: 'Turn filing cabinets full of scanned paper receipts and contracts into searchable digital assets.',
-      },
-      {
-        title: 'Copying Text from Scanned Books & Articles',
-        description: 'Transcribe historic book scans or printed academic papers into editable text for citation.',
-      },
-      {
-        title: 'Enabling Full-Text Search in Document Management Systems',
-        description: 'Make legacy PDF scans searchable so search engines and internal DMS databases can index them.',
+        heading: 'Get better results',
+        paragraphs: [
+          'Scan at 300 DPI and lay the paper straight. Dark shadows, folds and tilted pages cause most mistakes. If a page is sideways, rotate it before you run OCR.',
+          'Always compare names, dates and amounts with the scan. OCR can mix up characters that look alike, such as 0 and O, or 1 and l. Handwriting usually does not work.',
+        ],
+        links: [
+          { label: 'Rotate sideways pages', href: '/tools/rotate-pdf' },
+          { label: 'Convert the text to Word', href: '/tools/pdf-to-word' },
+          { label: 'Guide: make a scan searchable', href: '/blog/how-to-make-scanned-pdf-searchable' },
+        ],
       },
     ],
     faqs: [
-      {
-        question: 'How does client-side OCR work without cloud APIs?',
-        answer: 'Our OCR engine utilizes optimized WebAssembly vision algorithms running directly inside your browser tab to classify character shapes.',
-      },
-      {
-        question: 'What scan resolution provides the best OCR accuracy?',
-        answer: 'Scans captured at 300 DPI produce optimal character recognition accuracy with minimal noise.',
-      },
-      {
-        question: 'Are my scanned documents private during OCR?',
-        answer: 'Yes. Because processing runs in-browser, your scanned personal papers are never transmitted over the internet.',
-      },
+      { question: 'Which languages can it read?', answer: 'English. Other languages in Latin letters are read partly, with mistakes in accented letters. Arabic, Hindi, Chinese and other scripts are not supported.' },
+      { question: 'Does it change how my PDF looks?', answer: 'No. The pages keep their look. The recognised text is added as an invisible layer.' },
+      { question: 'What if some pages already have text?', answer: 'Those pages are left as they are, and only the scanned pages are read.' },
+      { question: 'How long does it take?', answer: 'It depends on your device and the number of pages. Computers are faster than phones. For a long document, extract the pages you need first.' },
+      { question: 'Is my scan uploaded?', answer: 'No. The text is recognised on your own device.' },
+      { question: 'Can I use a photo from my phone?', answer: 'Yes. Choose a JPG, PNG or WebP photo and you get a searchable PDF and a text file.' },
     ],
-    relatedToolSlugs: ['extract-text', 'pdf-to-word', 'repair-pdf', 'compress-pdf'],
+    relatedToolSlugs: ['extract-text', 'pdf-to-word', 'pdf-to-excel', 'rotate-pdf'],
     relatedBlogSlug: 'how-to-make-scanned-pdf-searchable',
   },
 
@@ -2478,25 +2330,44 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   },
 
   'image-to-pdf': {
+    introHeading: 'Put photos of any format into one PDF',
     introParagraph:
-      'PDFKitFree Image to PDF Scanner combines multiple photos, receipts, or scanned pages into one organized PDF with drag-free page reordering, A4/Letter/Legal/Auto sizing, orientation, and margin controls.',
+      'Join JPG, PNG, HEIC, WebP, GIF, BMP and AVIF images in a single PDF, one image per page. You can mix formats, so iPhone photos and screenshots fit in the same file. Put the pages in order, choose A4, US Letter, US Legal or a page that matches the image, and set the margin. Your images stay on your device.',
+    howToHeading: 'How to convert images to PDF',
     howToSteps: [
-      { title: 'Add One or More Images', description: 'Upload JPG, PNG, WebP, GIF, BMP, AVIF, or HEIC images.' },
-      { title: 'Reorder & Configure Layout', description: 'Use Move Up/Down buttons to order pages and choose Page Size, Orientation, and Margin.' },
-      { title: 'Create & Download PDF', description: 'Click "Create PDF" and download your combined document.' },
+      { title: 'Add your images', description: 'Click the box and choose images from your phone or computer, or drag them in.' },
+      { title: 'Set order and layout', description: 'Move images with the up and down arrows, then choose the page size, orientation and margin.' },
+      { title: 'Create and download', description: 'Click "Create PDF", then "Download PDF".' },
     ],
     useCases: [
-      { title: 'Multi-Page Phone Scans', description: 'Assemble photographed receipts, IDs, or handwritten notes into a single A4 or Letter PDF.' },
-      { title: 'Client Deliverables', description: 'Package design mockups or photo proofs with consistent margins and page sizes.' },
-      { title: 'Private Document Scanning', description: 'Build PDFs from sensitive documents locally without cloud upload.' },
+      { title: 'iPhone photos of documents', description: 'Turn HEIC photos straight into a PDF without converting them to JPG first.' },
+      { title: 'Receipts and handwritten notes', description: 'Collect loose papers in one file that is easy to send and print.' },
+      { title: 'Mixed images', description: 'Put photos, screenshots and drawings together in one document.' },
+    ],
+    sections: [
+      {
+        heading: 'A clean scan without a scanner',
+        paragraphs: [
+          'Photograph the paper from straight above, in daylight, and crop the photo to the edges of the page. This tool does not straighten photos or remove shadows, so a good photo makes the difference.',
+          'If you need to search the text later, run OCR on the finished PDF. If the file is too big for a form, compress it.',
+        ],
+        links: [
+          { label: 'Guide: photos to PDF on any phone', href: '/blog/how-to-convert-jpg-to-pdf' },
+          { label: 'Make the PDF searchable', href: '/tools/ocr-pdf' },
+          { label: 'Compress the PDF', href: '/tools/compress-pdf' },
+        ],
+      },
     ],
     faqs: [
-      { question: 'Can I reorder images before creating the PDF?', answer: 'Yes. Use the Up and Down buttons on each queued image to set the exact page sequence.' },
-      { question: 'What does Auto page size do?', answer: 'Auto sizes each PDF page to match the image dimensions plus your chosen margin.' },
-      { question: 'Are my photos uploaded?', answer: 'No. PDF assembly runs locally in your browser via pdf-lib.' },
+      { question: 'Which image formats can I use?', answer: 'JPG, PNG, HEIC, WebP, GIF, BMP and AVIF. From an animated GIF, only one still picture is used.' },
+      { question: 'Do the images lose quality?', answer: 'PNG files and most JPG files go into the PDF unchanged. Other formats are saved as high-quality JPG first, a change you will hardly see.' },
+      { question: 'What does the Auto page size do?', answer: 'Each page takes the size of its image, plus the margin you chose. Use A4 or US Letter if you plan to print.' },
+      { question: 'Can I change the order of the pages?', answer: 'Yes. Use the up and down arrows next to each image before you create the PDF.' },
+      { question: 'Can I put several images on one page?', answer: 'No. Each image gets its own page.' },
+      { question: 'Are my photos uploaded?', answer: 'No. The PDF is made in your browser, on your own device.' },
     ],
-    relatedToolSlugs: ['jpg-to-pdf', 'png-to-pdf', 'image-converter', 'resize-pdf-pages'],
-    relatedBlogSlug: 'how-to-compress-an-image-to-50kb',
+    relatedToolSlugs: ['jpg-to-pdf', 'png-to-pdf', 'ocr-pdf', 'compress-pdf'],
+    relatedBlogSlug: 'how-to-convert-jpg-to-pdf',
   },
 
   'video-trimmer': {

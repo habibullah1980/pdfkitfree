@@ -242,7 +242,7 @@ export function ConvertToPdfTool({ sourceType }: ConvertToPdfToolProps) {
         const zip = await JSZip.loadAsync(buffer);
         const slideFiles = Object.keys(zip.files)
           .filter((f) => f.startsWith('ppt/slides/slide') && f.endsWith('.xml'))
-          .sort();
+          .sort((a, b) => a.localeCompare(b, 'en', { numeric: true })); // slide2 before slide10
 
         const slides: string[][] = [];
         for (const sf of slideFiles) {

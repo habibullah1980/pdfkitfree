@@ -94,6 +94,10 @@ async function main() {
   for (const slug of [
     'extract-pages', 'compress-pdf', 'merge-pdf', 'sign-pdf', 'split-pdf', 'remove-pages',
     'extract-text', 'annotate-pdf', 'add-watermark', 'validate-signature',
+    'pdf-to-word', 'word-to-pdf', 'excel-to-pdf', 'powerpoint-to-pdf', 'jpg-to-pdf',
+    'png-to-pdf', 'pdf-to-jpg', 'pdf-to-png', 'pdf-to-excel', 'unlock-pdf',
+    'protect-pdf', 'redact-pdf', 'ocr-pdf', 'rotate-pdf', 'organize-pdf',
+    'add-page-numbers', 'crop-pdf', 'fill-pdf-form', 'image-to-pdf',
   ]) {
     const tool = TOOLS.find((t) => t.slug === slug)!;
     const seo = TOOL_SEO_DATA[slug];
@@ -108,6 +112,12 @@ async function main() {
       assert.notEqual(l.href, `/tools/${slug}`, `${slug} links to itself`);
     }
   }
+
+  /* Every guide can be reached from another guide, and no two pages compete with the same title */
+  const linkedGuides = new Set(BLOG_POSTS.flatMap((p) => p.relatedPostSlugs ?? []));
+  for (const post of BLOG_POSTS) assert.ok(linkedGuides.has(post.slug), `no other guide links to ${post.slug}`);
+  const titles = [...TOOLS.map((t) => t.metaTitle), ...BLOG_POSTS.map((p) => p.seoTitle ?? p.title)];
+  assert.equal(new Set(titles).size, titles.length, 'two pages share a title');
 
   /* Links inside guides resolve */
   for (const post of BLOG_POSTS) {
