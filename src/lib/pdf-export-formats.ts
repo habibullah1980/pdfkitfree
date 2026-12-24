@@ -14,11 +14,18 @@ export interface PositionedText {
   height: number;
 }
 
+/** One cell of a text row, with where it starts and ends on the page. */
+export interface TextCell {
+  text: string;
+  x0: number;
+  x1: number;
+}
+
 /**
  * Groups text runs into rows by their baseline and splits each row into cells where the
  * horizontal gap is wider than about two characters. Good for real tables and still readable for prose.
  */
-export function textItemsToRows(items: PositionedText[]): string[][] {
+export function groupTextRows(items: PositionedText[]): TextCell[][] {
   const runs = items.filter((i) => i.str.trim().length > 0).sort((a, b) => b.y - a.y || a.x - b.x);
   const rows: PositionedText[][] = [];
   for (const run of runs) {
@@ -29,24 +36,33 @@ export function textItemsToRows(items: PositionedText[]): string[][] {
   }
   return rows.map((row) => {
     row.sort((a, b) => a.x - b.x);
-    const cells: string[] = [];
+    const cells: TextCell[] = [];
     let current = '';
+    let start = 0;
     let lastEnd = -Infinity;
+    const push = () => {
+      if (current.trim()) cells.push({ text: current.trim(), x0: start, x1: lastEnd });
+      current = '';
+    };
     for (const run of row) {
       const charW = run.str.length ? run.width / run.str.length : run.height * 0.5;
       const gap = run.x - lastEnd;
       if (current && gap > Math.max(charW * 2.2, 8)) {
-        cells.push(current.trim());
-        current = '';
+        push();
       } else if (current && gap > charW * 0.15) {
         current += ' ';
       }
+      if (!current) start = run.x;
       current += run.str;
       lastEnd = run.x + run.width;
     }
-    if (current.trim()) cells.push(current.trim());
+    push();
     return cells;
   });
+}
+
+export function textItemsToRows(items: PositionedText[]): string[][] {
+  return groupTextRows(items).map((row) => row.map((c) => c.text));
 }
 
 export function rowsToCsv(rows: string[][]): string {
@@ -79,8 +95,42 @@ export function sanitizeWorksheetName(name: string): string {
   return cleaned || 'PDF Data';
 }
 
+export interface SheetData {
+  name: string;
+  rows: string[][];
+}
+
+/** Builds a native .xlsx workbook using lazy-loaded ExcelJS. `toCell` can turn text into a formatted number. */
+export async function sheetsToXlsxBuffer(
+  sheets: SheetData[],
+  toCell: (raw: string) => { value: number; format: string } | null = () => null
+): Promise<Uint8Array> {
+  const ExcelJS = await import('exceljs');
+  const WorkbookCtor = ExcelJS.Workbook ?? ExcelJS.default?.Workbook;
+  if (!WorkbookCtor) throw new Error('ExcelJS Workbook constructor unavailable');
+  const workbook = new WorkbookCtor();
+  for (const { name, rows } of sheets) {
+    const sheet = workbook.addWorksheet(sanitizeWorksheetName(name));
+    const widths: number[] = [];
+    for (const row of rows) {
+      const cells = row.map((cell) => stripXmlControlChars(cell));
+      const amounts = cells.map(toCell);
+      // Empty cells stay really empty, so COUNTA and sorting work.
+      const added = sheet.addRow(cells.map((cell, i) => amounts[i]?.value ?? (cell === '' ? null : parseCellValue(cell))));
+      amounts.forEach((amount, i) => {
+        if (amount) added.getCell(i + 1).numFmt = amount.format;
+      });
+      // A row with one cell is a title or a paragraph and should not stretch the first column.
+      if (cells.length > 1) cells.forEach((cell, i) => (widths[i] = Math.max(widths[i] ?? 0, cell.length)));
+    }
+    widths.forEach((w, i) => (sheet.getColumn(i + 1).width = Math.min(60, Math.max(9, w + 2))));
+  }
+  const buf = await workbook.xlsx.writeBuffer();
+  return new Uint8Array(buf as ArrayBuffer);
+}
+
 /**
- * Builds a native .xlsx workbook using lazy-loaded ExcelJS.
+ * Builds a workbook with one sheet.
  * Does NOT silently hide ExcelJS failures unless allowZipFallback is explicitly enabled.
  */
 export async function rowsToXlsxBuffer(
@@ -88,21 +138,11 @@ export async function rowsToXlsxBuffer(
   sheetName = 'PDF Data',
   opts: { allowZipFallback?: boolean } = {}
 ): Promise<Uint8Array> {
-  const safeSheet = sanitizeWorksheetName(sheetName);
   try {
-    const ExcelJS = await import('exceljs');
-    const WorkbookCtor = ExcelJS.Workbook ?? ExcelJS.default?.Workbook;
-    if (!WorkbookCtor) throw new Error('ExcelJS Workbook constructor unavailable');
-    const workbook = new WorkbookCtor();
-    const sheet = workbook.addWorksheet(safeSheet);
-    for (const row of rows) {
-      sheet.addRow(row.map((cell) => parseCellValue(stripXmlControlChars(cell))));
-    }
-    const buf = await workbook.xlsx.writeBuffer();
-    return new Uint8Array(buf as ArrayBuffer);
+    return await sheetsToXlsxBuffer([{ name: sheetName, rows }]);
   } catch (err) {
     if (opts.allowZipFallback) {
-      return buildMinimalXlsxWithZip(rows, safeSheet);
+      return buildMinimalXlsxWithZip(rows, sanitizeWorksheetName(sheetName));
     }
     throw err instanceof Error ? err : new Error(String(err));
   }

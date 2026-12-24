@@ -13,6 +13,7 @@ const AddPageNumbersTool = dynamic(() => import('@/components/tools/AddPageNumbe
 const OptimizePdfTool = dynamic(() => import('@/components/tools/OptimizePdfTool').then((m) => m.OptimizePdfTool));
 const ConvertToPdfTool = dynamic(() => import('@/components/tools/ConvertToPdfTool').then((m) => m.ConvertToPdfTool));
 const ConvertFromPdfTool = dynamic(() => import('@/components/tools/ConvertFromPdfTool').then((m) => m.ConvertFromPdfTool));
+const PdfToExcelTool = dynamic(() => import('@/components/tools/PdfToExcelTool').then((m) => m.PdfToExcelTool));
 const EditPdfTool = dynamic(() => import('@/components/tools/EditPdfTool').then((m) => m.EditPdfTool));
 const SecurityPdfTool = dynamic(() => import('@/components/tools/SecurityPdfTool').then((m) => m.SecurityPdfTool));
 const OcrPdfTool = dynamic(() => import('@/components/tools/OcrPdfTool').then((m) => m.OcrPdfTool));
@@ -87,7 +88,7 @@ export function ToolDispatcher({ tool }: ToolDispatcherProps) {
     case 'pdf-to-word':
       return <ConvertFromPdfTool targetFormat="word" />;
     case 'pdf-to-excel':
-      return <ConvertFromPdfTool targetFormat="excel" />;
+      return <PdfToExcelTool />;
     case 'pdf-to-powerpoint':
       return <ConvertFromPdfTool targetFormat="powerpoint" />;
     case 'pdf-to-pdfa':

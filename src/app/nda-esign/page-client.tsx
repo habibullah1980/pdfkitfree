@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { AuthGuard } from '@/components/AuthGuard';
 import { NdaUploadWorkspace } from '@/components/NdaUploadWorkspace';
 import { NdaGeneratorWorkspace } from '@/components/NdaGeneratorWorkspace';
+import type { NdaKind } from '@/lib/nda-templates';
 import { useAuth } from '@/contexts/AuthContext';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import {
@@ -217,13 +218,17 @@ function SignedInNote() {
 /**
  * The heading, intro and tab labels render on the server so search engines see
  * them; only the workspace below waits for sign-in. ?tab=generate|upload|history
- * picks the starting tab.
+ * picks the starting tab, and ?type=mutual|unilateral|employee the template.
  */
 export default function NdaESignPage() {
   const [activeTab, setActiveTab] = useState<TabId>('generate');
+  const [ndaKind, setNdaKind] = useState<NdaKind>('mutual');
 
   useEffect(() => {
-    const tab = new URLSearchParams(window.location.search).get('tab');
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type');
+    if (type === 'mutual' || type === 'unilateral' || type === 'employee') setNdaKind(type);
+    const tab = params.get('tab');
     if (tab === 'generate' || tab === 'upload' || tab === 'history') setActiveTab(tab);
   }, []);
 
@@ -240,7 +245,7 @@ export default function NdaESignPage() {
 
           <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">eSign an NDA Online – Free NDA Generator</h1>
           <p className="mt-2 text-base text-slate-600">
-            Create a mutual or one-way NDA from a free template and eSign it on the same page. You can also upload an NDA
+            Create a mutual, one-way or employee NDA from a free template and eSign it on the same page. You can also upload an NDA
             you already have, and keep a list of the documents you signed.
           </p>
           <SignedInNote />
@@ -271,7 +276,7 @@ export default function NdaESignPage() {
           description="Signing records are kept in your account, so you need a free account to create, sign and track NDAs."
         >
           {activeTab === 'upload' && <NdaUploadWorkspace />}
-          {activeTab === 'generate' && <NdaGeneratorWorkspace />}
+          {activeTab === 'generate' && <NdaGeneratorWorkspace key={ndaKind} initialType={ndaKind} />}
           {activeTab === 'history' && <SigningHistoryTab />}
         </AuthGuard>
       </div>

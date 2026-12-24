@@ -444,36 +444,39 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   'add-page-numbers': {
     introHeading: 'Number the pages of a finished PDF',
     introParagraph:
-      'Add page numbers to a PDF when you no longer have the original document, or after joining several files. Choose "Page 1 of 10" or just the number, put it at the bottom centre, bottom right or top right, and set the text size. The numbers are added in your browser and your file is never uploaded.',
+      'Add page numbers to a PDF when you no longer have the original document, or after joining several files. Put them in any corner or in the centre at the top or bottom, choose a style such as "Page 1 of 10", start at any number and leave the cover out. You see the result before you download. The numbers are added in your browser and your file is never uploaded.',
     howToHeading: 'How to add page numbers to a PDF',
     howToSteps: [
       { title: 'Open your PDF', description: 'Click "Select PDF File" and choose the document.' },
-      { title: 'Choose place, style and size', description: 'Pick one of three positions, "Page X of Y" or the number only, and a text size from 8 to 18.' },
-      { title: 'Insert and download', description: 'Click "Insert Page Numbers" and download the numbered PDF.' },
+      { title: 'Choose place, style and start', description: 'Pick one of six positions and a style. Set the first number, and the page where numbering begins.' },
+      { title: 'Check and download', description: 'The preview shows the first numbered page and changes as you go. Then download the numbered PDF.' },
     ],
     useCases: [
       { title: 'Merged documents', description: 'Give a report with appendices one row of numbers from the first page to the last.' },
       { title: 'Contracts', description: 'With "Page 3 of 12" on every page, both sides can see that none is missing.' },
-      { title: 'Printed handouts', description: 'Help people find the page you are talking about.' },
+      { title: 'Theses and manuals', description: 'Use roman numerals for the opening pages, or continue the count from an earlier volume.' },
     ],
     sections: [
       {
-        heading: 'Leave the cover page without a number',
+        heading: 'Skip the cover or continue from another file',
         paragraphs: [
-          'Numbering starts at 1 on the first page and covers every page. To skip a cover, extract the cover as its own PDF, number the remaining pages, and merge the two files again. The page after the cover then has number 1.',
-          'If numbers land on top of existing text, choose another position. Rotated pages can also show the number in an unexpected place, so check them before you print.',
+          'To leave the cover without a number, type 2 under "Begin on page". Page 2 of the file then shows number 1. If you want it to show 2, type 2 under "Start with number" as well.',
+          'To continue from an earlier document that ended on page 40, start with number 41. In the styles with a total, such as "Page 41 of 60", the total is the last number in this file.',
+          'For roman numerals at the front and normal numbers after that, split the PDF, number each part in its own style and merge the parts again.',
         ],
         links: [
-          { label: 'Extract the cover page', href: '/tools/extract-pages' },
-          { label: 'Merge the files again', href: '/tools/merge-pdf' },
+          { label: 'Split the PDF', href: '/tools/split-pdf' },
+          { label: 'Merge the parts again', href: '/tools/merge-pdf' },
           { label: 'Bates numbering for legal files', href: '/tools/bates-numbering-pdf' },
         ],
       },
     ],
     faqs: [
-      { question: 'Can I start with a number other than 1?', answer: 'Not in this tool. Bates numbering lets you choose the first number and add a prefix.' },
-      { question: 'Can I leave out some pages?', answer: 'No, every page gets a number. Take those pages out first and merge them back in afterwards.' },
-      { question: 'Can I change the font or colour?', answer: 'You can change the size. The font is Helvetica in dark grey.' },
+      { question: 'Can I start with a number other than 1?', answer: 'Yes. Type any number up to 99,999 under "Start with number".' },
+      { question: 'Can I leave the first page without a number?', answer: 'Yes. Type 2 under "Begin on page". You can also skip more pages, for example a cover and a table of contents.' },
+      { question: 'Can I leave out pages in the middle?', answer: 'No. Every page after the first numbered one gets a number. Take those pages out first and put them back afterwards.' },
+      { question: 'Can I change the font or colour?', answer: 'You can change the size from 8 to 24. The font is Helvetica in dark grey.' },
+      { question: 'Does it work on sideways pages?', answer: 'Yes. The number follows the way the page is shown, so it reads upright in the corner you chose.' },
       { question: 'Can I remove the numbers later?', answer: 'Not with this tool. Keep your original file, which is not changed.' },
       { question: 'Should I number before or after merging?', answer: 'After. The numbers then run through the whole document.' },
       { question: 'Is my PDF uploaded?', answer: 'No. The numbers are added on your own device.' },
@@ -1040,11 +1043,11 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   'pdf-to-excel': {
     introHeading: 'Get a PDF table into a spreadsheet',
     introParagraph:
-      'Copying a table out of a PDF usually ends with everything in one column. This tool looks at where each piece of text sits on the page, rebuilds the rows and columns, and saves an Excel (.xlsx) or CSV file. It works on PDFs with real text, such as statements and reports made on a computer. Your file is read in your browser and is never uploaded.',
+      'Copying a table out of a PDF usually ends with everything in one column. This tool looks at where each piece of text sits on the page, rebuilds the rows and columns, and saves an Excel (.xlsx) or CSV file. Empty cells stay empty, and amounts become numbers you can add up. It works on PDFs with real text, such as statements and reports made on a computer. Your file is read in your browser and is never uploaded.',
     howToHeading: 'How to convert PDF to Excel',
     howToSteps: [
       { title: 'Open your PDF', description: 'Click "Select PDF File" and choose a document with tables.' },
-      { title: 'Choose Excel or CSV', description: 'Pick .xlsx for Excel and Google Sheets, or .csv to import the data into another program. Then click convert.' },
+      { title: 'Choose pages and file type', description: 'Type the pages with tables, or keep all. Pick .xlsx for Excel and Google Sheets, or .csv to import the data into another program.' },
       { title: 'Check the columns', description: 'Look at the preview, download the file and compare a few rows and the totals with the PDF.' },
     ],
     useCases: [
@@ -1056,19 +1059,19 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       {
         heading: 'Get cleaner columns',
         paragraphs: [
-          'Convert only the pages with tables. Letters and long paragraphs on other pages also end up in rows and get in the way.',
-          'Amounts with a currency sign or a thousands comma, such as 1,250.00, arrive as text. In Excel, use Find and Replace to remove the comma or sign, and the cells turn into numbers. In Google Sheets, change the number format of the column.',
+          'Convert only the pages with tables. Type them under "Pages", for example 2-4, 7. Letters and long paragraphs on other pages also end up in rows and get in the way.',
+          'Amounts such as 1,250.00, $45.20, (30.00) and 1.250,00 € become real numbers in the Excel file. The tool looks at the whole document to see whether a comma or a point marks the decimals. If it guesses wrong, clear the box for amounts and convert again to get them as text. Dates always stay as text.',
         ],
         links: [
-          { label: 'Extract the table pages', href: '/tools/extract-pages' },
           { label: 'Run OCR on a scan first', href: '/tools/ocr-pdf' },
+          { label: 'Turn a spreadsheet back into a PDF', href: '/tools/excel-to-pdf' },
         ],
       },
     ],
     faqs: [
-      { question: 'Does it work on scanned PDFs?', answer: 'Not directly, because a scan is a picture. Run OCR PDF first and convert the searchable copy. Check the numbers with extra care.' },
-      { question: 'Do I get one sheet per page?', answer: 'No. All pages go into one sheet, with a line such as "Page 2" before the rows of each page.' },
-      { question: 'How accurate are the columns?', answer: 'Tables with clear gaps between columns convert well. Empty cells can move the values after them to the left, and merged cells or wrapped text may need fixing by hand.' },
+      { question: 'Does it work on scanned PDFs?', answer: 'Not directly, because a scan is a picture. The tool tells you when it finds no text. Run OCR PDF first and convert the searchable copy. Check the numbers with extra care.' },
+      { question: 'Do I get one sheet per page?', answer: 'Yes, unless you choose "Everything in one sheet". Then a line such as "Page 2" comes before the rows of each page. A CSV file always has everything in one list.' },
+      { question: 'How accurate are the columns?', answer: 'Tables with clear gaps between columns convert well, also when some cells are empty. Merged cells, text that wraps over several lines and columns that almost touch may need fixing by hand.' },
       { question: 'Are colours, borders and formulas kept?', answer: 'No. You get the values only. A PDF does not contain the formulas of the original sheet.' },
       { question: 'Will long account numbers stay correct?', answer: 'Numbers that start with zero or have more than 15 digits are saved as text in the Excel file, so no digits are lost. A CSV file has no such marking, and Excel may shorten them when it opens one.' },
       { question: 'Is my bank statement uploaded?', answer: 'No. The PDF is read and converted on your own device.' },

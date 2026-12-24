@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { loadPdfLib } from '@/lib/load-pdf-lib';
+import { agreementToPdf } from '@/lib/nda-files';
+import { NDA_ROLES, PERPETUAL, buildNdaText, type NdaKind } from '@/lib/nda-templates';
 import { SharedSignerWorkspace } from './SharedSignerWorkspace';
 import { 
   Download, 
@@ -17,10 +18,26 @@ import {
 /** Small grey line at the top of each generated page. */
 const PDF_HEADER = 'NDA TEMPLATE • CREATED WITH PDFKITFREE';
 
-type NdaType = 'mutual' | 'unilateral';
+const NDA_NAMES: Record<NdaKind, string> = { mutual: 'Mutual', unilateral: 'One-Way', employee: 'Employee' };
+
+/** Sample second party, swapped with the template type while it has not been edited. */
+const SAMPLE_COMPANY = {
+  receivingCompany: 'Beta Ventures Capital LLC',
+  receivingSigner: 'David Miller',
+  receivingTitle: 'Managing Partner',
+  receivingAddress: '740 Madison Ave, Floor 18, New York, NY 10065',
+  purpose: 'Evaluating a potential strategic business relationship, technology integration, and prospective investment opportunity.',
+};
+const SAMPLE_EMPLOYEE: typeof SAMPLE_COMPANY = {
+  receivingCompany: 'Jordan Lee',
+  receivingSigner: '',
+  receivingTitle: 'Product Designer',
+  receivingAddress: '12 Oak Street, Oakland, CA 94607',
+  purpose: '',
+};
 
 interface NdaFormState {
-  ndaType: NdaType;
+  ndaType: NdaKind;
   disclosingCompany: string;
   disclosingSigner: string;
   disclosingTitle: string;
@@ -37,24 +54,39 @@ interface NdaFormState {
   includeInjunctiveRelief: boolean;
 }
 
-export function NdaGeneratorWorkspace() {
-  const [form, setForm] = useState<NdaFormState>({
-    ndaType: 'mutual',
-    disclosingCompany: 'Acme Software Solutions Inc.',
-    disclosingSigner: 'Alex Mercer',
-    disclosingTitle: 'Chief Executive Officer',
-    disclosingAddress: '500 Tech Blvd, Suite 300, San Francisco, CA 94105',
-    receivingCompany: 'Beta Ventures Capital LLC',
-    receivingSigner: 'David Miller',
-    receivingTitle: 'Managing Partner',
-    receivingAddress: '740 Madison Ave, Floor 18, New York, NY 10065',
-    effectiveDate: new Date().toISOString().split('T')[0],
-    duration: '2 Years',
-    purpose: 'Evaluating a potential strategic business relationship, technology integration, and prospective investment opportunity.',
-    jurisdiction: 'State of Delaware',
-    includeNonSolicitation: true,
-    includeInjunctiveRelief: true,
-  });
+function withType(form: NdaFormState, ndaType: NdaKind): NdaFormState {
+  if (ndaType === form.ndaType) return form;
+  const [from, to] = ndaType === 'employee' ? [SAMPLE_COMPANY, SAMPLE_EMPLOYEE] : [SAMPLE_EMPLOYEE, SAMPLE_COMPANY];
+  const next = { ...form, ndaType };
+  for (const key of Object.keys(from) as (keyof typeof SAMPLE_COMPANY)[]) {
+    if (next[key] === from[key]) next[key] = to[key];
+  }
+  // Many places limit this clause for employees, so it has to be chosen on purpose.
+  if (ndaType === 'employee') next.includeNonSolicitation = false;
+  return next;
+}
+
+export function NdaGeneratorWorkspace({ initialType = 'mutual' }: { initialType?: NdaKind }) {
+  const [form, setForm] = useState<NdaFormState>(() =>
+    withType(
+      {
+        ndaType: 'mutual',
+        disclosingCompany: 'Acme Software Solutions Inc.',
+        disclosingSigner: 'Alex Mercer',
+        disclosingTitle: 'Chief Executive Officer',
+        disclosingAddress: '500 Tech Blvd, Suite 300, San Francisco, CA 94105',
+        ...SAMPLE_COMPANY,
+        effectiveDate: new Date().toISOString().split('T')[0],
+        duration: '2 Years',
+        jurisdiction: 'State of Delaware',
+        includeNonSolicitation: true,
+        includeInjunctiveRelief: true,
+      },
+      initialType
+    )
+  );
+  const roles = NDA_ROLES[form.ndaType];
+  const isEmployee = form.ndaType === 'employee';
 
   // Custom editable text override
   const [isCustomEditing, setIsCustomEditing] = useState<boolean>(false);
@@ -66,164 +98,24 @@ export function NdaGeneratorWorkspace() {
   const [isPreparingSign, setIsPreparingSign] = useState<boolean>(false);
 
   // Generate agreement text
-  const defaultAgreementText = useMemo(() => {
-    const isMutual = form.ndaType === 'mutual';
-    const title = isMutual ? 'MUTUAL NON-DISCLOSURE AGREEMENT' : 'UNILATERAL NON-DISCLOSURE AGREEMENT';
-
-    return `${title}
-
-This Non-Disclosure Agreement (the "Agreement") is entered into and made effective as of ${form.effectiveDate} (the "Effective Date"), by and between:
-
-DISCLOSING PARTY:
-${form.disclosingCompany}, having an address at ${form.disclosingAddress} (represented by ${form.disclosingSigner}, ${form.disclosingTitle}).
-
-AND RECEIVING PARTY:
-${form.receivingCompany}, having an address at ${form.receivingAddress} (represented by ${form.receivingSigner}, ${form.receivingTitle}).
-
-${isMutual ? 'The parties may mutually disclose and receive confidential information hereunder.' : 'The Disclosing Party agrees to disclose, and the Receiving Party agrees to receive, confidential information under the terms set forth herein.'}
-
-1. PURPOSE OF DISCLOSURE
-The parties wish to explore and engage in discussions concerning: ${form.purpose} (the "Permitted Purpose").
-
-2. DEFINITION OF CONFIDENTIAL INFORMATION
-"Confidential Information" refers to any proprietary information, technical data, trade secrets, software code, financial figures, customer lists, business plans, or strategic roadmaps disclosed by one party to the other, whether orally, in writing, or electronically, and designated as confidential or which reasonably should be understood to be confidential given the nature of the information.
-
-3. OBLIGATIONS OF RECEIVING PARTY
-The Receiving Party agrees:
-(a) To protect and safeguard the confidentiality of the Disclosing Party’s Confidential Information with the same degree of care it exercises for its own confidential material, but not less than reasonable care;
-(b) Not to disclose, publish, or disseminate Confidential Information to any third party without prior written authorization;
-(c) To restrict disclosure exclusively to employees, officers, and legal advisors who have a strict need-to-know to fulfill the Permitted Purpose and who are bound by non-disclosure agreements at least as restrictive as this Agreement.
-
-4. EXCLUSIONS FROM CONFIDENTIALITY
-Confidential Information does not include information that:
-(a) Is or becomes publicly known through no breach of this Agreement;
-(b) Was already lawfully in the possession of the Receiving Party prior to disclosure;
-(c) Is independently developed by the Receiving Party without reference to or reliance on Confidential Information;
-(d) Is required to be disclosed pursuant to judicial order or applicable statute, provided prompt written notice is delivered to the Disclosing Party.
-
-5. TERM AND DURATION
-The confidentiality obligations under this Agreement shall remain in full force and effect for a term of ${form.duration} from the Effective Date, or until such time as the Confidential Information ceases to be proprietary or enters the public domain through lawful means.
-
-${form.includeNonSolicitation ? `6. NON-SOLICITATION
-During the term of this Agreement and for twelve (12) months following its termination, neither party shall directly solicit for employment or hire any key employee or contractor of the other party introduced in connection with the Permitted Purpose without prior written consent.\n\n` : ''}${form.includeInjunctiveRelief ? `7. INJUNCTIVE RELIEF
-The parties acknowledge that an unauthorized disclosure or breach of this Agreement may cause irreparable harm for which monetary damages alone would be inadequate. Accordingly, the Disclosing Party shall be entitled to seek injunctive relief and equitable remedies in any court of competent jurisdiction without the requirement of posting a bond.\n\n` : ''}8. GOVERNING LAW AND JURISDICTION
-This Agreement shall be governed by, construed, and enforced in accordance with the substantive laws of the ${form.jurisdiction}, without giving effect to conflict of laws principles.
-
-9. ENTIRE AGREEMENT AND EXECUTION
-This Agreement constitutes the entire understanding between the parties regarding the subject matter hereof and supersedes all prior representations. This Agreement may be executed in counterparts and via electronic signature, each of which shall be deemed an original binding legal instrument.
-
-IN WITNESS WHEREOF, the parties hereto have executed this Non-Disclosure Agreement as of the Effective Date.
-
-DISCLOSING PARTY: ${form.disclosingCompany}
-By: ___________________________
-Name: ${form.disclosingSigner}
-Title: ${form.disclosingTitle}
-Date: _________________________
-
-RECEIVING PARTY: ${form.receivingCompany}
-By: ___________________________
-Name: ${form.receivingSigner}
-Title: ${form.receivingTitle}
-Date: _________________________`;
-  }, [form]);
+  const defaultAgreementText = useMemo(
+    () =>
+      buildNdaText(form.ndaType, {
+        first: { name: form.disclosingCompany, address: form.disclosingAddress, signer: form.disclosingSigner, title: form.disclosingTitle },
+        second: { name: form.receivingCompany, address: form.receivingAddress, signer: form.receivingSigner, title: form.receivingTitle },
+        date: form.effectiveDate,
+        purpose: form.purpose,
+        duration: form.duration,
+        law: form.jurisdiction.replace(/^(State|Province) of/, 'the $&'),
+        nonSolicitation: form.includeNonSolicitation,
+        injunctiveRelief: form.includeInjunctiveRelief,
+      }),
+    [form]
+  );
 
   const activeText = isCustomEditing ? customAgreementText : defaultAgreementText;
 
-  // Generate PDF from text helper
-  const createPdfDocument = async (): Promise<Uint8Array> => {
-    const { PDFDocument, StandardFonts, rgb } = await loadPdfLib();
-    const pdfDoc = await PDFDocument.create();
-    const timesRoman = await pdfDoc.embedFont(StandardFonts.TimesRoman);
-    const timesBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
-
-    const textToPrint = activeText;
-    const lines = textToPrint.split('\n');
-
-    let page = pdfDoc.addPage([612, 792]); // Standard US Letter (8.5 x 11 inches)
-    const margin = 50;
-    const pageWidth = 612 - margin * 2;
-    let yPosition = 740;
-    const lineHeight = 14;
-
-    // Header disclaimer
-    page.drawText(PDF_HEADER, {
-      x: margin,
-      y: 760,
-      size: 7,
-      font: timesBold,
-      color: rgb(0.5, 0.5, 0.5),
-    });
-
-    for (const rawLine of lines) {
-      if (yPosition < 60) {
-        page = pdfDoc.addPage([612, 792]);
-        yPosition = 740;
-        page.drawText(PDF_HEADER, {
-          x: margin,
-          y: 760,
-          size: 7,
-          font: timesBold,
-          color: rgb(0.5, 0.5, 0.5),
-        });
-      }
-
-      if (!rawLine.trim()) {
-        yPosition -= 8;
-        continue;
-      }
-
-      const isHeader =
-        rawLine.startsWith('MUTUAL') ||
-        rawLine.startsWith('UNILATERAL') ||
-        rawLine.includes('DISCLOSING PARTY:') ||
-        rawLine.includes('RECEIVING PARTY:') ||
-        /^[0-9]+\.\s/.test(rawLine);
-
-      const font = isHeader ? timesBold : timesRoman;
-      const size = rawLine.startsWith('MUTUAL') || rawLine.startsWith('UNILATERAL') ? 13 : isHeader ? 10 : 9.5;
-
-      // Simple word wrapping
-      const words = rawLine.split(' ');
-      let currentLine = '';
-
-      for (const word of words) {
-        const testLine = currentLine ? `${currentLine} ${word}` : word;
-        const textWidth = font.widthOfTextAtSize(testLine, size);
-
-        if (textWidth > pageWidth && currentLine) {
-          page.drawText(currentLine, {
-            x: margin,
-            y: yPosition,
-            size,
-            font,
-            color: rgb(0.1, 0.1, 0.1),
-          });
-          yPosition -= lineHeight;
-          currentLine = word;
-
-          if (yPosition < 60) {
-            page = pdfDoc.addPage([612, 792]);
-            yPosition = 740;
-          }
-        } else {
-          currentLine = testLine;
-        }
-      }
-
-      if (currentLine) {
-        page.drawText(currentLine, {
-          x: margin,
-          y: yPosition,
-          size,
-          font,
-          color: rgb(0.1, 0.1, 0.1),
-        });
-        yPosition -= lineHeight;
-      }
-    }
-
-    return await pdfDoc.save();
-  };
+  const createPdfDocument = () => agreementToPdf(activeText, 'letter', PDF_HEADER);
 
   // Direct Download PDF
   const handleExportPdf = async () => {
@@ -265,7 +157,7 @@ Date: _________________________`;
     return (
       <SharedSignerWorkspace
         pdfArrayBuffer={generatedPdfBuffer}
-        documentTitle={`${form.ndaType === 'mutual' ? 'Mutual' : 'One-Way'} NDA — ${form.disclosingCompany}`}
+        documentTitle={`${NDA_NAMES[form.ndaType]} NDA — ${form.disclosingCompany}`}
         fileName={`${form.ndaType}-nda.pdf`}
         documentType="generated"
         disclosingParty={form.disclosingCompany}
@@ -282,14 +174,14 @@ Date: _________________________`;
         <div>
           <h3 className="text-sm font-bold text-slate-900">Choose NDA Template Type</h3>
           <p className="text-xs text-slate-500">
-            Select unilateral or mutual protection structure.
+            One side shares, both sides share, or an employee agreement.
           </p>
         </div>
 
-        <div className="flex rounded-lg border border-slate-200 bg-white p-1 shadow-xs">
+        <div className="flex flex-wrap rounded-lg border border-slate-200 bg-white p-1 shadow-xs">
           <button
             type="button"
-            onClick={() => setForm((prev) => ({ ...prev, ndaType: 'mutual' }))}
+            onClick={() => setForm((prev) => withType(prev, 'mutual'))}
             className={`rounded-md px-4 py-2 text-xs font-semibold transition ${
               form.ndaType === 'mutual'
                 ? 'bg-brand-600 text-white shadow-xs'
@@ -300,7 +192,7 @@ Date: _________________________`;
           </button>
           <button
             type="button"
-            onClick={() => setForm((prev) => ({ ...prev, ndaType: 'unilateral' }))}
+            onClick={() => setForm((prev) => withType(prev, 'unilateral'))}
             className={`rounded-md px-4 py-2 text-xs font-semibold transition ${
               form.ndaType === 'unilateral'
                 ? 'bg-brand-600 text-white shadow-xs'
@@ -308,6 +200,17 @@ Date: _________________________`;
             }`}
           >
             One-Way NDA (Unilateral)
+          </button>
+          <button
+            type="button"
+            onClick={() => setForm((prev) => withType(prev, 'employee'))}
+            className={`rounded-md px-4 py-2 text-xs font-semibold transition ${
+              form.ndaType === 'employee'
+                ? 'bg-brand-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Employee NDA
           </button>
         </div>
       </div>
@@ -319,7 +222,7 @@ Date: _________________________`;
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5 border-b border-slate-100 pb-2">
               <Building2 className="h-4 w-4 text-brand-600" />
-              <span>Disclosing Party</span>
+              <span>{roles.first}</span>
             </h4>
 
             <div>
@@ -376,12 +279,12 @@ Date: _________________________`;
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5 border-b border-slate-100 pb-2">
               <Building2 className="h-4 w-4 text-teal-600" />
-              <span>Receiving Party</span>
+              <span>{roles.second}</span>
             </h4>
 
             <div>
               <label className="block text-[11px] font-semibold text-slate-600 uppercase mb-1">
-                Company / Entity Name
+                {isEmployee ? 'Full Name' : 'Company / Entity Name'}
               </label>
               <input
                 type="text"
@@ -391,8 +294,8 @@ Date: _________________________`;
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              <div>
+            <div className={isEmployee ? '' : 'grid grid-cols-2 gap-2'}>
+              <div className={isEmployee ? 'hidden' : ''}>
                 <label className="block text-[11px] font-semibold text-slate-600 uppercase mb-1">
                   Representative Name
                 </label>
@@ -405,7 +308,7 @@ Date: _________________________`;
               </div>
               <div>
                 <label className="block text-[11px] font-semibold text-slate-600 uppercase mb-1">
-                  Representative Title
+                  {isEmployee ? 'Job Title' : 'Representative Title'}
                 </label>
                 <input
                   type="text"
@@ -461,7 +364,7 @@ Date: _________________________`;
                   <option value="2 Years">2 Years</option>
                   <option value="3 Years">3 Years</option>
                   <option value="5 Years">5 Years</option>
-                  <option value="Indefinite / Perpetual">Perpetual</option>
+                  <option value={PERPETUAL}>Perpetual</option>
                 </select>
               </div>
             </div>
@@ -486,7 +389,7 @@ Date: _________________________`;
 
             <div>
               <label className="block text-[11px] font-semibold text-slate-600 uppercase mb-1">
-                Purpose of Disclosure
+                {isEmployee ? 'What the Employee Will Have Access To (optional)' : 'Purpose of Disclosure'}
               </label>
               <textarea
                 rows={2}

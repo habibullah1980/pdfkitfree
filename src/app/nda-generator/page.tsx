@@ -90,13 +90,14 @@ export default function NdaGeneratorPage() {
           {
             heading: 'Do you need to write the NDA first?',
             paragraphs: [
-              'This page signs a document you already have. If you still need one, the NDA generator creates a one-way or mutual agreement from a template, and you can sign it in the same place with a free account.',
+              'This page signs a document you already have. If you still need one, download one of our free NDA templates in Word or PDF. The NDA generator can also fill in a mutual, one-way or employee agreement for you, and you can sign it in the same place with a free account.',
               'You can also use this page for other agreements, such as contracts and consent forms. The checklist above is general information, not legal advice.',
             ],
           },
         ]}
         faqs={faqs}
         links={[
+          { href: '/nda-templates', label: 'Free NDA templates' },
           { href: '/nda-esign', label: 'Create an NDA from a template' },
           { href: '/tools/sign-pdf', label: 'Sign several pages of a PDF' },
           { href: '/tools/word-to-pdf', label: 'Convert Word to PDF' },

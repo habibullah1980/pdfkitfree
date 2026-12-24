@@ -600,7 +600,9 @@ export const BLOG_POSTS: BlogPost[] = [
           'Crop to just the face or signature before compressing. Fewer pixels means more quality for the same size.',
           'Use a plain, light background. Busy backgrounds take more bytes.',
           'If the form also gives minimum dimensions, check the dimensions shown after compressing.',
+          'If there is no exact limit and you only want smaller files, compress up to 50 pictures at once instead.',
         ],
+        links: [{ label: 'Compress many images', href: '/compress-image' }],
       },
     ],
     faqs: [
@@ -648,7 +650,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'Open NDA & eSign and choose a one-way or mutual template. Fill in the parties, purpose and duration.',
           'Review the text, then sign by drawing or typing your name.',
         ],
-        links: [{ label: 'Create and eSign an NDA', href: '/nda-esign' }],
+        links: [{ label: 'Create and eSign an NDA', href: '/nda-esign' }, { label: 'Download an NDA template', href: '/nda-templates' }],
       },
       {
         heading: 'Sign an NDA that someone sent you',
@@ -1127,12 +1129,14 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Create it and sign it',
         body: [
-          'Our templates come in both types. Choose one, fill in the parties, purpose, length and law, and read the full text before you sign.',
+          'Our templates come in both types. Download one in Word or PDF, or let the generator fill in the parties, purpose, length and law. Read the full text before you sign.',
           'If the other side sent you their NDA as a PDF, you can sign it without an account.',
           'This guide is general information and not legal advice. Rules differ between countries, so ask a lawyer when a lot depends on it.',
         ],
         links: [
           { label: 'Create an NDA', href: '/nda-esign' },
+          { label: 'Mutual NDA template', href: '/nda-templates/mutual-nda' },
+          { label: 'One-way NDA template', href: '/nda-templates/one-way-nda' },
           { label: 'Sign an NDA you received', href: '/nda-generator' },
         ],
       },

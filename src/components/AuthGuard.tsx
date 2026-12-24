@@ -30,7 +30,8 @@ export function AuthGuard({
   }
 
   if (!user) {
-    const returnUrl = encodeURIComponent(pathname || '/nda-esign');
+    // Only reached in the browser, after the session check. Keeps ?type=employee and similar.
+    const returnUrl = encodeURIComponent((pathname || '/nda-esign') + window.location.search);
 
     return (
       <div className="mx-auto max-w-3xl my-8 px-4 sm:px-6">
@@ -71,7 +72,7 @@ export function AuthGuard({
           <div className="mt-10 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500">
             <div className="flex items-center gap-1.5">
               <FileCheck2 className="h-4 w-4 text-teal-600" />
-              <span>One-Way & Mutual NDA Templates</span>
+              <span>Mutual, One-Way & Employee NDA Templates</span>
             </div>
             <div className="flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-brand-600" />

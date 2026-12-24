@@ -18,6 +18,7 @@ export const HUB_CONTENT: Record<Exclude<NavCategoryId, 'esign'>, HubContent> = 
     picks: [
       { need: 'The file is too big to send', text: 'Compress it, or choose an exact limit such as 100 KB when a form asks for one. Scans and photos shrink the most.', href: '/tools/compress-pdf', label: 'Compress PDF' },
       { need: 'You have several files and need one', text: 'Merge them in the order you want. If the pages inside one file are mixed up, organize that file first.', href: '/tools/merge-pdf', label: 'Merge PDF' },
+      { need: 'You want the numbers in a spreadsheet', text: 'Turn the tables of a statement or report into an Excel or CSV file. Scans need OCR first.', href: '/tools/pdf-to-excel', label: 'PDF to Excel' },
       { need: 'You need only some of the pages', text: 'Extract the pages you want into a new PDF, or split the whole document into single pages.', href: '/tools/extract-pages', label: 'Extract pages' },
       { need: 'You want to change the words', text: 'Copy the text into a Word document and edit it there. Pictures, tables and layout are not kept.', href: '/tools/pdf-to-word', label: 'PDF to Word' },
       { need: 'You cannot search or copy the text', text: 'The PDF is probably a scan. OCR reads the picture and adds text you can search.', href: '/tools/ocr-pdf', label: 'OCR PDF' },
@@ -52,6 +53,7 @@ export const HUB_CONTENT: Record<Exclude<NavCategoryId, 'esign'>, HubContent> = 
     picks: [
       { need: 'A website will not take your iPhone photo', text: 'Convert HEIC to JPG, up to 50 photos at once. Choose PNG if you need a lossless copy.', href: '/heic-to-jpg', label: 'HEIC to JPG' },
       { need: 'A form has a file size limit', text: 'Compress the photo to a set size, such as 20 KB, 50 KB or 100 KB.', href: '/compress-image-to/50kb', label: 'Compress image to 50 KB' },
+      { need: 'You have many large photos', text: 'Compress up to 50 pictures at once and save them in one ZIP. JPG, PNG, WebP and HEIC work.', href: '/compress-image', label: 'Compress image' },
       { need: 'You need exact pixels', text: 'Resize by pixels or percentage, or pick a ready-made size for social media and passport photos.', href: '/resize-image', label: 'Resize image' },
       { need: 'Your web page loads slowly', text: 'Convert photos to WebP, which is often smaller than JPG at a similar quality.', href: '/tools/jpg-to-webp', label: 'JPG to WebP' },
       { need: 'You want photos in one document', text: 'Put several images into a single PDF and choose the page size.', href: '/tools/image-to-pdf', label: 'Image to PDF' },
