@@ -812,6 +812,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
     faqs: [
+      { question: 'Which languages work?', answer: 'Languages written in Latin letters. For Arabic, Hindi, Chinese, Russian and other scripts, export the PDF from Excel or Google Sheets.' },
       { question: 'Why are some columns missing?', answer: 'The PDF shows up to 8 columns. Delete or move the columns you do not need, or export a wide sheet from Excel itself.' },
       { question: 'Why is some text cut off?', answer: 'Each cell shows up to 24 characters. Shorten long text before you convert.' },
       { question: 'Are formulas converted?', answer: 'The PDF shows the last saved result of each formula, not the formula.' },
