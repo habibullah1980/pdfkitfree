@@ -19,7 +19,7 @@ export const HUB_CONTENT: Record<Exclude<NavCategoryId, 'esign'>, HubContent> = 
       { need: 'The file is too big to send', text: 'Compress it, or choose an exact limit such as 100 KB when a form asks for one. Scans and photos shrink the most.', href: '/tools/compress-pdf', label: 'Compress PDF' },
       { need: 'You have several files and need one', text: 'Merge them in the order you want. If the pages inside one file are mixed up, organize that file first.', href: '/tools/merge-pdf', label: 'Merge PDF' },
       { need: 'You need only some of the pages', text: 'Extract the pages you want into a new PDF, or split the whole document into single pages.', href: '/tools/extract-pages', label: 'Extract pages' },
-      { need: 'You want to change the words', text: 'Convert the PDF to Word and edit it there. Layouts with many columns or tables may need some tidying.', href: '/tools/pdf-to-word', label: 'PDF to Word' },
+      { need: 'You want to change the words', text: 'Copy the text into a Word document and edit it there. Pictures, tables and layout are not kept.', href: '/tools/pdf-to-word', label: 'PDF to Word' },
       { need: 'You cannot search or copy the text', text: 'The PDF is probably a scan. OCR reads the picture and adds text you can search.', href: '/tools/ocr-pdf', label: 'OCR PDF' },
       { need: 'The file holds private details', text: 'Redact text to remove it for good, then add a password if only some people should open the file.', href: '/tools/redact-pdf', label: 'Redact PDF' },
     ],

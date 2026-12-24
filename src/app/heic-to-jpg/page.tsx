@@ -52,6 +52,7 @@ export default function HeicToJPGPage() {
           a: 'Yes. Use the switch above the drop area to choose PNG.',
         },
       ]}
+      guide={{ href: '/blog/how-to-convert-heic-to-jpg', label: 'How to open HEIC photos, and make your iPhone take JPG' }}
       othersTitle="More free tools"
       others={otherImageTools(PATH)}
     >

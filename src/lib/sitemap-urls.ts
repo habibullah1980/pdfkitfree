@@ -37,6 +37,6 @@ export function buildSitemap(aiEnabled: boolean): MetadataRoute.Sitemap {
     pages.push({ url });
   }
 
-  const blogPages = BLOG_POSTS.map((post) => ({ url: `${baseUrl}/blog/${post.slug}`, lastModified: post.date }));
+  const blogPages = BLOG_POSTS.map((post) => ({ url: `${baseUrl}/blog/${post.slug}`, lastModified: post.updated ?? post.date }));
   return [...pages, ...blogPages];
 }

@@ -109,6 +109,7 @@ export default function NdaEsignPage() {
           { href: '/nda-generator', label: 'Sign an NDA without an account' },
           { href: '/tools/sign-pdf', label: 'Sign any PDF' },
           { href: '/tools/protect-pdf', label: 'Password-protect a PDF' },
+          { href: '/blog/one-way-vs-mutual-nda', label: 'Guide: one-way or mutual NDA?' },
           { href: '/blog/how-to-create-and-sign-an-nda-online', label: 'Guide: create and sign an NDA' },
           { href: '/blog/how-to-send-a-pdf-for-signature-free', label: 'Guide: send a PDF for signature' },
           { href: '/blog/electronic-signature-legality-guide', label: 'Guide: are electronic signatures legal?' },
