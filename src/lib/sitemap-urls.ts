@@ -3,6 +3,7 @@ import { BLOG_POSTS } from '@/lib/blog-data';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { SIZE_TARGETS, VIDEO_SIZE_TARGETS, IMAGE_SIZE_TARGETS } from '@/lib/size-targets';
 import { CATEGORY_HUBS } from '@/lib/category-hubs';
+import { NDA_TEMPLATE_PAGES } from '@/lib/nda-template-pages';
 import { getAvailableTools, getToolPagePath } from '@/lib/platform-tools';
 
 /**
@@ -21,6 +22,7 @@ export function buildSitemap(aiEnabled: boolean): MetadataRoute.Sitemap {
     ...SIZE_TARGETS.map((t) => `/compress-pdf-to/${t.slug}`),
     ...VIDEO_SIZE_TARGETS.map((t) => `/compress-video-to/${t.slug}`),
     ...IMAGE_SIZE_TARGETS.map((t) => `/compress-image-to/${t.slug}`),
+    ...NDA_TEMPLATE_PAGES.map((p) => `/nda-templates/${p.slug}`),
     '/blog',
     '/about',
     '/contact',

@@ -33,6 +33,8 @@ export function getFooterColumns(aiEnabled: boolean): FooterColumn[] {
         { label: 'Compress PDF', href: '/tools/compress-pdf' },
         { label: 'Extract pages from PDF', href: '/tools/extract-pages' },
         { label: 'HEIC to JPG', href: '/heic-to-jpg' },
+        { label: 'Compress image', href: '/compress-image' },
+        { label: 'NDA templates', href: '/nda-templates' },
       ],
     },
     {

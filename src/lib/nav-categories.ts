@@ -113,12 +113,13 @@ export interface EsignMenuItem {
 /** The eSign menu (spec 4.5). Sign PDF is the PDF tool's own entry. */
 export const ESIGN_MENU: EsignMenuItem[] = [
   { label: 'Sign a PDF', description: 'Draw, type or upload your signature.', href: '/tools/sign-pdf' },
-  { label: 'Create an NDA', description: 'Mutual or one-way, from a template.', href: '/nda-esign?tab=generate' },
+  { label: 'Create an NDA', description: 'Mutual, one-way or employee. Fill in a form.', href: '/nda-esign?tab=generate' },
+  { label: 'NDA templates', description: 'Download in Word or PDF, no account needed.', href: '/nda-templates' },
   { label: 'Upload & sign an NDA', description: 'Sign an NDA or contract you already have.', href: '/nda-generator' },
 ];
 
 /** Routes that light up the eSign menu button. */
-export const ESIGN_ACTIVE_PATHS = ['/tools/sign-pdf', '/nda-esign', '/nda-generator'];
+export const ESIGN_ACTIVE_PATHS = ['/tools/sign-pdf', '/nda-esign', '/nda-generator', '/nda-templates'];
 
 /** URL fragment for a group heading on a hub page, e.g. 'Organise & edit' -> 'organise-edit'. */
 export function groupAnchor(group: string): string {

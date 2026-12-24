@@ -58,7 +58,7 @@ const HUB_CONFIGS: HubConfig[] = [
   {
     id: 'image',
     description:
-      'Convert iPhone HEIC photos to JPG or PNG, resize images to exact pixels, shrink photos to a target size and make QR codes.',
+      'Convert iPhone HEIC photos to JPG or PNG, resize images to exact pixels, compress many photos at once or to a set size, and make QR codes.',
     metaTitle: () => 'Free Image Tools – HEIC to JPG, Resize, QR | PDFKitFree',
     metaDescription:
       'Free image tools: convert HEIC to JPG or PNG, resize photos, compress images to a set KB size and make QR codes. Runs in your browser, nothing uploaded.',

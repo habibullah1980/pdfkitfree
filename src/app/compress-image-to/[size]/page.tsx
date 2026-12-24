@@ -39,7 +39,7 @@ export default function CompressImageToSizePage({ params }: Props) {
       path={`/compress-image-to/${t.slug}`}
       privacyNote="Runs in your browser"
       breadcrumbs={[
-        { label: 'Image tools', href: '/compress-image-to/100kb' },
+        { label: 'Compress image', href: '/compress-image' },
         { label: `To ${t.label}`, href: `/compress-image-to/${t.slug}` },
       ]}
       steps={[
@@ -65,10 +65,10 @@ export default function CompressImageToSizePage({ params }: Props) {
           a: 'That is rare, but if it happens we show the smallest size we reached instead of pretending it worked.',
         },
       ]}
-      others={IMAGE_SIZE_TARGETS.filter((o) => o.slug !== t.slug).map((o) => ({
+      others={[{ href: '/compress-image', label: 'Compress many images at once' }, ...IMAGE_SIZE_TARGETS.filter((o) => o.slug !== t.slug).map((o) => ({
         href: `/compress-image-to/${o.slug}`,
         label: `Compress image to ${o.label}`,
-      }))}
+      }))]}
       advice={getImageSizeAdvice(t)}
       guide={{ href: '/blog/how-to-compress-an-image-to-50kb', label: 'How to compress a photo for online applications' }}
       ownLevel={{ href: '/tools/jpg-to-pdf', label: 'Turn images into a PDF' }}

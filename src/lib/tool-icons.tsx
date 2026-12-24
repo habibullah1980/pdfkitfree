@@ -353,6 +353,12 @@ export const TOOL_ICON_MAP: Record<string, ToolIconConfig> = {
     bgClass: 'bg-teal-50 border-teal-100 group-hover:bg-teal-100/70',
     label: 'NDA & eSign icon',
   },
+  'nda-templates': {
+    icon: FileText,
+    colorClass: 'text-teal-700',
+    bgClass: 'bg-teal-50 border-teal-100 group-hover:bg-teal-100/70',
+    label: 'NDA templates icon',
+  },
   'ai': {
     icon: Bot,
     colorClass: 'text-indigo-600',

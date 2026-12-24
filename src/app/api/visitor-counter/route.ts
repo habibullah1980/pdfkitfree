@@ -13,6 +13,7 @@ const PUBLIC_PAGE_PREFIXES = [
   '/video-compressor',
   '/nda-esign',
   '/nda-generator',
+  '/nda-templates',
   '/blog',
   '/about',
   '/contact',
