@@ -15,10 +15,11 @@ const GROUP_DOTS = ['bg-[#6C61EE]', 'bg-[#2CC59A]', 'bg-[#FFC83D]', 'bg-[#FF8A65
 const PDF_GROUPS = getNavCategory('pdf').groups;
 const PDF_TOOLS = getToolsByCategory('pdf');
 
-/** "More free tools": 3 video, 3 image, 1 developer, 1 text. */
+/** "More free tools": 3 video, 2 image, 1 file sharing, 1 developer, 1 text. */
 const MORE_TOOLS = [
   ...getPopularTools('video', 3),
-  ...getPopularTools('image', 3),
+  ...getPopularTools('image', 2),
+  ...getPopularTools('share', 1),
   ...getPopularTools('developer', 1),
   ...getPopularTools('text', 1),
 ];
@@ -27,6 +28,7 @@ const POPULAR_CHIPS = [
   ...getPopularTools('pdf', 4),
   ...getPopularTools('video', 1),
   ...getPopularTools('image', 1),
+  ...getPopularTools('share', 1),
 ];
 
 export default function HomePage() {

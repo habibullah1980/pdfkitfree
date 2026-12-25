@@ -134,6 +134,15 @@ async function main() {
     assert.ok(post.excerpt.length <= 160, `${post.slug} description is ${post.excerpt.length} characters`);
   }
 
+  /* Share files: linked from the guides, and no claim that the file stays on the device */
+  const sharePage = fs.readFileSync(path.join(process.cwd(), 'src', 'app', 'share-files', 'page.tsx'), 'utf8');
+  for (const [, slug] of Array.from(sharePage.matchAll(/href: '\/blog\/([^']+)'/g))) {
+    const post = getBlogPostBySlug(slug);
+    assert.ok(post, `/share-files links to unknown guide ${slug}`);
+    assert.equal(post.primaryToolHref, '/share-files', `${slug} must lead back to /share-files`);
+  }
+  assert.ok(sharePage.includes('shareNote='), '/share-files sends files away, so the default share text is wrong for it');
+
   /* Category pages: enough text, and links that work */
   for (const hub of CATEGORY_HUBS) {
     const c = HUB_CONTENT[hub.id];

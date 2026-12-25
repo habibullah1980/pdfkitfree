@@ -8,11 +8,11 @@ import { SITE_CONFIG } from '@/lib/site-config';
  * Lets visitors pass a tool on to friends or colleagues. Uses the phone's own share sheet
  * when there is one, otherwise offers WhatsApp, X, Facebook, LinkedIn and copy link.
  */
-export function ShareTool({ title, path }: { title: string; path: string }) {
+export function ShareTool({ title, path, note = 'free, and the file never leaves your device' }: { title: string; path: string; note?: string }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const url = `${SITE_CONFIG.url}${path}`;
-  const text = `${title}: free, and the file never leaves your device`;
+  const text = `${title}: ${note}`;
 
   const share = async () => {
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {

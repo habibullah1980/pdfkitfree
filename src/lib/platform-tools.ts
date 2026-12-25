@@ -596,7 +596,7 @@ const OTHER_TOOLS: PlatformToolDefinition[] = [
     href: '/share-files',
     title: 'Share Files Between Devices',
     navLabel: 'Share files',
-    shortDescription: 'Send files straight from one device to another with a code or QR.',
+    shortDescription: 'Send files peer to peer, from one device to another, with a code or QR.',
     category: 'share',
     group: 'Share',
     popularRank: 1,
