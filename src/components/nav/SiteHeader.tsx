@@ -107,7 +107,7 @@ export function Header({ aiEnabled = false }: { aiEnabled?: boolean }) {
                 aria-current={shareActive ? 'page' : undefined}
                 className={`${navItem} ${focusRing} ${shareActive ? activeFill : `${textPrimary} ${hoverFill}`}`}
               >
-                Share files
+                File sharing
               </Link>
               <Link
                 href="/pricing"

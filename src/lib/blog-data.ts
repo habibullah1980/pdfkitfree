@@ -558,7 +558,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'Shorter clips look much better at small sizes. A 30 second clip at 10 MB looks good; a 10 minute clip at 10 MB will not.',
           'For longer videos, share a link from a cloud drive instead of attaching the file. If you are both online, you can also send it directly from your device to theirs.',
         ],
-        links: [{ label: 'Send a file straight to another device', href: '/share-files' }],
+        links: [{ label: 'File sharing straight to another device', href: '/share-files' }],
       },
     ],
     faqs: [
@@ -1065,7 +1065,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'For a whole wedding or match, share a link from a cloud drive. Compressing an hour of video to chat size leaves very little to look at.',
           'If the other person is online at the same time, you can also send the original straight to their device, without making it smaller.',
         ],
-        links: [{ label: 'Send a video straight to another device', href: '/share-files' }],
+        links: [{ label: 'Sharing files straight to another device', href: '/share-files' }],
       },
     ],
     faqs: [
@@ -1522,23 +1522,23 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Tutorials',
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'share-files',
-    primaryToolName: 'Share Files',
+    primaryToolName: 'File Sharing',
     primaryToolHref: '/share-files',
     ctaText: 'Free, no app and no account. Files go straight from one device to the other and are not uploaded to our server.',
     relatedToolSlugs: ['share-files', 'heic-to-jpg', 'compress-image', 'video-compressor'],
     relatedPostSlugs: ['airdrop-alternative-for-android-and-windows', 'how-to-convert-heic-to-jpg', 'how-to-compress-video-for-whatsapp'],
     content: [
       'You took a video on your phone and need it on your computer, but the cable is somewhere else. You do not need it. If both devices are online, the browser you already have can do the job.',
-      'The steps below use our free Share Files page. The files go directly from the phone to the computer, peer to peer, and are not uploaded to our server.',
+      'The steps below use our free File Sharing page. The files go directly from the phone to the computer, peer to peer, and are not uploaded to our server.',
     ],
     sections: [
       {
         heading: 'Step 1: Choose the files on your phone',
         body: [
-          'Open Share Files in the browser on your phone and tap Choose files. You can pick up to 100 photos, videos or documents at a time.',
+          'Open File Sharing in the browser on your phone and tap Choose files. You can pick up to 100 photos, videos or documents at a time.',
           'Tap Get a code. The phone shows a code of six letters and numbers. It works once and stops working after 10 minutes if nobody uses it.',
         ],
-        links: [{ label: 'Open Share Files', href: '/share-files' }],
+        links: [{ label: 'Open File Sharing', href: '/share-files' }],
       },
       {
         heading: 'Step 2: Connect your computer',
@@ -1595,7 +1595,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Tutorials',
     author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'share-files',
-    primaryToolName: 'Share Files',
+    primaryToolName: 'File Sharing',
     primaryToolHref: '/share-files',
     ctaText: 'Free, no app and no account. Files go straight from one device to the other and are not uploaded to our server.',
     relatedToolSlugs: ['share-files', 'heic-to-jpg', 'video-compressor', 'qr-code-generator'],
@@ -1625,11 +1625,11 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Peer to peer sharing in the browser',
         body: [
-          'Our Share Files page needs no app and no account. Open it on the first device, choose your files and get a code. On the second device, scan the QR code or type the code, then accept the files.',
+          'Our File Sharing page needs no app and no account. Open it on the first device, choose your files and get a code. On the second device, scan the QR code or type the code, then accept the files.',
           'The files go straight from one browser to the other and are not uploaded to our server. Unlike AirDrop, the devices do not have to be in the same room.',
           'There are limits. Both pages must stay open, an interrupted file starts again from the beginning, and some strict office, school or mobile networks block direct connections. So far we have tested it with the browser engine used by Chrome and Edge, so on an iPhone or in Safari or Firefox, try one small file first.',
         ],
-        links: [{ label: 'Share files between two devices', href: '/share-files' }],
+        links: [{ label: 'Sharing files between two devices', href: '/share-files' }],
       },
       {
         heading: 'Cloud drives and chat apps',
@@ -1648,7 +1648,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     faqs: [
       { question: 'Can I use AirDrop on Windows?', answer: 'No. Apple does not offer AirDrop for Windows. Use a browser page that shares files, a cloud drive or a cable instead.' },
-      { question: 'Can I send files from Android to an iPhone?', answer: 'Yes, in several ways. Some newer Android phones can do it with Quick Share and AirDrop. Otherwise use a cloud link, or try our Share Files page with one small file first.' },
+      { question: 'Can I send files from Android to an iPhone?', answer: 'Yes, in several ways. Some newer Android phones can do it with Quick Share and AirDrop. Otherwise use a cloud link, or try our File Sharing page with one small file first.' },
       { question: 'Is there a file size limit?', answer: 'Our page sets no limit, but files over about 1 GB can fail unless the receiving computer uses Chrome or Edge and saves straight into a folder.' },
     ],
   },
