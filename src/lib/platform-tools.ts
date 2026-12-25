@@ -590,6 +590,21 @@ const OTHER_TOOLS: PlatformToolDefinition[] = [
     isNewM1A: true,
     badge: 'New',
   },
+  {
+    id: 'share-files',
+    slug: 'share-files',
+    href: '/share-files',
+    title: 'Share Files Between Devices',
+    navLabel: 'Share files by code',
+    shortDescription: 'Send files straight from one device to another with a code or QR.',
+    category: 'text',
+    group: 'Share',
+    popularRank: 6,
+    keywords: ['share', 'send', 'transfer', 'file', 'files', 'p2p', 'peer to peer', 'phone to pc', 'airdrop', 'wifi', 'large files', 'device', 'qr'],
+    isImplemented: true,
+    isPrimary: true,
+    badge: 'New',
+  },
   // eSign
   {
     id: 'nda-esign',

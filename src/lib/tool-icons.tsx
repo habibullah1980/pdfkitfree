@@ -73,6 +73,7 @@ import {
   // Fallback
   File,
   LucideIcon,
+  MonitorSmartphone,
 } from 'lucide-react';
 
 export interface ToolIconConfig {
@@ -407,6 +408,7 @@ export const TOOL_ICON_MAP: Record<string, ToolIconConfig> = {
   'html-to-markdown': { icon: Code, colorClass: 'text-purple-600', bgClass: 'bg-purple-50 border-purple-100', label: 'HTML to Markdown icon' },
   'markdown-to-word': { icon: FileText, colorClass: 'text-blue-700', bgClass: 'bg-blue-50 border-blue-100', label: 'Markdown to Word icon' },
   'invoice-generator': { icon: Receipt, colorClass: 'text-emerald-600', bgClass: 'bg-emerald-50 border-emerald-100', label: 'Invoice generator icon' },
+  'share-files': { icon: MonitorSmartphone, colorClass: 'text-purple-600', bgClass: 'bg-purple-50 border-purple-100', label: 'Share files between devices icon' },
 
   // --- PHASE 1 NEW PDF TOOLS ---
   'edit-pdf-metadata': { icon: Tags, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'Edit PDF metadata icon' },
