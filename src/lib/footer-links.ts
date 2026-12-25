@@ -35,6 +35,7 @@ export function getFooterColumns(aiEnabled: boolean): FooterColumn[] {
         { label: 'HEIC to JPG', href: '/heic-to-jpg' },
         { label: 'Compress image', href: '/compress-image' },
         { label: 'NDA templates', href: '/nda-templates' },
+        { label: 'Share files between devices', href: '/share-files' },
       ],
     },
     {
