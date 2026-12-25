@@ -4,7 +4,7 @@ import { getCategoryCount, type NavCategoryId } from '@/lib/platform-tools';
 import { getNavCategory, type NavCategory } from '@/lib/nav-categories';
 
 export interface CategoryHubDefinition {
-  id: Exclude<NavCategoryId, 'esign'>;
+  id: Exclude<NavCategoryId, 'share' | 'esign'>;
   /** Route without the leading slash. */
   slug: string;
   /** H1 and breadcrumb label (from NAV_CATEGORIES). */
@@ -77,7 +77,7 @@ const HUB_CONFIGS: HubConfig[] = [
   {
     id: 'text',
     description:
-      'Count words and characters, write Markdown with a live preview, convert HTML to Markdown, export Markdown to Word, create PDF invoices and send files to another device.',
+      'Count words and characters, write Markdown with a live preview, convert HTML to Markdown, export Markdown to Word and create PDF invoices.',
     metaTitle: () => 'Free Text Tools – Word Counter, Markdown | PDFKitFree',
     metaDescription:
       'Free text tools: word and character counter, Markdown editor, HTML to Markdown, Markdown to Word and a PDF invoice generator. Runs in your browser, free.',

@@ -6,6 +6,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, LogOut, Search } from 'lucide-re
 import { ESIGN_MENU, TOOL_CATEGORIES_NAV } from '@/lib/nav-categories';
 import { getCategoryCount, getPopularTools, getToolsByGroup, type NavCategoryId } from '@/lib/platform-tools';
 import { getAccountLinks, type AccountUser } from './AccountMenu';
+import { SHARE_PATH } from './nav-active';
 import { brandLink, focusRing, hoverFill, textPrimary, textSecondary } from './styles';
 
 interface MobileDrawerProps {
@@ -156,6 +157,11 @@ export function MobileDrawer({ open, onClose, onOpenSearch, pathname, user, onLo
 
               <div className="my-3 h-px bg-[#ECEBF8] dark:bg-white/10" aria-hidden="true" />
               <ul>
+                <li>
+                  <Link {...linkProps(SHARE_PATH)} className={`${rowClass} ${textPrimary}`}>
+                    Share files
+                  </Link>
+                </li>
                 <li>
                   <Link {...linkProps('/pricing')} className={`${rowClass} ${textPrimary}`}>
                     Pricing
