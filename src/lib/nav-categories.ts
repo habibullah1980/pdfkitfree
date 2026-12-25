@@ -62,7 +62,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     label: 'Image & QR',
     hubHref: '/image-tools',
     hubTitle: 'Image & QR tools',
-    blurb: 'Convert iPhone photos, resize, shrink to a size, make QR codes.',
+    blurb: 'Remove backgrounds, read text, convert, crop, resize and compress.',
     groups: ['Convert', 'Edit', 'Create'],
     icon: ImageIcon,
     chipClass: 'bg-[#047857] text-white',
@@ -86,7 +86,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     label: 'Text & docs',
     hubHref: '/text-tools',
     hubTitle: 'Text & document tools',
-    blurb: 'Count words, write Markdown, export Word files, make invoices.',
+    blurb: 'Make a resume or invoice, count words, turn text into PDF or Word.',
     groups: ['Write', 'Convert', 'Business'],
     icon: Type,
     chipClass: 'bg-[#6D28D9] text-white',
@@ -125,11 +125,12 @@ export const ESIGN_MENU: EsignMenuItem[] = [
   { label: 'Sign a PDF', description: 'Draw, type or upload your signature.', href: '/tools/sign-pdf' },
   { label: 'Create an NDA', description: 'Mutual, one-way or employee. Fill in a form.', href: '/nda-esign?tab=generate' },
   { label: 'NDA templates', description: 'Download in Word or PDF, no account needed.', href: '/nda-templates' },
+  { label: 'Contract templates', description: 'Contractor, rental and job offer letters.', href: '/contract-templates' },
   { label: 'Upload & sign an NDA', description: 'Sign an NDA or contract you already have.', href: '/nda-generator' },
 ];
 
 /** Routes that light up the eSign menu button. */
-export const ESIGN_ACTIVE_PATHS = ['/tools/sign-pdf', '/nda-esign', '/nda-generator', '/nda-templates'];
+export const ESIGN_ACTIVE_PATHS = ['/tools/sign-pdf', '/nda-esign', '/nda-generator', '/nda-templates', '/contract-templates'];
 
 /** URL fragment for a group heading on a hub page, e.g. 'Organise & edit' -> 'organise-edit'. */
 export function groupAnchor(group: string): string {

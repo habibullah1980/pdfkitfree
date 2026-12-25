@@ -12,7 +12,7 @@ export default function PdfToolsHubPage() {
     <CategoryHubLayout hub={hub}>
       <section className="mt-12" id="esign">
         <h2 className="font-display text-xl font-bold text-ink">eSign</h2>
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ESIGN_MENU.map((item) => (
             <Link
               key={item.href}

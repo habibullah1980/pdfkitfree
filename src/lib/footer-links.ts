@@ -35,6 +35,8 @@ export function getFooterColumns(aiEnabled: boolean): FooterColumn[] {
         { label: 'HEIC to JPG', href: '/heic-to-jpg' },
         { label: 'Compress image', href: '/compress-image' },
         { label: 'NDA templates', href: '/nda-templates' },
+        { label: 'Remove background', href: '/remove-background' },
+        { label: 'Resume maker', href: '/resume-maker' },
         { label: 'File sharing between devices', href: '/share-files' },
       ],
     },

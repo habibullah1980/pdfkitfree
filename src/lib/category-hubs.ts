@@ -58,10 +58,10 @@ const HUB_CONFIGS: HubConfig[] = [
   {
     id: 'image',
     description:
-      'Convert iPhone HEIC photos to JPG or PNG, resize images to exact pixels, compress many photos at once or to a set size, and make QR codes.',
-    metaTitle: () => 'Free Image Tools – HEIC to JPG, Resize, QR | PDFKitFree',
+      'Remove the background from a photo, read text in pictures, convert iPhone HEIC photos, crop, rotate, resize and compress images, and make QR codes.',
+    metaTitle: () => 'Free Image Tools – Background, OCR, Resize | PDFKitFree',
     metaDescription:
-      'Free image tools: convert HEIC to JPG or PNG, resize photos, compress images to a set KB size and make QR codes. Runs in your browser, nothing uploaded.',
+      'Free image tools: remove backgrounds, copy text from photos, convert HEIC to JPG, crop, resize and compress images. Runs in your browser, nothing uploaded.',
     sizeRoute: 'compress-image-to',
     guideSlugs: ['how-to-compress-an-image-to-50kb', 'how-to-convert-heic-to-jpg', 'how-to-convert-jpg-to-pdf'],
   },
@@ -77,10 +77,10 @@ const HUB_CONFIGS: HubConfig[] = [
   {
     id: 'text',
     description:
-      'Count words and characters, write Markdown with a live preview, convert HTML to Markdown, export Markdown to Word and create PDF invoices.',
-    metaTitle: () => 'Free Text Tools – Word Counter, Markdown | PDFKitFree',
+      'Make a resume or invoice as a PDF, count words and characters, write Markdown with a live preview, and turn text or Markdown into PDF and Word files.',
+    metaTitle: () => 'Free Text Tools – Resume, Word Counter | PDFKitFree',
     metaDescription:
-      'Free text tools: word and character counter, Markdown editor, HTML to Markdown, Markdown to Word and a PDF invoice generator. Runs in your browser, free.',
+      'Free text tools: resume maker, invoice generator, word counter, Markdown editor, text to PDF, Markdown to PDF and Markdown to Word. Runs in your browser.',
     guideSlugs: [],
   },
 ];

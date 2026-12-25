@@ -4,6 +4,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import { SIZE_TARGETS, VIDEO_SIZE_TARGETS, IMAGE_SIZE_TARGETS } from '@/lib/size-targets';
 import { CATEGORY_HUBS } from '@/lib/category-hubs';
 import { NDA_TEMPLATE_PAGES } from '@/lib/nda-template-pages';
+import { CONTRACT_TEMPLATES } from '@/lib/contract-templates';
 import { getAvailableTools, getToolPagePath } from '@/lib/platform-tools';
 
 /**
@@ -23,6 +24,7 @@ export function buildSitemap(aiEnabled: boolean): MetadataRoute.Sitemap {
     ...VIDEO_SIZE_TARGETS.map((t) => `/compress-video-to/${t.slug}`),
     ...IMAGE_SIZE_TARGETS.map((t) => `/compress-image-to/${t.slug}`),
     ...NDA_TEMPLATE_PAGES.map((p) => `/nda-templates/${p.slug}`),
+    ...CONTRACT_TEMPLATES.map((t) => `/contract-templates/${t.slug}`),
     '/blog',
     '/about',
     '/contact',
