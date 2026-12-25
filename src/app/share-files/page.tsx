@@ -23,7 +23,7 @@ export default function ShareFilesPage() {
       intro="Send photos, videos, PDFs or any other file from one phone or computer to another. Connect the two with a short code or QR code, and the files go straight from browser to browser."
       path={PATH}
       privacyNote="Files are not uploaded to our server"
-      breadcrumbs={[{ label: 'Text & document tools', href: '/text-tools' }, { label: 'Share files' }]}
+      breadcrumbs={[{ label: 'All tools', href: '/all-tools' }, { label: 'Share files' }]}
       steps={[
         ['Choose your files', 'Add them on the device that has them, then press Get a code.'],
         ['Connect the other device', 'Scan the QR code with its camera, or open this page there and type the code.'],

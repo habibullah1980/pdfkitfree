@@ -13,7 +13,7 @@ import { EsignMenu } from './EsignMenu';
 import { AccountMenu } from './AccountMenu';
 import { SearchDialog } from './SearchDialog';
 import { MobileDrawer } from './MobileDrawer';
-import { categoryForPath, isEsignActive, isToolsActive } from './nav-active';
+import { SHARE_PATH, categoryForPath, isEsignActive, isShareActive, isToolsActive } from './nav-active';
 import { activeFill, focusRing, hoverFill, navItem, textPrimary, textSecondary } from './styles';
 
 type OpenMenu = 'tools' | 'esign' | 'account' | null;
@@ -69,6 +69,7 @@ export function Header({ aiEnabled = false }: { aiEnabled?: boolean }) {
 
   const toolsActive = isToolsActive(pathname);
   const esignActive = isEsignActive(pathname);
+  const shareActive = isShareActive(pathname);
   const pricingActive = pathname === '/pricing';
 
   return (
@@ -101,6 +102,13 @@ export function Header({ aiEnabled = false }: { aiEnabled?: boolean }) {
                 currentHref={currentHref}
                 onOpenChange={setMenu('esign')}
               />
+              <Link
+                href={SHARE_PATH}
+                aria-current={shareActive ? 'page' : undefined}
+                className={`${navItem} ${focusRing} ${shareActive ? activeFill : `${textPrimary} ${hoverFill}`}`}
+              >
+                Share files
+              </Link>
               <Link
                 href="/pricing"
                 aria-current={pricingActive ? 'page' : undefined}

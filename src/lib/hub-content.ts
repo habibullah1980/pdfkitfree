@@ -12,7 +12,7 @@ export interface HubContent {
   faqs: { question: string; answer: string }[];
 }
 
-export const HUB_CONTENT: Record<Exclude<NavCategoryId, 'esign'>, HubContent> = {
+export const HUB_CONTENT: Record<Exclude<NavCategoryId, 'share' | 'esign'>, HubContent> = {
   pdf: {
     heading: 'Which PDF tool do you need?',
     picks: [
@@ -91,11 +91,10 @@ export const HUB_CONTENT: Record<Exclude<NavCategoryId, 'esign'>, HubContent> = 
       { need: 'Markdown that others open in Word', text: 'Export a .docx file. Headings, lists, tables and code blocks are kept.', href: '/markdown-to-word', label: 'Markdown to Word' },
       { need: 'Web page content in Markdown', text: 'Paste the HTML and get clean Markdown, including tables and links.', href: '/html-to-markdown', label: 'HTML to Markdown' },
       { need: 'An invoice for a client', text: 'Fill in the details, tax and logo, then download a PDF invoice.', href: '/invoice-generator', label: 'Invoice generator' },
-      { need: 'A file on the wrong device', text: 'Send it straight to your other phone or computer with a short code or QR code. It is not stored on our server.', href: '/share-files', label: 'Share files between devices' },
       { need: 'Text that is stuck in a PDF', text: 'Extract it as plain text, or use OCR first if the PDF is a scan.', href: '/tools/extract-text', label: 'Extract text from PDF' },
     ],
     faqs: [
-      { question: 'Is my text saved or uploaded?', answer: 'No. The text and document tools run in your browser. The file sharing tool sends files straight to the device you connect, not to our server. Copy or download your work before you close the tab.' },
+      { question: 'Is my text saved or uploaded?', answer: 'No. The text and document tools run in your browser. Copy or download your work before you close the tab.' },
       { question: 'Does the word counter include spaces?', answer: 'It shows the number of characters both with and without spaces, so you can use the one your form asks for.' },
       { question: 'Can I open the Word file in Google Docs?', answer: 'Yes. Upload the .docx file to Google Drive and open it with Google Docs.' },
       { question: 'Can I put my own logo on an invoice?', answer: 'Yes. Add a PNG or JPG logo up to 5 MB. We do not add our own branding or a watermark.' },

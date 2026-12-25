@@ -1,8 +1,8 @@
 import { TOOLS } from '@/lib/tools';
 import { NAV_CATEGORIES } from '@/lib/nav-categories';
 
-/** The five tool categories plus eSign. Every tool belongs to exactly one. */
-export type NavCategoryId = 'pdf' | 'video' | 'image' | 'developer' | 'text' | 'esign';
+/** The five tool categories plus file sharing and eSign. Every tool belongs to exactly one. */
+export type NavCategoryId = 'pdf' | 'video' | 'image' | 'developer' | 'text' | 'share' | 'esign';
 
 export interface PlatformToolDefinition {
   id: string;
@@ -595,11 +595,11 @@ const OTHER_TOOLS: PlatformToolDefinition[] = [
     slug: 'share-files',
     href: '/share-files',
     title: 'Share Files Between Devices',
-    navLabel: 'Share files by code',
+    navLabel: 'Share files',
     shortDescription: 'Send files straight from one device to another with a code or QR.',
-    category: 'text',
+    category: 'share',
     group: 'Share',
-    popularRank: 6,
+    popularRank: 1,
     keywords: ['share', 'send', 'transfer', 'file', 'files', 'p2p', 'peer to peer', 'phone to pc', 'airdrop', 'wifi', 'large files', 'device', 'qr'],
     isImplemented: true,
     isPrimary: true,
@@ -750,7 +750,7 @@ export function getSearchDefaults(opts?: ToolQueryOptions): PlatformToolDefiniti
   return rows;
 }
 
-const CATEGORY_ORDER: NavCategoryId[] = ['pdf', 'video', 'image', 'developer', 'text', 'esign'];
+const CATEGORY_ORDER: NavCategoryId[] = ['pdf', 'video', 'image', 'developer', 'text', 'share', 'esign'];
 
 function wordStarts(text: string, q: string): boolean {
   return text
