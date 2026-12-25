@@ -97,10 +97,11 @@ export const HUB_CONTENT: Record<Exclude<NavCategoryId, 'esign'>, HubContent> = 
       { need: 'A resume for a job application', text: 'Fill in the form, choose one of three designs and download a PDF. A photo is optional.', href: '/resume-maker', label: 'Resume maker' },
       { need: 'Notes or a text file as a PDF', text: 'Paste the text and choose the letters, size and margins. For Markdown, use Markdown to PDF.', href: '/text-to-pdf', label: 'Text to PDF' },
       { need: 'An invoice for a client', text: 'Fill in the details, tax and logo, then download a PDF invoice.', href: '/invoice-generator', label: 'Invoice generator' },
+      { need: 'A file on the wrong device', text: 'Send it straight to your other phone or computer with a short code or QR code. It is not stored on our server.', href: '/share-files', label: 'Share files between devices' },
       { need: 'Text that is stuck in a PDF', text: 'Extract it as plain text, or use OCR first if the PDF is a scan.', href: '/tools/extract-text', label: 'Extract text from PDF' },
     ],
     faqs: [
-      { question: 'Is my text saved or uploaded?', answer: 'No. The text and document tools run in your browser. Copy or download your work before you close the tab. Only the resume maker keeps your text, in your own browser, so you can continue later.' },
+      { question: 'Is my text saved or uploaded?', answer: 'No. The text and document tools run in your browser. The file sharing tool sends files straight to the device you connect, not to our server. Copy or download your work before you close the tab. Only the resume maker keeps your text, in your own browser, so you can continue later.' },
       { question: 'Does the word counter include spaces?', answer: 'It shows the number of characters both with and without spaces, so you can use the one your form asks for.' },
       { question: 'Can I open the Word file in Google Docs?', answer: 'Yes. Upload the .docx file to Google Drive and open it with Google Docs.' },
       { question: 'Can I put my own logo on an invoice?', answer: 'Yes. Add a PNG or JPG logo up to 5 MB. We do not add our own branding or a watermark.' },

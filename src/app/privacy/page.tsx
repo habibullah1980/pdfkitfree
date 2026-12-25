@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="max-w-3xl mb-8">
           <span className="text-xs font-semibold uppercase tracking-wider text-teal-700">
-            Last Updated &amp; Effective: October 2026
+            Last Updated &amp; Effective: December 2026
           </span>
           <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
             Privacy Policy &amp; Data Protection
@@ -66,6 +66,7 @@ export default function PrivacyPolicyPage() {
                   <li><em>AI Document Assistant:</em> When you interact with our AI Assistant, document text extracts and prompts you explicitly submit are processed via secure server-side APIs to generate answers and summaries. These inputs are used strictly to fulfill your immediate request and are not used to train public machine learning models.</li>
                   <li><em>Multi-Party NDA eSign:</em> If you utilize our &quot;Send for Signature&quot; workflow to invite third-party signatories, the contract metadata, audit timestamps, and document hashes are securely stored on encrypted servers to enable counterparties to sign via their private expiring link.</li>
                   <li><em>Server-Assisted Video Compression:</em> If your device does not support browser hardware video transcoding, video processing may utilize ephemeral server-side compute where uploaded files are automatically purged immediately after download.</li>
+                  <li><em>File Sharing Between Devices:</em> Files you share go directly from one browser to the other and do not pass through our servers. To connect the two devices, our server briefly holds technical connection details, which include their network (IP) addresses. These are deleted once the devices connect; if they do not connect, they expire within minutes and are then removed. Public address-lookup (STUN) servers run by Cloudflare and Google see your IP address when you connect, and the two devices can see each other&apos;s. None of these services receive your files.</li>
                 </ul>
               </li>
             </ul>

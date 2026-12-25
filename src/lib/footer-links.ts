@@ -37,6 +37,7 @@ export function getFooterColumns(aiEnabled: boolean): FooterColumn[] {
         { label: 'NDA templates', href: '/nda-templates' },
         { label: 'Remove background', href: '/remove-background' },
         { label: 'Resume maker', href: '/resume-maker' },
+        { label: 'Share files between devices', href: '/share-files' },
       ],
     },
     {

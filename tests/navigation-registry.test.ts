@@ -38,8 +38,8 @@ function run() {
   const available = getAvailableTools();
 
   // 1. Size and uniqueness
-  assert.equal(available.length, 89, `Registry must have 89 tools (excluding requires-ai), found ${available.length}`);
-  assert.equal(getTotalToolCount(), 89);
+  assert.equal(available.length, 90, `Registry must have 90 tools (excluding requires-ai), found ${available.length}`);
+  assert.equal(getTotalToolCount(), 90);
   for (const key of ['id', 'href', 'slug'] as const) {
     const values = all.map((t) => t[key]);
     const dupes = values.filter((v, i) => values.indexOf(v) !== i);
@@ -54,7 +54,7 @@ function run() {
   }
 
   // 3. Category counts
-  const expected: Record<NavCategoryId, number> = { pdf: 47, video: 7, image: 13, developer: 10, text: 8, esign: 4 };
+  const expected: Record<NavCategoryId, number> = { pdf: 47, video: 7, image: 13, developer: 10, text: 9, esign: 4 };
   for (const [cat, count] of Object.entries(expected) as [NavCategoryId, number][]) {
     assert.equal(getCategoryCount(cat), count, `Category ${cat} should have ${count} tools`);
   }
