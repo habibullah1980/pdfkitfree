@@ -556,8 +556,9 @@ export const BLOG_POSTS: BlogPost[] = [
         body: [
           'Trim the clip first. Every second you cut leaves more of the budget for the seconds you keep.',
           'Shorter clips look much better at small sizes. A 30 second clip at 10 MB looks good; a 10 minute clip at 10 MB will not.',
-          'For longer videos, share a link from a cloud drive instead of attaching the file.',
+          'For longer videos, share a link from a cloud drive instead of attaching the file. If you are both online, you can also send it directly from your device to theirs.',
         ],
+        links: [{ label: 'File sharing straight to another device', href: '/share-files' }],
       },
     ],
     faqs: [
@@ -1022,7 +1023,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolHref: '/video-compressor',
     ctaText: 'Free, no watermark and no account. Most videos are compressed on your own device.',
     relatedToolSlugs: ['video-compressor', 'video-trimmer', 'video-muter', 'video-rotator'],
-    relatedPostSlugs: ['how-to-compress-video-without-losing-quality', 'how-to-compress-a-video-for-email'],
+    relatedPostSlugs: ['how-to-compress-video-without-losing-quality', 'how-to-compress-a-video-for-email', 'how-to-send-files-from-phone-to-pc-without-cable'],
     content: [
       'When you send a video in a WhatsApp chat, the app compresses it so that it travels quickly. A clip that looked sharp on your phone can look soft on the other side.',
       'You get a better result when you prepare the clip yourself and choose how it is sent.',
@@ -1062,7 +1063,9 @@ export const BLOG_POSTS: BlogPost[] = [
           'Check the length and size first. WhatsApp has limits for both, and they change between versions, so the message in the app is the best guide.',
           'Choose MP4 as the output format. Some browsers can only save WebM, and not every phone plays WebM in a chat. The compressor shows you which format you got.',
           'For a whole wedding or match, share a link from a cloud drive. Compressing an hour of video to chat size leaves very little to look at.',
+          'If the other person is online at the same time, you can also send the original straight to their device, without making it smaller.',
         ],
+        links: [{ label: 'Sharing files straight to another device', href: '/share-files' }],
       },
     ],
     faqs: [
@@ -1410,7 +1413,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolHref: '/heic-to-jpg',
     ctaText: 'Free, up to 50 photos at once. Your photos are converted in your browser and are not uploaded.',
     relatedToolSlugs: ['heic-to-jpg', 'heic-to-png', 'image-to-pdf', 'resize-image'],
-    relatedPostSlugs: ['how-to-compress-an-image-to-50kb', 'how-to-convert-jpg-to-pdf'],
+    relatedPostSlugs: ['how-to-compress-an-image-to-50kb', 'how-to-convert-jpg-to-pdf', 'airdrop-alternative-for-android-and-windows'],
     content: [
       'iPhones and iPads save photos as HEIC files by default. The format keeps photos small, but some websites, forms and older programs do not accept it.',
       'You can convert the photos you already have, and change one setting so that new ones are JPG.',
@@ -1507,6 +1510,146 @@ export const BLOG_POSTS: BlogPost[] = [
       { question: 'Why does my PDF turn back after I close it?', answer: 'Your reader changed only the view on your screen. Save the rotation in the file with a rotate tool to keep it.' },
       { question: 'Can I rotate a PDF on a phone?', answer: 'Yes. The tool works in the browser on iPhone and Android.' },
       { question: 'Does rotating make the text blurry?', answer: 'No. The file only stores a new direction for the page. The content is not changed.' },
+    ],
+  },
+  {
+    slug: 'how-to-send-files-from-phone-to-pc-without-cable',
+    title: 'How to Send Files from Phone to PC Without a Cable',
+    seoTitle: 'Send Files from Phone to PC Without Cable | PDFKitFree',
+    excerpt: 'Move photos, videos and documents from your phone to a computer without a USB cable or an app. Three easy steps in the browser, plus other ways that work.',
+    date: '2026-12-25',
+    readTime: '4 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'share-files',
+    primaryToolName: 'File Sharing',
+    primaryToolHref: '/share-files',
+    ctaText: 'Free, no app and no account. Files go straight from one device to the other and are not uploaded to our server.',
+    relatedToolSlugs: ['share-files', 'heic-to-jpg', 'compress-image', 'video-compressor'],
+    relatedPostSlugs: ['airdrop-alternative-for-android-and-windows', 'how-to-convert-heic-to-jpg', 'how-to-compress-video-for-whatsapp'],
+    content: [
+      'You took a video on your phone and need it on your computer, but the cable is somewhere else. You do not need it. If both devices are online, the browser you already have can do the job.',
+      'The steps below use our free File Sharing page. The files go directly from the phone to the computer, peer to peer, and are not uploaded to our server.',
+    ],
+    sections: [
+      {
+        heading: 'Step 1: Choose the files on your phone',
+        body: [
+          'Open File Sharing in the browser on your phone and tap Choose files. You can pick up to 100 photos, videos or documents at a time.',
+          'Tap Get a code. The phone shows a code of six letters and numbers. It works once and stops working after 10 minutes if nobody uses it.',
+        ],
+        links: [{ label: 'Open File Sharing', href: '/share-files' }],
+      },
+      {
+        heading: 'Step 2: Connect your computer',
+        body: [
+          'Open the same page on the computer and type the code. The two devices then connect to each other.',
+          'Leave the page open on both, and keep the phone unlocked until the transfer is done.',
+        ],
+      },
+      {
+        heading: 'Step 3: Accept and save',
+        body: [
+          'The computer shows the list of files. Accept them, wait for the progress bar and save.',
+          'For large videos, use Chrome or Edge on the computer and choose "Accept into a folder". The files are then written straight to your disk. Without it, files over about 1 GB can fail.',
+        ],
+      },
+      {
+        heading: 'From PC to phone',
+        body: [
+          'It works the same way in the other direction. Choose the files on the computer, get a code, and point the phone camera at the QR code. The page opens on the phone and connects by itself.',
+        ],
+      },
+      {
+        heading: 'If the devices do not connect',
+        body: [
+          'Put both on the same Wi-Fi and get a new code. This is also the fastest way, because the files usually stay inside your own network.',
+          'Some office, school, hotel and mobile networks block direct connections between devices. Turn on the hotspot of your phone, connect the computer to it and try again.',
+          'So far we have tested the page with the browser engine used by Chrome and Edge. In another browser or on an iPhone, send one small file first.',
+        ],
+      },
+      {
+        heading: 'Other ways without a cable',
+        body: [
+          'Quick Share: made by Google for Android phones, with an app for Windows PCs. A good choice if you move files to the same computer often.',
+          'A cloud drive, such as Google Drive, OneDrive or iCloud: slower, because the file is uploaded and then downloaded again, but the computer can be switched off while you send.',
+          'Email: fine for one small document. Gmail stops at 25 MB per message.',
+          'A cable is still the best option for a whole phone full of photos.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Can I send files from phone to PC without internet?', answer: 'Not with our page. Both devices need to be online to open it and to find each other. On the same Wi-Fi, the files themselves usually travel inside your own network.' },
+      { question: 'Do photos lose quality?', answer: 'No. The computer gets the same file that the phone sent. Nothing is compressed on the way.' },
+      { question: 'Do I have to install an app?', answer: 'No. You need a browser on both devices, and no account.' },
+      { question: 'Why will my iPhone photo not open on Windows?', answer: 'It is probably a HEIC file. Convert it to JPG with our free HEIC to JPG tool.' },
+    ],
+  },
+  {
+    slug: 'airdrop-alternative-for-android-and-windows',
+    title: 'AirDrop Alternatives for Android and Windows',
+    seoTitle: 'AirDrop Alternative for Android & Windows | PDFKitFree',
+    excerpt: 'AirDrop is made for Apple devices. See what to use between Android and Windows, when Quick Share is enough, and how to share files in any mix of devices.',
+    date: '2026-12-25',
+    readTime: '4 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'share-files',
+    primaryToolName: 'File Sharing',
+    primaryToolHref: '/share-files',
+    ctaText: 'Free, no app and no account. Files go straight from one device to the other and are not uploaded to our server.',
+    relatedToolSlugs: ['share-files', 'heic-to-jpg', 'video-compressor', 'qr-code-generator'],
+    relatedPostSlugs: ['how-to-send-files-from-phone-to-pc-without-cable', 'how-to-compress-video-without-losing-quality'],
+    content: [
+      'AirDrop sends a file between two Apple devices in seconds. A Windows PC has no AirDrop, and most mixed pairs of devices need something else.',
+      'There are good free options. Which one fits depends on the two devices you have and on how often you share.',
+    ],
+    sections: [
+      {
+        heading: 'Quick answer',
+        body: [
+          'Android to Android: use Quick Share, which is built into most Android phones.',
+          'Android to your own Windows PC, often: install Quick Share for Windows.',
+          'Any other mix, someone else\'s computer, or no wish to install anything: use a page that shares files in the browser, such as ours.',
+          'Both people not online at the same time: use a cloud drive.',
+        ],
+      },
+      {
+        heading: 'Quick Share, the closest thing to AirDrop',
+        body: [
+          'Quick Share is Google\'s answer to AirDrop. It finds devices close to you over Bluetooth and sends the files over a direct connection. It works between Android phones, Chromebooks and Windows PCs.',
+          'Some newer Android phones can also share with AirDrop on an iPhone. Google says this depends on the device and the country, so look in the settings of your phone.',
+          'The devices have to be near each other, with Bluetooth and Wi-Fi switched on.',
+        ],
+      },
+      {
+        heading: 'Peer to peer sharing in the browser',
+        body: [
+          'Our File Sharing page needs no app and no account. Open it on the first device, choose your files and get a code. On the second device, scan the QR code or type the code, then accept the files.',
+          'The files go straight from one browser to the other and are not uploaded to our server. Unlike AirDrop, the devices do not have to be in the same room.',
+          'There are limits. Both pages must stay open, an interrupted file starts again from the beginning, and some strict office, school or mobile networks block direct connections. So far we have tested it with the browser engine used by Chrome and Edge, so on an iPhone or in Safari or Firefox, try one small file first.',
+        ],
+        links: [{ label: 'Sharing files between two devices', href: '/share-files' }],
+      },
+      {
+        heading: 'Cloud drives and chat apps',
+        body: [
+          'Google Drive, OneDrive and similar services keep a copy online, so the other person can download it tomorrow. You need an account, free space and time for the upload.',
+          'Chat apps are handy for a few pictures. Many of them compress photos and videos, so send the file as a document if you want the original quality.',
+        ],
+      },
+      {
+        heading: 'Which one is private?',
+        body: [
+          'Quick Share, AirDrop and peer to peer pages send the file directly, so no company has to store a copy. With a cloud drive or a chat app, the file passes through a server.',
+          'With any method, check who is receiving before you send. On our page a code works for one device only, so give it to nobody but the person who should get the files.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Can I use AirDrop on Windows?', answer: 'No. Apple does not offer AirDrop for Windows. Use a browser page that shares files, a cloud drive or a cable instead.' },
+      { question: 'Can I send files from Android to an iPhone?', answer: 'Yes, in several ways. Some newer Android phones can do it with Quick Share and AirDrop. Otherwise use a cloud link, or try our File Sharing page with one small file first.' },
+      { question: 'Is there a file size limit?', answer: 'Our page sets no limit, but files over about 1 GB can fail unless the receiving computer uses Chrome or Edge and saves straight into a folder.' },
     ],
   },
 ];

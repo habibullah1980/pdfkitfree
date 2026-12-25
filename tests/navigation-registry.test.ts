@@ -131,7 +131,7 @@ function run() {
   // File sharing: its own All Tools category and header link, not on a hub or in the Tools menu
   assert.deepEqual(getToolsByGroup('share').flatMap((g) => g.tools.map((t) => t.href)), [SHARE_PATH]);
   assert.ok(!TOOL_CATEGORIES_NAV.some((c) => c.id === 'share'));
-  assert.ok(isShareActive(SHARE_PATH) && !isToolsActive(SHARE_PATH), 'only the Share files link is active on its page');
+  assert.ok(isShareActive(SHARE_PATH) && !isToolsActive(SHARE_PATH), 'only the File sharing link is active on its page');
 
   // 11. eSign menu
   assert.deepEqual(ESIGN_MENU.map((i) => i.href), ['/tools/sign-pdf', '/nda-esign?tab=generate', '/nda-templates', '/contract-templates', '/nda-generator']);
