@@ -19,8 +19,12 @@ export interface SizeLandingProps {
   others: { href: string; label: string }[];
   ownLevel?: { href: string; label: string };
   /** Extra advice specific to this page. */
-  advice?: SizeAdvice;
-  guide?: GuideLinkProps;
+  advice?: SizeAdvice | SizeAdvice[];
+  guide?: GuideLinkProps | GuideLinkProps[];
+  /** Heading above the numbered steps. */
+  stepsTitle?: string;
+  /** What visitors say when they pass the page on, after the page name. */
+  shareNote?: string;
   /** Heading above the `others` links. */
   othersTitle?: string;
   children: React.ReactNode;
@@ -28,7 +32,7 @@ export interface SizeLandingProps {
 
 /** Shared layout for the "compress X to N size" landing pages. */
 export function SizeLanding(props: SizeLandingProps) {
-  const { heading, intro, path, privacyNote, breadcrumbs, steps, faqs, others, ownLevel, othersTitle = 'Other sizes', advice, guide, children } = props;
+  const { heading, intro, path, privacyNote, breadcrumbs, steps, faqs, others, ownLevel, othersTitle = 'Other sizes', stepsTitle = 'How it works', shareNote, advice = [], guide = [], children } = props;
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -57,14 +61,14 @@ export function SizeLanding(props: SizeLandingProps) {
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-teal-800 shadow-sm">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" /> {privacyNote}
             </span>
-            <ShareTool title={heading} path={path} />
+            <ShareTool title={heading} path={path} note={shareNote} />
           </div>
         </header>
 
         <div className="mb-16">{children}</div>
 
         <section className="mb-14">
-          <h2 className="text-2xl font-extrabold text-ink">How it works</h2>
+          <h2 className="text-2xl font-extrabold text-ink">{stepsTitle}</h2>
           <ol className="mt-5 grid gap-4 sm:grid-cols-3">
             {steps.map(([h, p], i) => (
               <li key={h} className="rounded-3xl border-[1.5px] border-[#ECEBF8] bg-white p-6">
@@ -76,7 +80,9 @@ export function SizeLanding(props: SizeLandingProps) {
           </ol>
         </section>
 
-        {advice && <AdviceSection {...advice} />}
+        {[advice].flat().map((a) => (
+          <AdviceSection key={a.heading} {...a} />
+        ))}
 
         <section className="mb-14">
           <h2 className="text-2xl font-extrabold text-ink">Questions</h2>
@@ -90,7 +96,9 @@ export function SizeLanding(props: SizeLandingProps) {
           </div>
         </section>
 
-        {guide && <GuideLink {...guide} />}
+        {[guide].flat().map((g) => (
+          <GuideLink key={g.href} {...g} />
+        ))}
 
         <section className="mb-6">
           <h2 className="text-2xl font-extrabold text-ink">{othersTitle}</h2>
