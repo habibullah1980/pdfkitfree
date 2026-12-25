@@ -1,11 +1,11 @@
-import { Code2, FileSignature, FileText, Image as ImageIcon, Type, Video, type LucideIcon } from 'lucide-react';
+import { Code2, FileSignature, FileText, Image as ImageIcon, MonitorSmartphone, Type, Video, type LucideIcon } from 'lucide-react';
 import type { NavCategoryId } from '@/lib/platform-tools';
 
 export interface NavCategory {
   id: NavCategoryId;
   /** Menu label, e.g. 'Developer & data'. */
   label: string;
-  /** Hub page (none for eSign). */
+  /** Hub page (none for file sharing and eSign). */
   hubHref?: string;
   /** Hub H1. */
   hubTitle?: string;
@@ -34,6 +34,16 @@ export const NAV_CATEGORIES: NavCategory[] = [
     chipClass: 'bg-[#4B3FE4] text-white',
     badgeClass: 'bg-[#EEEDFF] text-[#3326C4] dark:bg-white/10 dark:text-[#CFCBFF]',
     cardTintClass: 'bg-[#EEEDFF] hover:bg-[#E4E2FF] dark:bg-[#211E4A] dark:hover:bg-[#28245A]',
+  },
+  {
+    id: 'share',
+    label: 'File sharing',
+    blurb: 'Send files from one device to another.',
+    groups: ['Share'],
+    icon: MonitorSmartphone,
+    chipClass: 'bg-[#0369A1] text-white',
+    badgeClass: 'bg-[#E0F2FE] text-[#075985] dark:bg-white/10 dark:text-[#BAE6FD]',
+    cardTintClass: 'bg-[#E0F2FE] hover:bg-[#D0EBFD] dark:bg-[#14283A] dark:hover:bg-[#183046]',
   },
   {
     id: 'video',
@@ -76,8 +86,8 @@ export const NAV_CATEGORIES: NavCategory[] = [
     label: 'Text & docs',
     hubHref: '/text-tools',
     hubTitle: 'Text & document tools',
-    blurb: 'Make a resume or invoice, turn text into PDF, send files to a device.',
-    groups: ['Write', 'Convert', 'Business', 'Share'],
+    blurb: 'Make a resume or invoice, count words, turn text into PDF or Word.',
+    groups: ['Write', 'Convert', 'Business'],
     icon: Type,
     chipClass: 'bg-[#6D28D9] text-white',
     badgeClass: 'bg-[#F1E9FF] text-[#5B21B6] dark:bg-white/10 dark:text-[#DDD0FF]',
@@ -95,8 +105,8 @@ export const NAV_CATEGORIES: NavCategory[] = [
   },
 ];
 
-/** The five tool categories (everything except eSign), in menu order. */
-export const TOOL_CATEGORIES_NAV: NavCategory[] = NAV_CATEGORIES.filter((c) => c.id !== 'esign');
+/** The five tool categories, in menu order. File sharing and eSign have their own place in the header. */
+export const TOOL_CATEGORIES_NAV: NavCategory[] = NAV_CATEGORIES.filter((c) => c.id !== 'esign' && c.id !== 'share');
 
 export function getNavCategory(id: NavCategoryId): NavCategory {
   const cat = NAV_CATEGORIES.find((c) => c.id === id);

@@ -12,7 +12,8 @@ import {
   searchTools,
   type NavCategoryId,
 } from '../src/lib/platform-tools';
-import { NAV_CATEGORIES, ESIGN_MENU } from '../src/lib/nav-categories';
+import { NAV_CATEGORIES, ESIGN_MENU, TOOL_CATEGORIES_NAV } from '../src/lib/nav-categories';
+import { SHARE_PATH, isShareActive, isToolsActive } from '../src/components/nav/nav-active';
 import { CATEGORY_HUBS } from '../src/lib/category-hubs';
 import { TOOLS } from '../src/lib/tools';
 import { hasToolIcon } from '../src/lib/tool-icons';
@@ -54,7 +55,7 @@ function run() {
   }
 
   // 3. Category counts
-  const expected: Record<NavCategoryId, number> = { pdf: 47, video: 7, image: 13, developer: 10, text: 9, esign: 4 };
+  const expected: Record<NavCategoryId, number> = { pdf: 47, video: 7, image: 13, developer: 10, text: 8, share: 1, esign: 4 };
   for (const [cat, count] of Object.entries(expected) as [NavCategoryId, number][]) {
     assert.equal(getCategoryCount(cat), count, `Category ${cat} should have ${count} tools`);
   }
@@ -122,10 +123,15 @@ function run() {
     assert.equal(hub.indexable, hub.toolCount >= 3);
     assert.ok(routeHasPage(`/${hub.slug}`), `Hub page missing: /${hub.slug}`);
   }
-  for (const t of available.filter((x) => x.category !== 'esign')) {
+  for (const t of available.filter((x) => x.category !== 'esign' && x.category !== 'share')) {
     const hubs = CATEGORY_HUBS.filter((h) => getToolsByGroup(h.id).some((g) => g.tools.includes(t)));
     assert.equal(hubs.length, 1, `${t.id} appears on ${hubs.length} hubs`);
   }
+
+  // File sharing: its own All Tools category and header link, not on a hub or in the Tools menu
+  assert.deepEqual(getToolsByGroup('share').flatMap((g) => g.tools.map((t) => t.href)), [SHARE_PATH]);
+  assert.ok(!TOOL_CATEGORIES_NAV.some((c) => c.id === 'share'));
+  assert.ok(isShareActive(SHARE_PATH) && !isToolsActive(SHARE_PATH), 'only the Share files link is active on its page');
 
   // 11. eSign menu
   assert.deepEqual(ESIGN_MENU.map((i) => i.href), ['/tools/sign-pdf', '/nda-esign?tab=generate', '/nda-templates', '/contract-templates', '/nda-generator']);

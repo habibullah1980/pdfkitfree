@@ -19,6 +19,7 @@ const CATEGORY_TINT: Record<ToolDefinition['category'] | NavCategoryId, string> 
   image: 'bg-[#DDF6EC] hover:bg-[#CFF2E3] dark:bg-[#132E2E] dark:hover:bg-[#173838]',
   developer: 'bg-[#E2E8FF] hover:bg-[#D6DFFF] dark:bg-[#1B2347] dark:hover:bg-[#212B56]',
   text: 'bg-[#F1E9FF] hover:bg-[#E8DCFF] dark:bg-[#261D47] dark:hover:bg-[#2E2356]',
+  share: 'bg-[#E0F2FE] hover:bg-[#D0EBFD] dark:bg-[#14283A] dark:hover:bg-[#183046]',
   esign: 'bg-[#FFF1CC] hover:bg-[#FFE9B3] dark:bg-[#2C2720] dark:hover:bg-[#363026]',
 };
 

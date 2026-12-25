@@ -4,7 +4,7 @@ import { getCategoryCount, type NavCategoryId } from '@/lib/platform-tools';
 import { getNavCategory, type NavCategory } from '@/lib/nav-categories';
 
 export interface CategoryHubDefinition {
-  id: Exclude<NavCategoryId, 'esign'>;
+  id: Exclude<NavCategoryId, 'share' | 'esign'>;
   /** Route without the leading slash. */
   slug: string;
   /** H1 and breadcrumb label (from NAV_CATEGORIES). */
@@ -77,7 +77,7 @@ const HUB_CONFIGS: HubConfig[] = [
   {
     id: 'text',
     description:
-      'Make a resume or invoice as a PDF, count words and characters, write Markdown with a live preview, turn text or Markdown into PDF and Word files, and send files to another device.',
+      'Make a resume or invoice as a PDF, count words and characters, write Markdown with a live preview, and turn text or Markdown into PDF and Word files.',
     metaTitle: () => 'Free Text Tools – Resume, Word Counter | PDFKitFree',
     metaDescription:
       'Free text tools: resume maker, invoice generator, word counter, Markdown editor, text to PDF, Markdown to PDF and Markdown to Word. Runs in your browser.',

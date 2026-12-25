@@ -6,7 +6,7 @@ import { AllToolsDirectory } from './AllToolsDirectory';
 
 const title = 'All Free Online Tools – PDF, Video, Image | PDFKitFree';
 const description =
-  'Every free PDFKitFree tool in one list: PDF, video, image, QR, developer, text and eSign tools. Search by task, filter by category and open a tool instantly.';
+  'Every free PDFKitFree tool in one list: PDF, video, image, QR, developer, text, file sharing and eSign tools. Search by task or filter by category.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -47,7 +47,7 @@ export default function AllToolsPage() {
               All free tools
             </h1>
             <p className="mt-2.5 text-base text-ink-muted sm:text-lg">
-              {getTotalToolCount()} free tools for PDFs, video, images, code, text and eSign.
+              {getTotalToolCount()} free tools for PDFs, video, images, code, text, file sharing and eSign.
             </p>
           </>
         }
