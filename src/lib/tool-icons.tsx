@@ -70,6 +70,10 @@ import {
   Camera,
   VolumeX,
   FilePlus2,
+  Eraser,
+  ListOrdered,
+  UserRound,
+  ScrollText,
   // Fallback
   File,
   LucideIcon,
@@ -389,6 +393,11 @@ export const TOOL_ICON_MAP: Record<string, ToolIconConfig> = {
   'compress-image': { icon: Minimize2, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Compress image icon' },
   'qr-code-generator': { icon: QrCode, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'QR code generator icon' },
 
+  'remove-background': { icon: Eraser, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Remove background icon' },
+  'image-to-text': { icon: ScanText, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Image to text icon' },
+  'crop-image': { icon: Crop, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Crop image icon' },
+  'rotate-image': { icon: RotateCw, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Rotate and flip image icon' },
+
   // --- DEVELOPER & DATA ---
   'json-toolkit': { icon: Braces, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'JSON formatter icon' },
   'format-converter': { icon: ArrowLeftRight, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'JSON, YAML and XML converter icon' },
@@ -408,7 +417,13 @@ export const TOOL_ICON_MAP: Record<string, ToolIconConfig> = {
   'markdown-to-word': { icon: FileText, colorClass: 'text-blue-700', bgClass: 'bg-blue-50 border-blue-100', label: 'Markdown to Word icon' },
   'invoice-generator': { icon: Receipt, colorClass: 'text-emerald-600', bgClass: 'bg-emerald-50 border-emerald-100', label: 'Invoice generator icon' },
 
+  'resume-maker': { icon: UserRound, colorClass: 'text-purple-600', bgClass: 'bg-purple-50 border-purple-100', label: 'Resume maker icon' },
+  'text-to-pdf': { icon: FileText, colorClass: 'text-purple-600', bgClass: 'bg-purple-50 border-purple-100', label: 'Text to PDF icon' },
+  'markdown-to-pdf': { icon: FileCode, colorClass: 'text-purple-600', bgClass: 'bg-purple-50 border-purple-100', label: 'Markdown to PDF icon' },
+  'contract-templates': { icon: ScrollText, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Contract templates icon' },
+
   // --- PHASE 1 NEW PDF TOOLS ---
+  'pdf-page-counter': { icon: ListOrdered, colorClass: 'text-brand-600', bgClass: 'bg-brand-50 border-brand-100', label: 'PDF page counter icon' },
   'edit-pdf-metadata': { icon: Tags, colorClass: 'text-indigo-600', bgClass: 'bg-indigo-50 border-indigo-100', label: 'Edit PDF metadata icon' },
   'inspect-pdf': { icon: FileSearch, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'PDF inspector icon' },
   'grayscale-pdf': { icon: Contrast, colorClass: 'text-slate-700', bgClass: 'bg-slate-100 border-slate-200', label: 'Grayscale PDF icon' },

@@ -199,16 +199,16 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   'remove-pages': {
     introHeading: 'Delete pages from a PDF in your browser',
     introParagraph:
-      'Use this free tool to delete pages you do not want in a PDF, such as a blank sheet, a cover page or an old appendix. Every page is shown as a numbered tile. Click the ones to delete, and download a copy with the rest in the same order. Your original file is not changed and nothing is uploaded.',
+      'Use this free tool to delete pages you do not want in a PDF, such as a blank sheet, a cover page or an old appendix. You see a small picture of every page. Click the ones to delete, and download a copy with the rest in the same order. Your original file is not changed and nothing is uploaded.',
     howToHeading: 'How to delete pages from a PDF',
     howToSteps: [
       {
         title: 'Open your PDF',
-        description: 'Click "Select PDF File" or drag the document onto the page. You will see a numbered tile for every page.',
+        description: 'Click "Select PDF File" or drag the document onto the page. You will see a small picture of every page.',
       },
       {
         title: 'Click the pages to delete',
-        description: 'A page you click is marked "To Delete". Click it again to keep it.',
+        description: 'A page you click is marked "Will be deleted". Click it again to keep it.',
       },
       {
         title: 'Download the new PDF',
@@ -233,7 +233,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       {
         heading: 'Find the right pages first',
         paragraphs: [
-          'The tiles show page numbers, not a picture of the page. Open the PDF in your usual viewer next to this tab and note the numbers you want to delete. Use the position of the page in the file, which can differ from the number printed on it.',
+          'The small pictures show what is on each page. The number under a picture is the position of the page in the file, which can differ from the number printed on it. If two pages look alike, open the PDF in your usual viewer to compare them.',
           'If you only want to clear empty sheets from a long scan, Remove Blank Pages can find them for you. If you want to keep just a few pages, Extract Pages is quicker because you can type the numbers.',
         ],
         links: [
@@ -285,7 +285,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
     howToSteps: [
       {
         title: 'Open your PDF',
-        description: 'Click "Select PDF File" or drag the document onto the page. You will see a numbered tile for every page.',
+        description: 'Click "Select PDF File" or drag the document onto the page. You will see a small picture of every page.',
       },
       {
         title: 'Choose the pages',
@@ -362,15 +362,15 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
   'organize-pdf': {
     introHeading: 'Put PDF pages in a new order',
     introParagraph:
-      'Move the pages of a PDF until they are in the right order, then save a new file. Every page is shown as a numbered tile with arrows to move it forward or back. Pages are copied as they are, so nothing gets blurry. The work happens in your browser and your PDF is never uploaded.',
+      'Move the pages of a PDF until they are in the right order, then save a new file. You see a small picture of every page. Drag a page to its new place, use the arrows, or delete the pages you do not need. Pages are copied as they are, so nothing gets blurry. The work happens in your browser and your PDF is never uploaded.',
     howToHeading: 'How to rearrange PDF pages',
     howToSteps: [
       { title: 'Open your PDF', description: 'Click "Select PDF File" or drag the document onto the page.' },
-      { title: 'Move the pages', description: 'Use the left and right arrows under a page. Each click moves it one place, and the tile keeps its old page number.' },
+      { title: 'Move or delete pages', description: 'Drag a page to its new place, or use the arrows under it on a phone. The bin deletes a page, and the number under it stays the old page number.' },
       { title: 'Save the new order', description: 'Click "Save Reordered PDF" and download the result.' },
     ],
     useCases: [
-      { title: 'Scans in the wrong order', description: 'Sort pages that were fed into the scanner back to front.' },
+      { title: 'Scans in the wrong order', description: 'Click "Reverse order" to fix pages that were fed into the scanner back to front.' },
       { title: 'A page that was added later', description: 'Merge the missing page into the document, then move it to its place.' },
       { title: 'Applications and proposals', description: 'Put the summary first and the attachments at the end.' },
     ],
@@ -378,8 +378,8 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       {
         heading: 'Quicker ways for bigger changes',
         paragraphs: [
-          'Moving a page a long way takes many clicks. For a large change, extract each part of the document as its own PDF and merge the parts in the order you want.',
-          'The tiles show numbers and not pictures of the pages, so keep the document open in another window to see what is on each one.',
+          'To move a whole chapter in a long document, extract each part as its own PDF and merge the parts in the order you want. That is faster than moving many single pages.',
+          'If you made a mistake, "Undo all changes" puts every page back where it was. Your original file is never changed.',
         ],
         links: [
           { label: 'Extract pages', href: '/tools/extract-pages' },
@@ -389,8 +389,8 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
     faqs: [
-      { question: 'Can I drag pages with the mouse?', answer: 'No. Pages move with the arrows under each tile, which also works well on a phone.' },
-      { question: 'Can I delete pages here?', answer: 'No. Use Remove Pages first, then put the rest in order.' },
+      { question: 'Can I drag pages with the mouse?', answer: 'Yes. Drag a page and drop it on the place where you want it. On a phone, use the arrows under each page.' },
+      { question: 'Can I delete pages here?', answer: 'Yes. Click the bin under a page. At least one page must stay. "Undo all changes" brings the pages back.' },
       { question: 'Can I add pages from another PDF?', answer: 'Merge the two files first, then move the new pages to the right place here.' },
       { question: 'Does reordering change the quality?', answer: 'No. Text stays sharp and selectable, and images are not compressed.' },
       { question: 'Are bookmarks kept?', answer: 'No. The bookmark list of the original PDF is not copied to the new file.' },
@@ -398,6 +398,46 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
     ],
     relatedToolSlugs: ['remove-pages', 'extract-pages', 'rotate-pdf', 'merge-pdf'],
     relatedBlogSlug: 'how-to-organize-and-merge-pdf-files-efficiently',
+  },
+
+  'pdf-page-counter': {
+    introHeading: 'Count PDF pages, one file or many',
+    introParagraph:
+      'Find out how many pages your PDFs have without opening them one by one. Add a single file or a whole folder of files and get the number of pages of each, the total, the page size and the file size. You can save the list as a CSV file for Excel. The files are read in your browser and are never uploaded.',
+    howToHeading: 'How to count the pages of a PDF',
+    howToSteps: [
+      { title: 'Add your PDFs', description: 'Click "Select PDF files" or drag them onto the page. You can choose many files at once.' },
+      { title: 'Read the result', description: 'The total is at the top. The table shows the pages, page size and file size of every PDF.' },
+      { title: 'Save the list', description: 'Click "Download list (CSV)" to open it in Excel or Google Sheets.' },
+    ],
+    useCases: [
+      { title: 'Printing costs', description: 'Copy shops charge per page. Know the total, and whether some pages are A3, before you ask for a price.' },
+      { title: 'Translation and typing work', description: 'Quote a price for a job based on the real number of pages.' },
+      { title: 'Page limits', description: 'Check that an application, essay or court filing stays within the limit.' },
+    ],
+    sections: [
+      {
+        heading: 'What the page size tells you',
+        paragraphs: [
+          'The tool names common sizes such as A4, A5, A3, US Letter and US Legal. Other sizes are shown in millimetres. "Mixed sizes" means that the pages are not all the same, for example when a letter has an A3 drawing attached.',
+          'For very long documents, the size is taken from the first 50 pages. The number of pages is always exact.',
+        ],
+        links: [
+          { label: 'Resize PDF pages', href: '/tools/resize-pdf-pages' },
+          { label: 'Remove blank pages', href: '/tools/remove-blank-pages' },
+          { label: 'Add page numbers', href: '/tools/add-page-numbers' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'How many PDFs can I count at once?', answer: 'There is no fixed limit. The files are counted one after another, so a few hundred files simply take a little longer.' },
+      { question: 'Does it count blank pages?', answer: 'Yes, every page in the file counts. Use Remove Blank Pages first if you do not want them in the total.' },
+      { question: 'Why does a file say "Needs a password"?', answer: 'It can only be opened with a password, so its pages cannot be read. Remove the password with Unlock PDF, then count it again.' },
+      { question: 'Can I count the pages of Word files?', answer: 'Not directly. The number of pages in a Word file depends on the program that opens it. Save it as a PDF first and count that.' },
+      { question: 'Can I open the list in Excel?', answer: 'Yes. The CSV file has one row per PDF and a total at the end.' },
+      { question: 'Are my files uploaded?', answer: 'No. They are read in your browser on your own device.' },
+    ],
+    relatedToolSlugs: ['add-page-numbers', 'organize-pdf', 'split-pdf', 'remove-blank-pages'],
   },
 
   'rotate-pdf': {

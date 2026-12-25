@@ -9,6 +9,7 @@ const MergePdfTool = dynamic(() => import('@/components/MergePdfTool').then((m) 
 const SplitPdfTool = dynamic(() => import('@/components/tools/SplitPdfTool').then((m) => m.SplitPdfTool));
 const RotatePdfTool = dynamic(() => import('@/components/tools/RotatePdfTool').then((m) => m.RotatePdfTool));
 const OrganizePdfTool = dynamic(() => import('@/components/tools/OrganizePdfTool').then((m) => m.OrganizePdfTool));
+const PageCounterTool = dynamic(() => import('@/components/tools/PageCounterTool').then((m) => m.PageCounterTool));
 const AddPageNumbersTool = dynamic(() => import('@/components/tools/AddPageNumbersTool').then((m) => m.AddPageNumbersTool));
 const OptimizePdfTool = dynamic(() => import('@/components/tools/OptimizePdfTool').then((m) => m.OptimizePdfTool));
 const ConvertToPdfTool = dynamic(() => import('@/components/tools/ConvertToPdfTool').then((m) => m.ConvertToPdfTool));
@@ -152,6 +153,8 @@ export function ToolDispatcher({ tool }: ToolDispatcherProps) {
       return <RemoveBlankPagesTool />;
     case 'bates-numbering-pdf':
       return <BatesNumberingTool />;
+    case 'pdf-page-counter':
+      return <PageCounterTool />;
     case 'pdf-booklet':
       return <BookletMakerTool />;
     case 'extract-pdf-attachments':

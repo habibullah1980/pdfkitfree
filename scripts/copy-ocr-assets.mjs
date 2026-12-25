@@ -1,5 +1,5 @@
-// Copies the OCR engine (tesseract.js worker, WebAssembly core, English model) into
-// public/tesseract so the OCR tool is served from this site and never from a third-party CDN.
+// Copies the OCR engine (tesseract.js worker, WebAssembly core, language models) into
+// public/tesseract so the OCR tools are served from this site and never from a third-party CDN.
 import { copyFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -15,7 +15,11 @@ const files = [
     path.join(pkgDir('tesseract.js-core'), f),
     f,
   ]),
-  [path.join(pkgDir('@tesseract.js-data/eng'), '4.0.0_best_int', 'eng.traineddata.gz'), 'eng.traineddata.gz'],
+  // Keep in step with OCR_LANGUAGES in src/lib/ocr-languages.ts.
+  ...['eng', 'spa', 'fra', 'deu', 'por', 'ita', 'tur', 'ind', 'rus', 'ara', 'urd', 'hin', 'chi_sim', 'jpn'].map((lang) => [
+    path.join(pkgDir(`@tesseract.js-data/${lang}`), '4.0.0_best_int', `${lang}.traineddata.gz`),
+    `${lang}.traineddata.gz`,
+  ]),
 ];
 
 for (const [from, name] of files) {
