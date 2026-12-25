@@ -16,6 +16,6 @@ export const panelSurface =
 export const panelMotion = 'pk-nav-panel';
 export const brandLink = 'text-[#4B3FE4] dark:text-[#A9A2FF]';
 
-/** Nav item in the desktop header row (Tools, eSign, Share files, Pricing). */
+/** Nav item in the desktop header row (Tools, eSign, File sharing, Pricing). */
 export const navItem =
   'inline-flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-[10px] px-3 py-2.5 text-[15px] font-semibold leading-none transition-colors duration-[120ms]';

@@ -4,14 +4,14 @@ import { SizeLanding } from '@/components/landing/SizeLanding';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 const PATH = '/share-files';
-const title = 'Peer to Peer File Sharing: Phone to PC, Free | PDFKitFree';
+const title = 'Share Files Free: Peer to Peer File Sharing | PDFKitFree';
 const description =
-  'Share files peer to peer in 3 easy steps: choose files, scan a QR code or type a short code, save. Phone to PC or PC to PC. No app and no upload to our server.';
+  'Free peer to peer file sharing. Sharing files takes 3 easy steps: choose, scan a QR code or type a code, save. Phone to PC, no app, no upload to our server.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  keywords: ['peer to peer file sharing', 'share files between devices', 'send files from phone to pc', 'p2p file sharing', 'share files without uploading', 'transfer files over wifi', 'send large files free'],
+  keywords: ['share file', 'share files', 'sharing files', 'file sharing', 'peer to peer file sharing', 'share files between devices', 'send files from phone to pc', 'p2p file sharing', 'share files without uploading', 'transfer files over wifi', 'send large files free'],
   alternates: { canonical: PATH },
   openGraph: { title, description, url: `${SITE_CONFIG.url}${PATH}`, type: 'website' },
 };
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
 export default function ShareFilesPage() {
   return (
     <SizeLanding
-      heading="Peer to Peer File Sharing Between Devices"
-      intro="Send photos, videos, PDFs or any other file from phone to PC, or between any two devices, in three easy steps. Connect them with a short code or QR code, and the files go straight from browser to browser."
+      heading="File Sharing Between Devices, Peer to Peer"
+      intro="Share a file, or up to 100 files at a time, without an app. Send photos, videos, PDFs or any other file from phone to PC, or between any two devices, in three easy steps. Connect them with a short code or QR code, and the files go straight from browser to browser."
       path={PATH}
       privacyNote="Files are not uploaded to our server"
-      breadcrumbs={[{ label: 'All tools', href: '/all-tools' }, { label: 'Share files' }]}
+      breadcrumbs={[{ label: 'All tools', href: '/all-tools' }, { label: 'File sharing' }]}
       shareNote="free, and files go straight from one device to the other"
-      stepsTitle="How to share files in 3 easy steps"
+      stepsTitle="Sharing files in 3 easy steps"
       steps={[
         ['Choose your files', 'Add them on the device that has them, then press Get a code.'],
         ['Connect the other device', 'Scan the QR code with its camera, or open this page there and type the code.'],
@@ -41,7 +41,7 @@ export default function ShareFilesPage() {
           ],
         },
         {
-          heading: 'What people use it for',
+          heading: 'Sharing files between phone, PC and other people',
           paragraphs: [
             'Phone to PC: open this page on the phone, choose your photos or documents and get a code. Then open the same page on the computer and type the code.',
             'PC to phone: choose the files on the computer and scan the QR code with the phone camera. The page opens and connects by itself.',
@@ -59,16 +59,16 @@ export default function ShareFilesPage() {
       ]}
       faqs={[
         {
-          q: 'How do I share files peer to peer without an app?',
+          q: 'How do I share a file without an app?',
           a: 'Open this page on both devices. On the first one, choose your files and press Get a code. On the second one, scan the QR code or type the code, then accept the files and save them. Keep both pages open until it is done.',
         },
         {
-          q: 'Is it free?',
+          q: 'Is this file sharing tool free?',
           a: 'Yes, and you do not need an account. You can send up to 100 files at a time.',
         },
         {
-          q: 'Are my files uploaded to your server?',
-          a: 'No. The files go from one browser to the other over an encrypted connection. Our server only helps the two browsers find each other. For that it holds technical connection details, including the network addresses of both devices, which are deleted once they connect. It never gets your files or their names.',
+          q: 'Is sharing files here private, or are they uploaded to your server?',
+          a: 'They are not uploaded. The files go from one browser to the other over an encrypted connection. Our server only helps the two browsers find each other. For that it holds technical connection details, including the network addresses of both devices, which are deleted once they connect. It never gets your files or their names.',
         },
         {
           q: 'Do both devices need to be on the same Wi-Fi?',

@@ -159,7 +159,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch, pathname, user, onLo
               <ul>
                 <li>
                   <Link {...linkProps(SHARE_PATH)} className={`${rowClass} ${textPrimary}`}>
-                    Share files
+                    File sharing
                   </Link>
                 </li>
                 <li>
