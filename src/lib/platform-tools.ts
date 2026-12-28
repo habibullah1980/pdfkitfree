@@ -680,6 +680,17 @@ export function getToolPagePath(t: PlatformToolDefinition): string {
   return t.pagePath ?? t.href.split('?')[0];
 }
 
+/**
+ * Where /tools/<slug> should go when that tool's page lives at another address.
+ * Undefined when there is no such tool, or its page really is under /tools/.
+ */
+export function getMovedToolPath(slug: string): string | undefined {
+  const tool = getAvailableTools().find((t) => t.slug === slug);
+  if (!tool) return undefined;
+  const path = getToolPagePath(tool);
+  return path === `/tools/${slug}` ? undefined : path;
+}
+
 /** Every row, including 'requires-ai' ones. */
 export function getAllPlatformTools(): PlatformToolDefinition[] {
   return PLATFORM_TOOLS;

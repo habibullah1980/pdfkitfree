@@ -30,6 +30,22 @@ export default function VideoToGifPage() {
         ['Choose the clip', 'Set where it starts and how long it lasts, plus the size and smoothness.'],
         ['Make and download', 'Preview the GIF on the page, then save it.'],
       ]}
+      advice={[
+        {
+          heading: 'Settings for a small GIF that still looks good',
+          paragraphs: [
+            'Start with the settings you see when you open the tool: 5 seconds, 480 px wide and 10 frames per second. That makes 50 frames, which suits most chats and slides.',
+            'If the file is too big, make the clip shorter first. Half the length is about half the size and costs no quality. Next, go down to 320 px. Lower the frames per second last, because 5 looks jumpy with fast movement but is fine for a screen recording.',
+          ],
+        },
+        {
+          heading: 'GIF or video?',
+          paragraphs: [
+            'A GIF plays by itself and repeats, and it works in places that do not accept video, such as many emails, documents and forums. That makes it right for a reaction, a short how-to step or a quick product demo.',
+            'For anything longer than about 10 seconds, or anything with sound, a video is smaller and sharper. GIF can only show 256 colours in each frame, so sunsets and skin can look grainy.',
+          ],
+        },
+      ]}
       faqs={[
         {
           q: 'Is there a watermark?',

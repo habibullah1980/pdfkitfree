@@ -30,6 +30,22 @@ export default function ResizeImagePage() {
         ['Choose the size', 'Type exact pixels, use a percentage, or pick a social media or photo size.'],
         ['Download', 'Save as JPG, PNG or WebP. You see the new size before you download.'],
       ]}
+      advice={[
+        {
+          heading: 'Pixels, percent or a ready-made size?',
+          paragraphs: [
+            'Use pixels when a website or form gives you exact numbers. Use percent when you just want the picture smaller: 50% halves both sides, which leaves a quarter of the pixels. Use a ready-made size for social media, where the frame has a fixed shape.',
+            'Ready-made sizes fill the whole frame and trim what does not fit, evenly from both sides. If a head or a logo sits near the edge, crop the picture around it first.',
+          ],
+        },
+        {
+          heading: 'Which size do you need?',
+          paragraphs: [
+            'For an Instagram post use 1080 × 1080, or 1080 × 1350 for a tall one. A YouTube thumbnail is 1280 × 720, and a story or reel is 1080 × 1920. All of these are in the list.',
+            'For print, multiply the size in inches by 300. A 4 × 6 inch photo needs 1200 × 1800 pixels. The passport option gives 600 × 600, which is 2 × 2 inches and fits US passport and visa photos. Many other countries use 35 × 45 mm, which is 413 × 531 pixels at 300 dots per inch, so type those numbers for them. The tool does not check the face size or background, so read your country\'s rules too.',
+          ],
+        },
+      ]}
       faqs={[
         {
           q: 'Will my image be stretched?',

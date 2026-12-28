@@ -2,8 +2,10 @@ import React from 'react';
 import Link from 'next/link';
 import { Lock } from 'lucide-react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { ToolGuide } from '@/components/ToolGuide';
 import { ToolCard } from '@/components/ToolCard';
 import { getCategoryHubById } from '@/lib/category-hubs';
+import { M1A_GUIDES } from '@/lib/m1a-guides';
 import { getM1ASeo } from '@/lib/m1a-seo';
 import { getToolBySlug, getToolsByCategory } from '@/lib/platform-tools';
 import { SITE_CONFIG } from '@/lib/site-config';
@@ -92,6 +94,10 @@ export function MultiCategoryToolShell({ slug, children }: MultiCategoryToolShel
             ))}
           </ol>
         </section>
+
+        {(M1A_GUIDES[slug] ?? []).map((section) => (
+          <ToolGuide key={section.heading} section={section} />
+        ))}
 
         <section className="mt-12">
           <h2 className="font-display text-xl font-bold text-ink">Frequently asked questions</h2>

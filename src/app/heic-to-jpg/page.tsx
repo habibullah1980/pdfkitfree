@@ -30,6 +30,22 @@ export default function HeicToJPGPage() {
         ['We convert them', 'Each photo is decoded and saved as JPG right in your browser.'],
         ['Download', 'Save each photo, or download them all together as one zip file.'],
       ]}
+      advice={[
+        {
+          heading: 'JPG or PNG for iPhone photos?',
+          paragraphs: [
+            'Choose JPG for almost everything: email, forms, printing and social media. A JPG at 90% quality looks the same as the original and opens on any device. Expect it to be somewhat larger than the HEIC, because HEIC squeezes photos harder.',
+            'Choose PNG if you plan to edit the picture several times, since saving a PNG again never loses detail. The price is size: a PNG of a normal photo is often several times larger than the JPG.',
+          ],
+        },
+        {
+          heading: 'If a photo does not convert',
+          paragraphs: [
+            'The tool only takes files that end in .heic or .heif and skips the rest. If your photos arrived by email or from a website, they may already be JPGs, because iPhones often convert them while sending. Look at the end of the file name.',
+            'A Live Photo is a picture plus a short video. You get the picture. On an older phone, convert big batches in groups of 10 or so, because each photo is opened at full size in memory.',
+          ],
+        },
+      ]}
       faqs={[
         {
           q: 'What is a HEIC file?',

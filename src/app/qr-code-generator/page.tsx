@@ -30,6 +30,22 @@ export default function QrCodePage() {
         ['Type the details', 'The code updates as you type. Change colours and size if you like.'],
         ['Download', 'PNG up to 4096 px, or SVG that stays sharp at any print size.'],
       ]}
+      advice={[
+        {
+          heading: 'How big should you print a QR code?',
+          paragraphs: [
+            'A good rule is one tenth of the distance people scan from. A code on a table or business card works at 2 to 3 cm wide. A poster read from 2 metres away needs about 20 cm. Always leave the empty border around it, because scanners use it to find the code.',
+            'Short links make simpler codes that scan faster and can be printed smaller. If your link is very long, remove the tracking parts after the question mark when you do not need them.',
+          ],
+        },
+        {
+          heading: 'Before you print a hundred copies',
+          paragraphs: [
+            'Download the code, print one copy at the real size and scan it with an iPhone and an Android phone, in the light where it will hang. Check that it opens the right page and that the page works well on a phone.',
+            'If the code may get scratched or wet, for example on a menu or a parcel, set the damage tolerance to High or Highest. The code gets a little denser but still scans when a part of it is missing. For a Wi-Fi code, type the network name exactly as it is, including capital letters.',
+          ],
+        },
+      ]}
       faqs={[
         {
           q: 'Do these QR codes expire?',
