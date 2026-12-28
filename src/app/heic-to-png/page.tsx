@@ -30,6 +30,22 @@ export default function HeicToPNGPage() {
         ['We convert them', 'Each photo is decoded and saved as PNG right in your browser.'],
         ['Download', 'Save each photo, or download them all together as one zip file.'],
       ]}
+      advice={[
+        {
+          heading: 'When PNG is the better choice',
+          paragraphs: [
+            'PNG keeps every pixel as it was decoded from the HEIC. That makes it a good fit for pictures you will edit, cut out or place in a design, and for screenshots with small text.',
+            'It is a poor fit for sending or uploading many photos. A PNG of a 12 megapixel photo is often more than 10 MB, while the JPG is only a few. If a website refuses your PNG because it is too big, switch the tool to JPG and convert again.',
+          ],
+        },
+        {
+          heading: 'Good to know',
+          paragraphs: [
+            'Changing a photo to PNG does not make it sharper than the HEIC, and it does not remove the background. It only changes how the picture is stored.',
+            'The PNG has no location or camera details, so your photo app may sort it by the day you converted it and not the day you took it. Keep the HEIC originals if the date matters to you.',
+          ],
+        },
+      ]}
       faqs={[
         {
           q: 'What is a HEIC file?',

@@ -30,6 +30,22 @@ export default function VideoToMp3Page() {
         ['Add your video', 'MP4, MOV or WebM up to 500 MB, from your phone or computer.'],
         ['Listen and download', 'Play the MP3 right on the page, then save it.'],
       ]}
+      advice={[
+        {
+          heading: 'How big will the MP3 be?',
+          paragraphs: [
+            'The size depends on the length and the quality you pick, not on the size of the video. At 128 kbps one minute takes about 1 MB. At 192 kbps it is about 1.4 MB, and at 320 kbps about 2.4 MB. An hour-long lecture at 128 kbps is therefore close to 58 MB.',
+            'Pick 128 kbps for speech, such as lessons, meetings and interviews. Pick 192 kbps if there is music too. A higher number cannot bring back sound the video never had, so 320 kbps only makes sense for a good music recording.',
+          ],
+        },
+        {
+          heading: 'If there is no sound or an error',
+          paragraphs: [
+            'Play the video first and check that you can hear it. Screen recordings are often made without sound, and then there is nothing to save.',
+            'If your video is over 500 MB, cut out the part you need with the video trimmer and convert that part. If your browser cannot read the sound, try the newest version of Chrome or Edge.',
+          ],
+        },
+      ]}
       faqs={[
         {
           q: 'Is my video uploaded?',

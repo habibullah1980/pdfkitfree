@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { TOOLS, getToolBySlug } from '@/lib/tools';
 import { getToolSeoData } from '@/lib/tool-content';
@@ -10,7 +10,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ToolDispatcher } from '@/components/ToolDispatcher';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
 import { getToolIconConfig } from '@/lib/tool-icons';
-import { getToolBySlug as getRegistryTool, getToolPagePath, getToolsByCategory } from '@/lib/platform-tools';
+import { getMovedToolPath, getToolBySlug as getRegistryTool, getToolPagePath, getToolsByCategory } from '@/lib/platform-tools';
 import { getNavCategory, groupAnchor } from '@/lib/nav-categories';
 
 /** H1s that differ from the tool title (SEO spec B3). */
@@ -62,6 +62,9 @@ export default function IndividualToolPage({ params }: ToolPageProps) {
   const tool = getToolBySlug(params.slug);
 
   if (!tool) {
+    // e.g. /tools/video-compressor, which Google still asks for
+    const moved = getMovedToolPath(params.slug);
+    if (moved) permanentRedirect(moved);
     notFound();
   }
 
