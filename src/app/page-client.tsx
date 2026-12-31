@@ -308,7 +308,7 @@ export default function HomePage() {
           <div className="relative flex min-h-[440px] flex-col gap-5 overflow-hidden rounded-[28px] bg-brand-600 p-8 text-white sm:p-10 sm:pb-48">
             <h2 className="max-w-[420px] text-3xl font-extrabold sm:text-[38px] sm:leading-tight">Sign contracts and send NDAs without printing</h2>
             <p className="max-w-[440px] text-[17px] leading-relaxed text-[#DCDAFF]">
-              Create a mutual NDA, place signature fields and share a signing link. Every step is recorded in an audit trail.
+              Create a mutual NDA, add your signature and download the PDF, ready to send to the other side.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/nda-generator" className="inline-flex min-h-[48px] items-center rounded-full bg-sun px-6 font-bold text-ink transition hover:bg-sun-300">
