@@ -72,6 +72,15 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
     ],
     sections: [
       {
+        heading: 'Merge PDF files without uploading them',
+        paragraphs: [
+          'Many merge sites send your files to a server, join them there and send the result back. Here the page itself does the work. Your browser reads the PDFs from your device, copies the pages into one document and saves it.',
+          'That matters for payslips, contracts and ID copies, and it saves time with large scans, because there is no upload to wait for.',
+          'To check it yourself, press F12 on a computer, open the Network tab and then run the tool. You will see page files and small requests, such as visitor statistics, but no request that carries your PDF.',
+        ],
+        links: [{ label: 'Guide: PDF tools that do not upload your files', href: '/blog/why-client-side-pdf-tools-are-safer' }],
+      },
+      {
         heading: 'Merge only some pages, or change the page order',
         paragraphs: [
           'Merge PDF joins whole files. If you only need a few pages from one of them, extract those pages first and merge the smaller file.',
@@ -312,6 +321,26 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
     ],
     sections: [
       {
+        heading: 'How to select pages from a PDF',
+        paragraphs: [
+          'For one page, type its number: 7. For pages in a row, use a dash: 5-12. For a mix, put commas between them: 1, 4, 7-9. You can also click the numbered tiles.',
+          'Count from the first page of the file, not from the number printed on the paper. If a report has a cover and a contents page, its printed page 1 is often page 3 of the PDF.',
+          'All the pages you select go into one new PDF, in their original order. To get several files, such as one for each chapter, extract each part in turn.',
+        ],
+        links: [{ label: 'Guide: extract PDF pages on Windows, Mac and phones', href: '/blog/how-to-extract-pages-from-pdf' }],
+      },
+      {
+        heading: 'Is this PDF extractor private?',
+        paragraphs: [
+          'Yes. The pages are copied in your browser and the document is not uploaded. We tested it by opening a PDF here and then switching the internet connection off: the pages were still extracted and could be downloaded.',
+          'If you want the words or the pictures instead of whole pages, use one of the tools below.',
+        ],
+        links: [
+          { label: 'Extract text from a PDF', href: '/tools/extract-text' },
+          { label: 'Extract images from a PDF', href: '/tools/extract-images' },
+        ],
+      },
+      {
         heading: 'Extract, split or remove pages: which one do you need?',
         paragraphs: [
           'Use Extract Pages when you want certain pages in one new PDF. Type a range such as 5-12 or click single pages.',
@@ -356,7 +385,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
     relatedToolSlugs: ['split-pdf', 'remove-pages', 'organize-pdf', 'merge-pdf'],
-    relatedBlogSlug: 'how-to-split-pdf-pages',
+    relatedBlogSlug: 'how-to-extract-pages-from-pdf',
   },
 
   'organize-pdf': {
@@ -520,6 +549,15 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
     sections: [
+      {
+        heading: 'Compress a PDF without uploading it',
+        paragraphs: [
+          'This compressor runs inside the page you have open. Your browser shrinks the pictures in the PDF on your own device, so the file is not sent to our server or stored by us.',
+          'It also means the speed depends on your device, not on your internet connection. A long scan can take a while on an older phone, so use a computer for very large files.',
+          'To check it yourself, press F12 on a computer, open the Network tab and then run the tool. You will see page files and small requests, such as visitor statistics, but no request that carries your PDF.',
+        ],
+        links: [{ label: 'Guide: PDF tools that do not upload your files', href: '/blog/why-client-side-pdf-tools-are-safer' }],
+      },
       {
         heading: 'How much smaller will my PDF get?',
         paragraphs: [

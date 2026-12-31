@@ -187,6 +187,26 @@ export default function VideoCompressorPage() {
           </div>
         </section>
 
+        {/* What stays on the device, and when it does not */}
+        <section className="mx-auto max-w-4xl py-8">
+          <h2 className="text-2xl font-bold text-slate-900">Can I compress a video without uploading it?</h2>
+          <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-700">
+            <p>
+              Yes, if your browser can play it. That covers most MP4, MOV and WebM files from phones, cameras and screen
+              recorders. The browser plays the video and records a smaller copy on your own device, so there is no upload
+              to wait for.
+            </p>
+            <p>
+              There is one exception. If your browser cannot open or finish a video, and the file is 4 MB or smaller, it is
+              sent to our server, converted and deleted right after. A file over 4 MB is never sent.
+            </p>
+            <p>
+              The price of staying on your device is time: a five minute video takes about five minutes. For a long
+              recording, trim it first.
+            </p>
+          </div>
+        </section>
+
         {/* Which settings to use, with links to related tools */}
         <section className="mx-auto max-w-4xl py-8">
           <h2 className="text-2xl font-bold text-slate-900">Which settings should I choose?</h2>

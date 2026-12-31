@@ -170,7 +170,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolSlug: 'split-pdf',
     primaryToolName: 'Split PDF',
     ctaText: 'Free and without an account. Your PDF is split in your browser and is not uploaded.',
-    relatedPostSlugs: ['how-to-merge-pdf-files-online', 'how-to-compress-pdf-for-email', 'how-to-convert-pdf-to-jpg'],
+    relatedPostSlugs: ['how-to-extract-pages-from-pdf', 'how-to-merge-pdf-files-online', 'how-to-convert-pdf-to-jpg'],
     relatedToolSlugs: ['split-pdf', 'extract-pages', 'remove-pages', 'merge-pdf'],
     content: [
       'You may want to send one chapter, file each scanned invoice on its own, or get rid of a few pages. These are different jobs, and each has a quickest way.',
@@ -214,33 +214,89 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'why-client-side-pdf-tools-are-safer',
-    title: 'Why Client-Side PDF Tools Are Inherently More Private and Secure',
-    seoTitle: 'Why Client-Side PDF Tools Are Safer | PDFKitFree',
-    excerpt: 'Many online PDF editors upload your contracts, tax forms and IDs to a server. See how tools that run in your browser keep files on your device.',
+    title: 'PDF Tools That Do Not Upload Your Files, and How to Check',
+    seoTitle: 'PDF Tools Without Uploading: How to Check | PDFKitFree',
+    excerpt: 'Some online PDF tools upload your file, others work inside your browser. See how to tell them apart in a minute and which jobs you can do without uploading.',
     date: '2026-03-15',
+    updated: '2026-12-31',
     readTime: '4 min read',
     category: 'Privacy & Security',
-    author: 'PDFKitFree Security Team',
+    author: 'PDFKitFree Editorial Team',
     primaryToolSlug: 'merge-pdf',
-    primaryToolName: 'Merge PDF Online',
-    relatedPostSlugs: ['how-to-password-protect-a-pdf', 'how-to-redact-a-pdf-properly', 'how-to-create-and-sign-an-nda-online'],
-    relatedToolSlugs: ['protect-pdf', 'unlock-pdf', 'redact-pdf', 'html-to-pdf', 'validate-signature'],
+    primaryToolName: 'Merge PDF',
+    ctaText: 'Free, no account and no watermark. Your files are merged in your browser and are not uploaded.',
+    relatedPostSlugs: ['how-to-extract-pages-from-pdf', 'how-to-password-protect-a-pdf', 'how-to-redact-a-pdf-properly', 'how-to-send-large-files-without-uploading'],
+    relatedToolSlugs: ['merge-pdf', 'compress-pdf', 'extract-pages', 'sign-pdf', 'redact-pdf'],
     content: [
-      'Every time you upload a financial statement, legal contract, or medical report to a typical online PDF converter, that document is transmitted over the internet and processed on a cloud server.',
-      'Even if a service promises immediate file deletion, temporary storage, cache logs, and potential multi-tenant leakage remain valid compliance and security concerns under GDPR, HIPAA, and CCPA standards.',
-      'PDFKitFree is built with a browser-first architecture. When you combine, reorder, or edit files with tools like Merge PDF, the processing is performed using high-performance JavaScript engines (such as pdf-lib) directly inside your browser tab. Your files never touch our servers.',
-      'This zero-upload approach guarantees immediate processing speeds without upload latency and provides peace of mind when handling confidential client records or personal identifiable information (PII).'
+      'Online PDF tools look alike, but they work in two different ways. Some send your file to a server, change it there and send it back. Others load a small program into the page and do the work on your own device.',
+      'For a flyer it hardly matters. For a payslip, a contract or a passport scan, you may prefer that no copy leaves your computer.',
     ],
-    faqs: [
+    sections: [
       {
-        question: 'What is client-side processing in web applications?',
-        answer: 'Client-side processing means computations execute on your computer CPU and browser sandbox rather than being transmitted to a remote datacenter.'
+        heading: 'Upload or browser: what is the difference?',
+        body: ['Both can be good tools. This is what changes for you.'],
+        table: {
+          head: ['', 'Works in your browser', 'Uploads to a server'],
+          rows: [
+            ['Where your file goes', 'It stays on your device', 'To the company, which deletes it after a time it chooses'],
+            ['What you have to trust', 'The page you opened', 'The page, the server and the deletion policy'],
+            ['Speed', 'Depends on your device', 'Depends mostly on your internet connection'],
+            ['Very large files', 'Limited by the memory of your device', 'Limited by the rules of the site'],
+            ['Hard conversions', 'Often simpler results', 'Often better, for example PDF to Word with full layout'],
+          ],
+        },
       },
       {
-        question: 'How do I know my files are not being uploaded?',
-        answer: 'You can open your browser Developer Tools (F12) and inspect the Network tab while using PDFKitFree tools. You will observe zero document upload payloads.'
-      }
-    ]
+        heading: 'How to check any PDF tool in a minute',
+        body: [
+          'Use a test PDF without private content, and a computer with Chrome, Edge or Firefox.',
+          'Open the tool, press F12 and choose the Network tab. Then select your test file and run the tool.',
+          'Look at the size of what is sent. If a request is about as large as your file, the file was uploaded. Small requests for statistics or adverts are common and do not contain your document.',
+          'A second test: once the file is open in the tool, switch off the Wi-Fi and press the button. If it still works, the job is done on your device. If it fails, that proves little, because some pages load a part of the tool only when you press the button.',
+        ],
+      },
+      {
+        heading: 'What we found when we tested our own tools',
+        body: [
+          'On 31 December 2026 we recorded every request while merging, compressing, splitting and extracting pages with PDFKitFree. No request contained the PDF. The only data the page sent to our own server was a visitor count of under 100 bytes. The site also uses Google Analytics for visitor statistics.',
+          'Splitting and extracting also finished with the connection switched off after the file was open. Merging and compressing load a part of the tool when you press the button, so stay online for those.',
+        ],
+        links: [
+          { label: 'Merge PDF without uploading', href: '/tools/merge-pdf' },
+          { label: 'Compress PDF without uploading', href: '/tools/compress-pdf' },
+          { label: 'Extract pages from a PDF', href: '/tools/extract-pages' },
+          { label: 'Sign a PDF in your browser', href: '/tools/sign-pdf' },
+        ],
+      },
+      {
+        heading: 'When a file does leave your device here',
+        body: [
+          'Our PDF tools work in the browser. The video compressor does too for most videos, but a small video of up to 4 MB that your browser cannot open is sent to our server, converted and deleted right after.',
+          'File Sharing sends your files to the person you choose, straight from your browser to theirs.',
+        ],
+        links: [
+          { label: 'Compress a video', href: '/video-compressor' },
+          { label: 'Share files without uploading', href: '/share-files' },
+        ],
+      },
+      {
+        heading: 'What no upload does not protect you from',
+        body: [
+          'A file that stays on your device can still be seen by someone who uses the same computer. On a shared or public computer, delete the downloaded copy when you are done.',
+          'It also does not protect the file after you email it. Add a password for that, and remove private details with a real redaction tool, not with a black box drawn on top.',
+        ],
+        links: [
+          { label: 'Password protect a PDF', href: '/tools/protect-pdf' },
+          { label: 'Redact a PDF', href: '/tools/redact-pdf' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Can I merge or compress a PDF without uploading it?', answer: 'Yes. Our merge and compress tools do the work in your browser, so the PDF is not sent to our server. Desktop programs do the same without a web page.' },
+      { question: 'Are online PDF tools safe?', answer: 'It depends on the tool. Check whether the file is uploaded, how long it is kept and who runs the site. For very sensitive papers, use a tool that works on your device.' },
+      { question: 'How do I know a site does not upload my PDF?', answer: 'Open the Network tab of your browser with F12, run the tool with a test file and look for a request about as large as the file. If there is none, the file was not uploaded.' },
+      { question: 'Does no upload mean it works offline?', answer: 'Not always. The page has to load first, and some tools fetch a part of the program when you start. Our split and extract tools keep working if the connection drops after you have opened your file.' },
+    ],
   },
   {
     slug: 'electronic-signature-legality-guide',
@@ -1513,6 +1569,88 @@ export const BLOG_POSTS: BlogPost[] = [
       { question: 'Why does my PDF turn back after I close it?', answer: 'Your reader changed only the view on your screen. Save the rotation in the file with a rotate tool to keep it.' },
       { question: 'Can I rotate a PDF on a phone?', answer: 'Yes. The tool works in the browser on iPhone and Android.' },
       { question: 'Does rotating make the text blurry?', answer: 'No. The file only stores a new direction for the page. The content is not changed.' },
+    ],
+  },
+  {
+    slug: 'how-to-extract-pages-from-pdf',
+    title: 'How to Extract Pages from a PDF on Windows, Mac and Phones',
+    seoTitle: 'How to Extract Pages from a PDF for Free | PDFKitFree',
+    excerpt: 'Save one page or a range of a PDF as a new file. Free ways for Windows, Mac, iPhone and Android, what each one keeps, and how to type the page numbers.',
+    date: '2026-12-31',
+    readTime: '4 min read',
+    category: 'Tutorials',
+    author: 'PDFKitFree Editorial Team',
+    primaryToolSlug: 'extract-pages',
+    primaryToolName: 'Extract Pages',
+    ctaText: 'Free, no account and no watermark. The pages are copied in your browser and your PDF is not uploaded.',
+    relatedPostSlugs: ['how-to-split-pdf-pages', 'how-to-merge-pdf-files-online', 'why-client-side-pdf-tools-are-safer'],
+    relatedToolSlugs: ['extract-pages', 'split-pdf', 'remove-pages', 'extract-text', 'merge-pdf'],
+    content: [
+      'You need page 7 of a 90-page document, not all of it. You do not have to buy Adobe Acrobat for that. Your browser, your Mac or your phone can do it.',
+      'There are two methods. A page extractor copies the pages as they are. Printing to PDF makes a new version of them, which is fine for reading but can lose links and form fields.',
+    ],
+    sections: [
+      {
+        heading: 'Which way should you use?',
+        body: [],
+        table: {
+          head: ['Your device', 'Quickest free way', 'Good to know'],
+          rows: [
+            ['Any, in the browser', 'Extract Pages', 'Copies the pages without changing the quality'],
+            ['Windows or Chromebook', 'Print to PDF in Chrome or Edge', 'Works with nothing extra, but links can be lost'],
+            ['Mac', 'Preview', 'Already installed'],
+            ['iPhone or Android', 'Extract Pages, or the print screen', 'Print steps differ between versions'],
+          ],
+        },
+      },
+      {
+        heading: 'On any device: copy the pages in your browser',
+        body: [
+          'Open Extract Pages and choose your PDF. Type the pages you want, such as 7 or 1-3, 7, or click the numbered tiles.',
+          'Click "Extract Pages into New PDF" and download the new file. Text stays selectable and pictures keep their resolution. Your original is not changed.',
+        ],
+        links: [{ label: 'Extract pages from a PDF', href: '/tools/extract-pages' }],
+      },
+      {
+        heading: 'On Windows: print the pages to a new PDF',
+        body: [
+          'Open the PDF in Chrome or Edge and press Ctrl+P. Choose "Save as PDF" as the printer.',
+          'Under Pages, choose the custom option, type the range, for example 6-7, and save.',
+          'Printing makes a new version of each page. Look at the margins and the page size before you send it.',
+        ],
+      },
+      {
+        heading: 'On a Mac: use Preview',
+        body: [
+          'Open the PDF in Preview and show the thumbnails from the View menu. Select the pages you need. Hold Command to pick pages that are not next to each other.',
+          'Drag the selected thumbnails to the desktop. Preview saves them as a new PDF. The method can differ a little between macOS versions.',
+        ],
+      },
+      {
+        heading: 'On an iPhone or Android phone',
+        body: [
+          'The browser method above works the same way on a phone, and you do not need an app.',
+          'You can also use the print screen. On Android, open the PDF, choose Print, select "Save as PDF" and set the pages. On an iPhone, open the PDF, tap Share and then Print, choose the range, and share the preview as a file.',
+        ],
+      },
+      {
+        heading: 'Three things that go wrong',
+        body: [
+          'Wrong pages: the numbers mean the position in the file, not the number printed on the page. A cover and a contents page shift everything by two.',
+          'The PDF asks for a password: remove it first with Unlock PDF. You need to know the password.',
+          'The new file is still large: one scanned page can be several megabytes. Compress the new PDF after extracting.',
+        ],
+        links: [
+          { label: 'Unlock a PDF', href: '/tools/unlock-pdf' },
+          { label: 'Compress a PDF', href: '/tools/compress-pdf' },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'How can I extract pages from a PDF for free?', answer: 'Open our Extract Pages tool, choose the PDF, type the page numbers and download the new file. It is free, with no account and no watermark.' },
+      { question: 'Can I extract pages without Adobe Acrobat?', answer: 'Yes. Use a browser tool, print the pages to a new PDF in Chrome or Edge, or use Preview on a Mac.' },
+      { question: 'How do I save just one page of a PDF?', answer: 'Type only its number, for example 7, and extract it. You get a PDF with that single page.' },
+      { question: 'What is the difference between extracting and splitting?', answer: 'Extracting puts the pages you choose into one new PDF. Splitting cuts the whole document, for example into one file per page.' },
     ],
   },
   {
