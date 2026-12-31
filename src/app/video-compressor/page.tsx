@@ -212,6 +212,7 @@ export default function VideoCompressorPage() {
               { href: '/tools/video-trimmer', label: 'Trim a video' },
               { href: '/tools/video-muter', label: 'Remove the sound' },
               { href: '/video-to-gif', label: 'Turn a clip into a GIF' },
+              { href: '/share-files', label: 'Send the full video without uploading it' },
               { href: '/blog/how-to-compress-video-without-losing-quality', label: 'Guide: keep the quality' },
               { href: '/blog/how-to-compress-video-for-whatsapp', label: 'Guide: videos for WhatsApp' },
               { href: '/blog/how-to-compress-a-video-for-email', label: 'Guide: send a video by email' },

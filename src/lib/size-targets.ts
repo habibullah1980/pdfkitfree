@@ -1,3 +1,4 @@
+import type { CompareTableData } from '@/components/landing/CompareTable';
 /** Landing pages for "compress PDF to N KB/MB" searches. Each opens the real compressor with a size target. */
 export interface SizeTarget {
   slug: string;
@@ -60,6 +61,7 @@ export function findTarget(list: SizeTarget[], slug: string): SizeTarget | undef
 export interface SizeAdvice {
   heading: string;
   paragraphs: string[];
+  table?: CompareTableData;
 }
 
 /**

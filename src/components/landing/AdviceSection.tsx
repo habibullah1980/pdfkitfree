@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { SizeAdvice } from '@/lib/size-targets';
+import { CompareTable } from '@/components/landing/CompareTable';
 
 export interface GuideLinkProps {
   href: string;
@@ -8,7 +9,7 @@ export interface GuideLinkProps {
 }
 
 /** Page-specific advice, written as normal paragraphs. */
-export function AdviceSection({ heading, paragraphs }: SizeAdvice) {
+export function AdviceSection({ heading, paragraphs, table }: SizeAdvice) {
   return (
     <section className="mb-14">
       <h2 className="text-2xl font-extrabold text-ink">{heading}</h2>
@@ -17,6 +18,11 @@ export function AdviceSection({ heading, paragraphs }: SizeAdvice) {
           <p key={p} className="leading-relaxed text-ink-soft">{p}</p>
         ))}
       </div>
+      {table && (
+        <div className="mt-5">
+          <CompareTable {...table} label={heading} />
+        </div>
+      )}
     </section>
   );
 }
