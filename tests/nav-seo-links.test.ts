@@ -141,6 +141,12 @@ async function main() {
     assert.ok(post, `/share-files links to unknown guide ${slug}`);
     assert.equal(post.primaryToolHref, '/share-files', `${slug} must lead back to /share-files`);
   }
+  for (const post of BLOG_POSTS.filter((p) => p.primaryToolHref === '/share-files')) {
+    assert.ok(sharePage.includes(`/blog/${post.slug}`), `/share-files must link to ${post.slug}`);
+  }
+  for (const t of BLOG_POSTS.flatMap((p) => (p.sections ?? []).flatMap((x) => x.table ?? []))) {
+    assert.ok(t.rows.every((r) => r.length === t.head.length), `a comparison table has uneven rows: ${t.head.join(', ')}`);
+  }
   assert.ok(sharePage.includes('shareNote='), '/share-files sends files away, so the default share text is wrong for it');
 
   /* Category pages: enough text, and links that work */

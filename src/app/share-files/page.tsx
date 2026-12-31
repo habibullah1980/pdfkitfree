@@ -4,14 +4,14 @@ import { SizeLanding } from '@/components/landing/SizeLanding';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 const PATH = '/share-files';
-const title = 'Share Files Free: Peer to Peer File Sharing | PDFKitFree';
+const title = 'Share Files Without Uploading, Free & Instant | PDFKitFree';
 const description =
-  'Free peer to peer file sharing. Sharing files takes 3 easy steps: choose, scan a QR code or type a code, save. Phone to PC, no app, no upload to our server.';
+  'Share files instantly from device to device, without uploading them to a server. Free peer to peer file transfer from phone to PC. No app, no account.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  keywords: ['share file', 'share files', 'sharing files', 'file sharing', 'peer to peer file sharing', 'share files between devices', 'send files from phone to pc', 'p2p file sharing', 'share files without uploading', 'transfer files over wifi', 'send large files free'],
+  keywords: ['share files without uploading', 'instant share file', 'send files without upload', 'peer to peer file transfer', 'phone to pc file transfer', 'share file', 'share files', 'sharing files', 'file sharing', 'peer to peer file sharing', 'share files between devices', 'send files from phone to pc', 'p2p file sharing', 'transfer files over wifi', 'send large files free'],
   alternates: { canonical: PATH },
   openGraph: { title, description, url: `${SITE_CONFIG.url}${PATH}`, type: 'website' },
 };
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 export default function ShareFilesPage() {
   return (
     <SizeLanding
-      heading="File Sharing Between Devices, Peer to Peer"
-      intro="Share a file, or up to 100 files at a time, without an app. Send photos, videos, PDFs or any other file from phone to PC, or between any two devices, in three easy steps. Connect them with a short code or QR code, and the files go straight from browser to browser."
+      heading="Share Files Instantly, Without Uploading"
+      intro="Free peer to peer file sharing between two devices. Send photos, videos, PDFs or any other file from phone to PC, or to someone far away. Connect with a QR code or a short code, and the files go straight from browser to browser. No app and no account."
       path={PATH}
       privacyNote="Files are not uploaded to our server"
       breadcrumbs={[{ label: 'All tools', href: '/all-tools' }, { label: 'File sharing' }]}
@@ -32,6 +32,22 @@ export default function ShareFilesPage() {
         ['Accept and save', 'The other device sees the file list, accepts it and saves the files. Keep both pages open until it is done.'],
       ]}
       advice={[
+        {
+          heading: 'Share files without uploading: how it compares',
+          paragraphs: [
+            'Most services make you wait twice: once for the upload and once for the download. Here the transfer starts as soon as the other device accepts, and the file travels only once. The price for that is that both of you must be online at the same moment.',
+          ],
+          table: {
+            head: ['', 'This page', 'WeTransfer, free plan', 'Google Drive, free'],
+            rows: [
+              ['File is stored on a server', 'No', 'Yes, for 3 days', 'Yes, until you delete it'],
+              ['Limits', 'None set by us. Over about 1 GB, see below', '3 GB and 10 transfers in 30 days', '15 GB, shared with Gmail and Photos'],
+              ['Account to send', 'No', 'Yes', 'Yes'],
+              ['Both online at once', 'Yes', 'No', 'No'],
+              ['Best for', 'Handing over files now', 'Sending a link for later', 'Keeping and editing files together'],
+            ],
+          },
+        },
         {
           heading: 'What peer to peer file sharing means',
           paragraphs: [
@@ -58,6 +74,14 @@ export default function ShareFilesPage() {
         },
       ]}
       faqs={[
+        {
+          q: 'How can I share files without uploading them?',
+          a: 'Use a direct, peer to peer transfer. Open this page on both devices, choose the files on one and enter the code on the other. The files then move from browser to browser, and no copy is stored on a server in between.',
+        },
+        {
+          q: 'Is it really an instant way to share a file?',
+          a: 'There is no upload to wait for, so the transfer starts as soon as the other device accepts. How long it then takes depends on the file and your connection. A few photos on the same Wi-Fi usually take seconds, a long video takes longer.',
+        },
         {
           q: 'How do I share a file without an app?',
           a: 'Open this page on both devices. On the first one, choose your files and press Get a code. On the second one, scan the QR code or type the code, then accept the files and save them. Keep both pages open until it is done.',
@@ -102,6 +126,12 @@ export default function ShareFilesPage() {
       guide={[
         { href: '/blog/how-to-send-files-from-phone-to-pc-without-cable', label: 'How to send files from phone to PC without a cable' },
         { href: '/blog/airdrop-alternative-for-android-and-windows', label: 'AirDrop alternatives for Android and Windows' },
+        { href: '/blog/how-to-send-large-files-without-uploading', label: 'How to send large files without uploading them' },
+        { href: '/blog/how-to-send-files-from-android-to-iphone', label: 'How to send files from Android to iPhone' },
+        { href: '/blog/how-to-transfer-files-from-pc-to-pc', label: 'How to transfer files from PC to PC' },
+        { href: '/blog/wetransfer-alternative-without-uploading', label: 'A WeTransfer alternative without uploading' },
+        { href: '/blog/google-drive-vs-peer-to-peer-file-sharing', label: 'Google Drive or peer to peer?' },
+        { href: '/blog/is-peer-to-peer-file-sharing-safe', label: 'Is peer to peer file sharing safe?' },
       ]}
       othersTitle="Make files smaller before you send them"
       others={[

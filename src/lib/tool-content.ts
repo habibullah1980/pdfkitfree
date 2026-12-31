@@ -531,6 +531,7 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
           { label: 'Compress PDF to 100 KB', href: '/compress-pdf-to/100kb' },
           { label: 'Compress PDF to 1 MB', href: '/compress-pdf-to/1mb' },
           { label: 'Extract only the pages you need', href: '/tools/extract-pages' },
+          { label: 'Too big for email? Send it straight to another device', href: '/share-files' },
         ],
       },
     ],

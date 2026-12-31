@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/lib/blog-data';
 import { getToolBySlug, getToolPagePath } from '@/lib/platform-tools';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { CompareTable } from '@/components/landing/CompareTable';
 import { Calendar, Clock, User, ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 
 interface ArticlePageProps {
@@ -176,6 +177,7 @@ export default function ArticleTemplatePage({ params }: ArticlePageProps) {
                     {p}
                   </p>
                 ))}
+                {section.table && <CompareTable {...section.table} label={section.heading} />}
                 {section.links && (
                   <ul className="flex flex-wrap gap-x-6 gap-y-2">
                     {section.links.map((l) => (

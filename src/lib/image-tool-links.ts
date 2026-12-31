@@ -12,5 +12,6 @@ export function otherImageTools(self: string): { href: string; label: string }[]
     .filter((t) => t.category === category && t.id !== own?.id)
     .map((t) => ({ href: t.href, label: t.navLabel }));
   const hub = getNavCategory(category);
-  return hub.hubHref ? [...siblings, { href: hub.hubHref, label: `All ${hub.label.toLowerCase()} tools` }] : siblings;
+  const share = { href: '/share-files', label: 'Send files to another device' };
+  return hub.hubHref ? [...siblings, share, { href: hub.hubHref, label: `All ${hub.label.toLowerCase()} tools` }] : [...siblings, share];
 }

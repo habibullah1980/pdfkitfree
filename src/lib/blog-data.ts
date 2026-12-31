@@ -1,8 +1,11 @@
 import { VIDEO_UPLOAD_ANSWER } from '@/lib/video-privacy';
+import type { CompareTableData } from '@/components/landing/CompareTable';
+import { SHARE_GUIDES } from '@/lib/share-guides';
 
 export interface BlogSection {
   heading: string;
   body: string[];
+  table?: CompareTableData;
   links?: { label: string; href: string }[];
 }
 
@@ -1526,7 +1529,7 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolHref: '/share-files',
     ctaText: 'Free, no app and no account. Files go straight from one device to the other and are not uploaded to our server.',
     relatedToolSlugs: ['share-files', 'heic-to-jpg', 'compress-image', 'video-compressor'],
-    relatedPostSlugs: ['airdrop-alternative-for-android-and-windows', 'how-to-convert-heic-to-jpg', 'how-to-compress-video-for-whatsapp'],
+    relatedPostSlugs: ['how-to-transfer-files-from-pc-to-pc', 'airdrop-alternative-for-android-and-windows', 'how-to-convert-heic-to-jpg'],
     content: [
       'You took a video on your phone and need it on your computer, but the cable is somewhere else. You do not need it. If both devices are online, the browser you already have can do the job.',
       'The steps below use our free File Sharing page. The files go directly from the phone to the computer, peer to peer, and are not uploaded to our server.',
@@ -1599,7 +1602,8 @@ export const BLOG_POSTS: BlogPost[] = [
     primaryToolHref: '/share-files',
     ctaText: 'Free, no app and no account. Files go straight from one device to the other and are not uploaded to our server.',
     relatedToolSlugs: ['share-files', 'heic-to-jpg', 'video-compressor', 'qr-code-generator'],
-    relatedPostSlugs: ['how-to-send-files-from-phone-to-pc-without-cable', 'how-to-compress-video-without-losing-quality'],
+    updated: '2026-12-31',
+    relatedPostSlugs: ['how-to-send-files-from-android-to-iphone', 'how-to-send-files-from-phone-to-pc-without-cable', 'how-to-transfer-files-from-pc-to-pc'],
     content: [
       'AirDrop sends a file between two Apple devices in seconds. A Windows PC has no AirDrop, and most mixed pairs of devices need something else.',
       'There are good free options. Which one fits depends on the two devices you have and on how often you share.',
@@ -1613,6 +1617,19 @@ export const BLOG_POSTS: BlogPost[] = [
           'Any other mix, someone else\'s computer, or no wish to install anything: use a page that shares files in the browser, such as ours.',
           'Both people not online at the same time: use a cloud drive.',
         ],
+      },
+      {
+        heading: 'AirDrop, Quick Share and the browser compared',
+        body: ['Based on the help pages of Apple and Google in December 2026.'],
+        table: {
+          head: ['', 'AirDrop', 'Quick Share', 'File Sharing (PDFKitFree)'],
+          rows: [
+            ['Works on', 'iPhone, iPad and Mac', 'Android, Chromebook and Windows with the app', 'Devices with a modern browser, tested with Chrome\'s engine'],
+            ['To the other system', 'Some newer Android phones', 'AirDrop, from some newer phones', 'Any mix, no app'],
+            ['Distance', 'Starts within about 10 metres', 'Nearby, with Bluetooth', 'Any distance, both online'],
+            ['How you connect', 'Tap the person', 'Tap the device', 'Scan a QR code or type a code'],
+          ],
+        },
       },
       {
         heading: 'Quick Share, the closest thing to AirDrop',
@@ -1652,6 +1669,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { question: 'Is there a file size limit?', answer: 'Our page sets no limit, but files over about 1 GB can fail unless the receiving computer uses Chrome or Edge and saves straight into a folder.' },
     ],
   },
+  ...SHARE_GUIDES,
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

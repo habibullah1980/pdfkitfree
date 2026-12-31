@@ -350,6 +350,36 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* File sharing */}
+      <section className="pb-20 sm:pb-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-8 rounded-[28px] bg-teal-800 p-8 text-white sm:p-10 lg:grid-cols-[1.4fr_1fr]">
+            <div>
+              <h2 className="max-w-[560px] text-3xl font-extrabold text-white sm:text-[38px] sm:leading-tight">Share files instantly, without uploading</h2>
+              <p className="mt-4 max-w-[560px] text-[17px] leading-relaxed text-teal-50">
+                Send photos, videos and documents from phone to PC, or to another person. The files go straight from one device to the other, with no app and no account.
+              </p>
+              <Link href="/share-files" className="mt-6 inline-flex min-h-[48px] items-center rounded-full bg-sun px-6 font-bold text-ink transition hover:bg-sun-300">
+                Share files now
+              </Link>
+            </div>
+            <ul className="space-y-3 text-[17px] font-bold">
+              {[
+                { href: '/blog/how-to-send-files-from-phone-to-pc-without-cable', label: 'Phone to PC without a cable' },
+                { href: '/blog/how-to-send-files-from-android-to-iphone', label: 'Android to iPhone' },
+                { href: '/blog/how-to-send-large-files-without-uploading', label: 'Large files without uploading' },
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="flex min-h-[48px] items-center rounded-2xl bg-white/10 px-5 text-white transition hover:bg-white/20">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="pb-20 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
