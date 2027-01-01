@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { TriangleAlert, Upload, type LucideIcon } from 'lucide-react';
+import { Loader2, TriangleAlert, Upload, type LucideIcon } from 'lucide-react';
 
 /** Parts shared by the newer tools. */
 
@@ -75,6 +75,24 @@ export function Notice({ children, warning = false }: { children: React.ReactNod
     <div className={`mt-4 flex items-start gap-3 rounded-2xl p-4 ${warning ? 'bg-amber-50 text-amber-900' : 'bg-red-50 text-red-800'}`} role="alert">
       <TriangleAlert className="mt-0.5 h-5 w-5 flex-shrink-0" aria-hidden="true" />
       <p className="min-w-0 break-words font-bold">{children}</p>
+    </div>
+  );
+}
+
+/** How far a job is, with a button to stop it. */
+export function Working({ text, percent, onStop }: { text: string; percent: number; onStop?: () => void }) {
+  return (
+    <div className="flex flex-col items-center py-10 text-center">
+      <Loader2 className="h-9 w-9 animate-spin text-brand-600" aria-hidden="true" />
+      <p className="mt-3 font-bold text-ink" role="status">{text}</p>
+      <div className="mt-4 h-2 w-64 max-w-full overflow-hidden rounded-full bg-[#ECEBF8]" role="progressbar" aria-label={text} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+        <div className="h-full rounded-full bg-brand-600 transition-[width]" style={{ width: `${Math.max(4, percent)}%` }} />
+      </div>
+      {onStop && (
+        <button type="button" onClick={onStop} className={`${secondaryButton} mt-5`}>
+          Stop
+        </button>
+      )}
     </div>
   );
 }

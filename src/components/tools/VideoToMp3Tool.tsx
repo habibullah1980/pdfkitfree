@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Download, Loader2, Music, RotateCcw, TriangleAlert, Upload } from 'lucide-react';
+import { decodeAudio, encodeMp3 } from '@/lib/audio-convert';
 import { baseName, formatBytes } from '@/lib/image-decode';
 
 const MAX_BYTES = 500 * 1024 * 1024;
@@ -13,17 +14,6 @@ function fmtTime(s: number) {
   const r = Math.round(s % 60);
   return `${m}:${String(r).padStart(2, '0')}`;
 }
-
-function toInt16(f: Float32Array) {
-  const out = new Int16Array(f.length);
-  for (let i = 0; i < f.length; i++) {
-    const s = Math.max(-1, Math.min(1, f[i]));
-    out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
-  }
-  return out;
-}
-
-const tick = () => new Promise((r) => setTimeout(r, 0));
 
 /** Pulls the sound out of a video and saves it as an MP3, entirely in the browser. */
 export function VideoToMp3Tool() {
@@ -54,36 +44,15 @@ export function VideoToMp3Tool() {
     try {
       setStage('Reading the sound track…');
       const buf = await f.arrayBuffer();
-      const Ctx = window.OfflineAudioContext || (window as unknown as { webkitOfflineAudioContext: typeof OfflineAudioContext }).webkitOfflineAudioContext;
-      if (!Ctx) throw new Error('Your browser cannot process audio. Please try Chrome, Edge, Safari or Firefox.');
-      let audio: AudioBuffer;
-      try {
-        audio = await new Ctx(2, 1, SAMPLE_RATE).decodeAudioData(buf);
-      } catch {
-        throw new Error('We could not find a sound track your browser can read. The video may have no sound, or use an audio format this browser does not support.');
-      }
+      const audio = await decodeAudio(
+        buf,
+        SAMPLE_RATE,
+        'We could not find a sound track your browser can read. The video may have no sound, or use an audio format this browser does not support.'
+      );
 
       setStage('Making the MP3…');
-      const { Mp3Encoder } = await import('@breezystack/lamejs');
-      const channels = Math.min(2, audio.numberOfChannels);
-      const enc = new Mp3Encoder(channels, audio.sampleRate, kbps);
-      const left = toInt16(audio.getChannelData(0));
-      const right = channels > 1 ? toInt16(audio.getChannelData(1)) : undefined;
-      const parts: BlobPart[] = [];
-      const block = 1152;
-      const perTick = block * 200;
-      for (let i = 0; i < left.length; i += block) {
-        const l = left.subarray(i, i + block);
-        const chunk = right ? enc.encodeBuffer(l, right.subarray(i, i + block)) : enc.encodeBuffer(l);
-        if (chunk.length) parts.push(new Uint8Array(chunk));
-        if (i % perTick === 0) {
-          setProgress(Math.round((i / left.length) * 100));
-          await tick();
-        }
-      }
-      const end = enc.flush();
-      if (end.length) parts.push(new Uint8Array(end));
-      const blob = new Blob(parts, { type: 'audio/mpeg' });
+      const channels = Array.from({ length: Math.min(2, audio.numberOfChannels) }, (_, c) => audio.getChannelData(c));
+      const blob = await encodeMp3(channels, audio.sampleRate, kbps, setProgress);
       setProgress(100);
       setResult({ blob, url: URL.createObjectURL(blob), seconds: audio.duration });
     } catch (e) {

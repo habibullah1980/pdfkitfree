@@ -60,6 +60,9 @@ const DIRECT_NOTICE_PKGS = [
   'turndown-plugin-gfm',
   'jszip',
   'pdf-lib',
+  'mediabunny',
+  'gifenc',
+  '@breezystack/lamejs',
   'pdfjs-dist',
   'tesseract.js',
   '@expo-google-fonts/noto-sans',
@@ -132,6 +135,17 @@ out.push(
   'Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:',
   'The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.',
   'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.'
+);
+out.push(
+  '',
+  '=== omggif (MIT) ===',
+  fs
+    .readFileSync('node_modules/omggif/omggif.js', 'utf8')
+    .split('\n')
+    .slice(0, 21)
+    .map((l) => l.replace(/^\/\/ ?/, ''))
+    .join('\n')
+    .trim()
 );
 out.push('', '=== U2-Net (u2netp), background removal model, https://github.com/xuebinqin/U-2-Net ===', fs.readFileSync('public/models/u2netp-LICENSE.txt', 'utf8').trim());
 
