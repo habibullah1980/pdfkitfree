@@ -16,6 +16,8 @@ export const panelSurface =
 export const panelMotion = 'pk-nav-panel';
 export const brandLink = 'text-[#4B3FE4] dark:text-[#A9A2FF]';
 
-/** Nav item in the desktop header row (Tools, eSign, File sharing, Pricing). */
+/** Nav item in the desktop header row (menus, File sharing, Pricing): text only, brand colour when active. */
 export const navItem =
-  'inline-flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-[10px] px-3 py-2.5 text-[15px] font-semibold leading-none transition-colors duration-[120ms]';
+  'inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-[8px] px-2 text-[15px] font-medium leading-none transition-colors duration-[120ms] xl:px-3 xl:text-[16px]';
+export const navItemIdle = `${textPrimary} hover:text-[#4B3FE4] dark:hover:text-[#A9A2FF]`;
+export const navItemActive = brandLink;
