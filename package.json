@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "build:extension": "tsx extension/build.ts",
     "test": "for f in tests/*.test.ts; do echo \"=== $f\"; tsx \"$f\" || exit 1; done"
   },
   "dependencies": {
