@@ -69,8 +69,9 @@ export function NdaTemplateActions({ text, fileName }: Props) {
         </button>
         <button type="button" onClick={() => void copy()} className={secondary}>
           {copied ? <Check className="h-5 w-5 text-teal-600" aria-hidden="true" /> : <Copy className="h-5 w-5" aria-hidden="true" />}
-          <span role="status">{copied ? 'Copied' : 'Copy text'}</span>
+          {copied ? 'Copied' : 'Copy text'}
         </button>
+        <span className="sr-only" role="status">{copied ? 'Copied' : ''}</span>
         <label className="inline-flex items-center gap-2 text-sm font-bold text-ink">
           Paper
           <select

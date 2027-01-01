@@ -46,6 +46,8 @@ next-env.d.ts
 !.env.example
 .neon
 /public/tesseract/
+/public/ort/
+/public/fonts/
 
 # local dev data store
 /.data/

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { AlertCircle, CheckCircle, Copy, Download, FileText, Loader2, ScanText, Trash2, Upload } from 'lucide-react';
 import { openPdfDocument } from '@/lib/pdfjs-client';
+import { createOcrWorker, type OcrWorker } from '@/lib/ocr-worker';
 import { computeImagePdfPageLayout, drawInvisibleText, placeWords, type OcrWord } from '@/lib/ocr-text-layer';
 
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
@@ -23,22 +24,6 @@ interface OcrResult {
   pagesSkipped: number;
   words: number;
   confidence: number | null;
-}
-
-type TesseractWorker = Awaited<ReturnType<typeof import('tesseract.js')['createWorker']>>;
-
-async function createOcrWorker(onProgress: (p: number) => void): Promise<TesseractWorker> {
-  const { createWorker, OEM } = await import('tesseract.js');
-  // Everything is served from this site (see scripts/copy-ocr-assets.mjs): the file never leaves the browser.
-  return createWorker('eng', OEM.LSTM_ONLY, {
-    workerPath: '/tesseract/worker.min.js',
-    corePath: '/tesseract',
-    langPath: '/tesseract',
-    workerBlobURL: false,
-    logger: (m: { status: string; progress: number }) => {
-      if (m.status === 'recognizing text') onProgress(m.progress);
-    },
-  });
 }
 
 function collectWords(blocks: unknown): { words: OcrWord[]; confidences: number[] } {
@@ -112,7 +97,7 @@ export function OcrPdfTool() {
     setIsBusy(true);
     setError(null);
     setResult(null);
-    let worker: TesseractWorker | null = null;
+    let worker: OcrWorker | null = null;
     let pdf: Awaited<ReturnType<typeof openPdfDocument>> | null = null;
     try {
       if (isImageFile(file)) {

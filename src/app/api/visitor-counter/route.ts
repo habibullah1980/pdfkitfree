@@ -14,6 +14,7 @@ const PUBLIC_PAGE_PREFIXES = [
   '/nda-esign',
   '/nda-generator',
   '/nda-templates',
+  '/contract-templates',
   '/blog',
   '/about',
   '/contact',

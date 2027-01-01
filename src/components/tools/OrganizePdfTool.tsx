@@ -10,13 +10,21 @@ import {
   AlertCircle, 
   CheckCircle, 
   Loader2,
-  Check
+  Check,
+  ArrowLeft,
+  ArrowRight,
+  ArrowDownUp,
+  RotateCcw
 } from 'lucide-react';
+import { PdfPageThumb, usePdfPages } from '@/components/tools/PdfPageThumb';
 import { formatPageRanges, parsePageRanges } from '@/lib/page-ranges';
 
 interface OrganizePdfToolProps {
   mode: 'remove' | 'extract' | 'organize';
 }
+
+const tileButton =
+  'flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition hover:bg-slate-100 hover:text-ink disabled:opacity-30';
 
 export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
   const [file, setFile] = useState<File | null>(null);
@@ -28,6 +36,9 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [downloadName, setDownloadName] = useState<string>('organized.pdf');
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [dragged, setDragged] = useState<string | null>(null);
+  const [pageCount, setPageCount] = useState(0);
+  const pdfDoc = usePdfPages(file);
 
   const prevDownloadUrlRef = useRef<string | null>(null);
   useEffect(() => {
@@ -61,6 +72,7 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
       const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
       const count = doc.getPageCount();
       setFile(selectedFile);
+      setPageCount(count);
       setPages(
         Array.from({ length: count }, (_, i) => ({
           id: `p-${i}-${Math.random()}`,
@@ -81,9 +93,9 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
     if (mode === 'extract') {
       setPageInput(formatPageRanges(next.filter((p) => p.selected).map((p) => p.originalIndex + 1)));
       setPageInputError(null);
-      setDownloadUrl(null);
-      setErrorMessage(null);
     }
+    setDownloadUrl(null);
+    setErrorMessage(null);
   };
 
   /** Extract mode: the text box and the page tiles always show the same selection. */
@@ -97,13 +109,19 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
     setPages((prev) => prev.map((p) => ({ ...p, selected: wanted.has(p.originalIndex + 1) })));
   };
 
-  const movePage = (fromIndex: number, direction: 'left' | 'right') => {
-    const toIndex = direction === 'left' ? fromIndex - 1 : fromIndex + 1;
-    if (toIndex < 0 || toIndex >= pages.length) return;
-    const newPages = [...pages];
-    const [moved] = newPages.splice(fromIndex, 1);
-    newPages.splice(toIndex, 0, moved);
-    setPages(newPages);
+  /** Organize mode: a new order makes the finished file out of date. */
+  const reorder = (next: typeof pages) => {
+    setPages(next);
+    setDownloadUrl(null);
+    setErrorMessage(null);
+  };
+
+  const movePage = (fromIndex: number, toIndex: number) => {
+    if (toIndex < 0 || toIndex >= pages.length || toIndex === fromIndex) return;
+    const next = [...pages];
+    const [moved] = next.splice(fromIndex, 1);
+    next.splice(toIndex, 0, moved);
+    reorder(next);
   };
 
   const selectedCount = pages.filter((p) => p.selected).length;
@@ -206,10 +224,10 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
               <div>
                 <h4 className="text-base font-semibold text-slate-900">{file.name}</h4>
                 <p className="text-xs text-slate-500">
-                  {pages.length} total pages •{' '}
+                  {pageCount} {pageCount === 1 ? 'page' : 'pages'} •{' '}
                   {mode === 'remove' && 'Click the pages you want to delete'}
                   {mode === 'extract' && 'Type page numbers or click the pages you want'}
-                  {mode === 'organize' && 'Use Left / Right controls to rearrange sequence'}
+                  {mode === 'organize' && 'Drag the pages, or use the arrows, to change the order'}
                 </p>
               </div>
             </div>
@@ -266,75 +284,98 @@ export function OrganizePdfTool({ mode }: OrganizePdfToolProps) {
             </div>
           )}
 
-          {/* Thumbnail list */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 max-h-[400px] overflow-y-auto p-2 border rounded-lg bg-slate-50">
+          {mode === 'organize' && (
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => reorder([...pages].reverse())} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-[#D9D7F2] px-4 text-sm font-bold text-ink transition hover:border-brand-600">
+                <ArrowDownUp className="h-4 w-4" aria-hidden="true" /> Reverse order
+              </button>
+              <button
+                type="button"
+                onClick={() => reorder(Array.from({ length: pageCount }, (_, i) => ({ id: `p-${i}`, originalIndex: i, selected: true })))}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-[#D9D7F2] px-4 text-sm font-bold text-ink transition hover:border-brand-600"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" /> Undo all changes
+              </button>
+              {pages.length < pageCount && (
+                <p className="text-sm font-semibold text-ink-muted" role="status">
+                  {pageCount - pages.length} {pageCount - pages.length === 1 ? 'page' : 'pages'} deleted
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* Page pictures */}
+          <ul className="grid max-h-[70vh] grid-cols-2 gap-3 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {pages.map((p, idx) => {
-              const isMarked = mode === 'remove' && p.selected;
-              const isLeftOut = mode === 'extract' && !p.selected;
-              return (
-                <div
-                  key={p.id}
-                  onClick={() => mode !== 'organize' && togglePageSelection(idx)}
-                  className={`flex flex-col items-center p-3 rounded-lg border transition cursor-pointer select-none ${
-                    isMarked
-                      ? 'border-red-300 bg-red-50/50 opacity-60'
-                      : isLeftOut
-                        ? 'border-slate-200 bg-white hover:border-brand-300'
-                        : mode === 'extract'
-                          ? 'border-brand-600 bg-brand-50 shadow-xs'
-                          : 'border-brand-200 bg-white shadow-xs'
-                  }`}
-                >
-                  <span className="text-xs font-semibold text-slate-600 mb-1">
-                    Page {p.originalIndex + 1}
-                  </span>
-                  <div className="w-16 h-22 border border-slate-200 bg-slate-100 flex items-center justify-center rounded text-xs font-bold text-slate-700">
-                    P.{p.originalIndex + 1}
-                  </div>
-
-                  {mode === 'remove' && (
-                    <span className={`mt-2 text-[10px] font-bold ${p.selected ? 'text-red-600' : 'text-slate-400'}`}>
-                      {p.selected ? 'To Delete' : 'Keep'}
-                    </span>
-                  )}
-
-                  {mode === 'extract' && (
-                    <span className={`mt-2 text-[10px] font-bold flex items-center gap-0.5 ${p.selected ? 'text-teal-600' : 'text-slate-400'}`}>
-                      {p.selected && <Check className="h-3 w-3" />}
-                      {p.selected ? 'Extract' : 'Not selected'}
-                    </span>
-                  )}
-
-                  {mode === 'organize' && (
-                    <div className="flex items-center gap-1 mt-2">
-                      <button
-                        type="button"
-                        disabled={idx === 0}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          movePage(idx, 'left');
-                        }}
-                        className="px-1.5 py-0.5 text-xs bg-slate-100 hover:bg-slate-200 rounded disabled:opacity-30"
-                      >
-                        &larr;
+              const number = p.originalIndex + 1;
+              if (mode === 'organize') {
+                return (
+                  <li
+                    key={p.id}
+                    draggable
+                    onDragStart={(e) => {
+                      e.dataTransfer.effectAllowed = 'move';
+                      e.dataTransfer.setData('text/plain', String(number));
+                      setDragged(p.id);
+                    }}
+                    onDragEnd={() => setDragged(null)}
+                    onDragOver={(e) => {
+                      if (dragged === null) return;
+                      e.preventDefault();
+                    }}
+                    onDrop={(e) => {
+                      if (dragged === null) return;
+                      e.preventDefault();
+                      movePage(pages.findIndex((x) => x.id === dragged), idx);
+                      setDragged(null);
+                    }}
+                    className={`cursor-grab rounded-xl border-2 bg-white p-2 transition hover:border-brand-300 ${dragged === p.id ? 'border-brand-600 opacity-50' : 'border-transparent'}`}
+                  >
+                    <PdfPageThumb doc={pdfDoc} pageNumber={number} />
+                    <p className="mt-2 text-center text-sm font-bold text-ink">Page {number}</p>
+                    <div className="mt-1 flex justify-between">
+                      <button type="button" aria-label={`Move page ${number} earlier`} disabled={idx === 0} onClick={() => movePage(idx, idx - 1)} className={tileButton}>
+                        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                       </button>
-                      <button
-                        type="button"
-                        disabled={idx === pages.length - 1}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          movePage(idx, 'right');
-                        }}
-                        className="px-1.5 py-0.5 text-xs bg-slate-100 hover:bg-slate-200 rounded disabled:opacity-30"
-                      >
-                        &rarr;
+                      <button type="button" aria-label={`Delete page ${number}`} disabled={pages.length === 1} onClick={() => reorder(pages.filter((x) => x.id !== p.id))} className={`${tileButton} hover:text-red-600`}>
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <button type="button" aria-label={`Move page ${number} later`} disabled={idx === pages.length - 1} onClick={() => movePage(idx, idx + 1)} className={tileButton}>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
-                  )}
-                </div>
+                  </li>
+                );
+              }
+              const removing = mode === 'remove';
+              return (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    aria-pressed={p.selected}
+                    aria-label={`${removing ? 'Delete' : 'Extract'} page ${number}`}
+                    onClick={() => togglePageSelection(idx)}
+                    className={`block w-full rounded-xl border-2 p-2 transition ${
+                      !p.selected
+                        ? 'border-transparent bg-white hover:border-brand-300'
+                        : removing
+                          ? 'border-red-500 bg-red-50'
+                          : 'border-brand-600 bg-brand-50'
+                    }`}
+                  >
+                    <span className={removing && p.selected ? 'block opacity-40' : 'block'}>
+                      <PdfPageThumb doc={pdfDoc} pageNumber={number} />
+                    </span>
+                    <span className="mt-2 block text-sm font-bold text-ink">Page {number}</span>
+                    <span className={`flex min-h-[20px] items-center justify-center gap-1 text-xs font-bold ${removing ? 'text-red-700' : 'text-brand-700'}`}>
+                      {p.selected && (removing ? <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Check className="h-3.5 w-3.5" aria-hidden="true" />)}
+                      {p.selected && (removing ? 'Will be deleted' : 'Selected')}
+                    </span>
+                  </button>
+                </li>
               );
             })}
-          </div>
+          </ul>
 
           <div className="mt-6 flex justify-end">
             <button

@@ -62,6 +62,9 @@ const DIRECT_NOTICE_PKGS = [
   'pdf-lib',
   'pdfjs-dist',
   'tesseract.js',
+  '@expo-google-fonts/noto-sans',
+  '@expo-google-fonts/noto-serif',
+  '@expo-google-fonts/noto-sans-mono',
 ];
 
 function findLicenseAndNoticeFiles(pkgDir) {
@@ -120,6 +123,17 @@ for (const pkg of DIRECT_NOTICE_PKGS) {
     out.push(`--- ${pkg}/${f.file} ---`, f.content);
   }
 }
+
+// Files that are not npm packages but are shipped with the site.
+out.push(
+  '',
+  '=== onnxruntime-web (MIT) and @pdf-lib/fontkit (MIT) ===',
+  'onnxruntime-web: Copyright (c) Microsoft Corporation. @pdf-lib/fontkit: Copyright (c) Devon Govett and Andrew Dillon.',
+  'Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:',
+  'The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.',
+  'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.'
+);
+out.push('', '=== U2-Net (u2netp), background removal model, https://github.com/xuebinqin/U-2-Net ===', fs.readFileSync('public/models/u2netp-LICENSE.txt', 'utf8').trim());
 
 fs.writeFileSync('public/THIRD_PARTY_NOTICES.txt', out.join('\n') + '\n', 'utf8');
 console.log(`Generated public/THIRD_PARTY_NOTICES.txt: ${runtimeLinux.length} Linux runtime packages, ${exceptions.length} exceptions.`);

@@ -3,12 +3,13 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Check } from 'lucide-react';
+import { AgreementText } from '@/components/AgreementText';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { NdaTemplateActions } from '@/components/NdaTemplateActions';
 import { NdaPageContent } from '@/components/landing/NdaPageContent';
 import { ToolJsonLd } from '@/components/landing/ToolJsonLd';
 import { NDA_TEMPLATE_PAGES, getNdaTemplatePage } from '@/lib/nda-template-pages';
-import { blankDetails, buildNdaText, lineStyles, type LineStyle } from '@/lib/nda-templates';
+import { blankDetails, buildNdaText } from '@/lib/nda-templates';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 interface Props {
@@ -33,12 +34,6 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-const LINE_CLASS: Record<Exclude<LineStyle, 'blank' | 'title'>, string> = {
-  heading: 'mt-6 font-bold text-ink',
-  party: 'mt-4 font-bold text-ink',
-  text: 'mt-2 text-ink-soft',
-};
-
 export default function NdaTemplatePage({ params }: Props) {
   const page = getNdaTemplatePage(params.slug);
   if (!page) notFound();
@@ -59,14 +54,7 @@ export default function NdaTemplatePage({ params }: Props) {
           <NdaTemplateActions text={text} fileName={`${page.slug}-template`} />
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
-            <article aria-label={`${page.name} text`} className="rounded-3xl border-[1.5px] border-[#ECEBF8] bg-white p-6 leading-relaxed shadow-sm sm:p-10">
-              {lineStyles(text).map((line, i) => {
-                if (line.style === 'blank') return null;
-                if (line.style === 'title') return <h2 key={i} className="text-center text-xl font-extrabold text-ink">{line.text}</h2>;
-                const Tag = line.style === 'heading' ? 'h3' : 'p';
-                return <Tag key={i} className={LINE_CLASS[line.style]}>{line.text}</Tag>;
-              })}
-            </article>
+            <AgreementText name={page.name} text={text} />
 
             <aside className="space-y-4 lg:sticky lg:top-24">
               <div className="rounded-3xl border-[1.5px] border-[#ECEBF8] bg-white p-5">
