@@ -4,11 +4,11 @@ const browse = document.getElementById('browse');
 const results = document.getElementById('results');
 const list = document.getElementById('result-list');
 const status = document.getElementById('status');
-const themeButton = document.getElementById('theme');
 
 function toolRow(tool) {
-  // Every tool already has a row in the browse list; reuse its markup.
-  const row = browse.querySelector(`.group a[data-id="${tool.id}"]`).cloneNode(true);
+  // Every tool already has a link in the browse list; reuse it. The first
+  // match is the extension's own version of a tool, when it has one.
+  const row = browse.querySelector(`a[data-id="${tool.id}"]`).cloneNode(true);
   const item = document.createElement('li');
   item.append(row);
   return item;
@@ -55,28 +55,10 @@ document.addEventListener('keydown', (event) => {
 });
 
 document.addEventListener('click', (event) => {
-  const link = event.target.closest('a[href^="https:"]');
+  const link = event.target.closest('a[href]');
   if (!link) return;
   event.preventDefault();
   open(link.href, event.ctrlKey || event.metaKey);
 });
 
-function labelThemeButton() {
-  const label = document.documentElement.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-  themeButton.setAttribute('aria-label', label);
-  themeButton.title = label;
-}
-
-themeButton.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  try {
-    localStorage.setItem('pdfkitfree_theme', next);
-  } catch {
-    // Storage can be blocked; the switch still works while the popup is open.
-  }
-  labelThemeButton();
-});
-
-labelThemeButton();
 input.focus();

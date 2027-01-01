@@ -2,16 +2,23 @@
 
 export const SITE_URL = 'https://www.pdfkitfree.online';
 
-/** Quick links at the top of the popup. */
+/** Quick links to the site in the popup. */
 export const POPULAR_TOOL_IDS = [
   'compress-pdf',
-  'merge-pdf',
   'pdf-to-word',
   'sign-pdf',
+  'split-pdf',
   'video-compressor',
-  'compress-image',
+  'pdf-to-jpg',
   'remove-background',
-  'jpg-to-pdf',
+  'image-to-text',
+];
+
+/** Tools that run inside the extension, in app.html. Keyed by the site tool they stand in for. */
+export const BUILT_IN_TOOLS: { toolId: string; label: string; path: string }[] = [
+  { toolId: 'merge-pdf', label: 'Merge PDF', path: 'app.html#merge' },
+  { toolId: 'image-to-pdf', label: 'Images to PDF', path: 'app.html#images' },
+  { toolId: 'compress-image', label: 'Compress image', path: 'app.html#compress' },
 ];
 
 export interface MenuSection {

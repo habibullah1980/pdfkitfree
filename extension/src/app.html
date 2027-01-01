@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDFKitFree</title>
+    <link rel="icon" href="icons/32.png" />
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="{{SITE_URL}}/" target="_blank" rel="noopener">{{LOGO}}<span>PDFKit<b>free</b></span></a>
+      <nav aria-label="Tools">{{TABS}}</nav>
+      <button id="theme" type="button">{{MOON}}{{SUN}}</button>
+    </header>
+    <main>
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+      <label id="drop">
+        <input id="files" type="file" multiple />
+        {{UPLOAD}}
+        <strong id="add-label"></strong>
+        <span>or drop them anywhere on this page</span>
+      </label>
+      <p id="error" role="alert" hidden></p>
+      <ol id="list"></ol>
+      <div id="actions" hidden>
+        <label id="page-size">Page size
+          <select id="page-size-value">
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+            <option value="auto">Same as the picture</option>
+          </select>
+        </label>
+        <label id="level">Quality
+          <select id="level-value">
+            <option value="small">Smallest file</option>
+            <option value="balanced" selected>Balanced</option>
+            <option value="best">Best quality</option>
+          </select>
+        </label>
+        <button id="clear" type="button">Clear</button>
+        <button id="run" type="button" class="primary"></button>
+        <button id="save" type="button" class="primary" hidden></button>
+      </div>
+      <p id="status" role="status"></p>
+      <p class="note">Your files stay on this computer. Nothing is uploaded.</p>
+    </main>
+    <template id="row">
+      <li>
+        <img data-part="preview" alt="" />
+        <div><strong data-part="name"></strong><span data-part="info"></span></div>
+        <button type="button" data-part="up">{{UP}}</button>
+        <button type="button" data-part="down">{{DOWN}}</button>
+        <button type="button" data-part="download" class="text">Download</button>
+        <button type="button" data-part="remove">{{REMOVE}}</button>
+      </li>
+    </template>
+    <script src="theme-button.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

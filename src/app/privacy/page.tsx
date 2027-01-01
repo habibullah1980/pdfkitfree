@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="max-w-3xl mb-8">
           <span className="text-xs font-semibold uppercase tracking-wider text-teal-700">
-            Last Updated &amp; Effective: December 2026
+            Last Updated &amp; Effective: January 2027
           </span>
           <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
             Privacy Policy &amp; Data Protection
@@ -70,6 +70,14 @@ export default function PrivacyPolicyPage() {
                 </ul>
               </li>
             </ul>
+          </div>
+
+          {/* Browser extension */}
+          <div id="browser-extension">
+            <h3 className="text-base font-semibold text-slate-900">PDFKitFree browser extension</h3>
+            <p className="mt-2">
+              The extension&apos;s built-in tools (Merge PDF, Images to PDF and Compress image) process your files on your computer. The extension collects and sends no data: it has no analytics or advertising, and it cannot read the pages you visit. It saves only your light or dark theme choice, in your own browser. Its other links open this website, where the rest of this policy applies.
+            </p>
           </div>
 
           {/* Section 2 */}
