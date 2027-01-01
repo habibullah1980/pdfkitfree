@@ -13,8 +13,10 @@ import {
   type CompressLevel,
   type CompressedImage,
 } from '@/lib/image-compress';
+import { ProLimitHint } from '@/components/ProLimitHint';
+import { getPlan } from '@/lib/plans';
+import { usePlanLimits } from '@/lib/use-plan-limits';
 
-const MAX_FILES = 50;
 const ACCEPT = 'image/jpeg,image/png,image/webp,.heic,.heif,image/heic,image/heif';
 const field =
   'w-full rounded-xl border-[1.5px] border-[#D9D7F2] bg-white px-3.5 py-2.5 text-ink outline-none transition focus:border-brand-600';
@@ -35,6 +37,8 @@ function savedText(before: number, after: number) {
 
 /** Compresses many images at once by lowering quality, colours or pixels. Nothing is uploaded. */
 export function CompressImageTool() {
+  const { limits, isFree } = usePlanLimits();
+  const maxFiles = limits.imagesPerBatch;
   const inputRef = useRef<HTMLInputElement>(null);
   const nextId = useRef(1);
   const itemsRef = useRef<Item[]>([]);
@@ -45,6 +49,7 @@ export function CompressImageTool() {
   const [progress, setProgress] = useState<string | null>(null);
   const [zipping, setZipping] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [hitLimit, setHitLimit] = useState(false);
   const [drag, setDrag] = useState(false);
 
   itemsRef.current = items;
@@ -67,11 +72,12 @@ export function CompressImageTool() {
     if (!files || files.length === 0 || busy) return;
     const all = Array.from(files);
     const good = all.filter(isSupportedImage);
-    const room = MAX_FILES - items.length;
+    const room = maxFiles - items.length;
     const messages: string[] = [];
     if (good.length < all.length) messages.push('Some files were skipped. This tool takes JPG, PNG, WebP and HEIC pictures.');
-    if (good.length > room) messages.push(`You can compress up to ${MAX_FILES} pictures at a time.`);
+    if (good.length > room) messages.push(`You can compress up to ${maxFiles} pictures at a time.`);
     setNotice(messages.join(' ') || null);
+    setHitLimit(good.length > room);
     setItems([...items, ...good.slice(0, room).map((file) => ({ id: nextId.current++, file }))]);
     if (inputRef.current) inputRef.current.value = '';
   };
@@ -85,6 +91,7 @@ export function CompressImageTool() {
     clearResults(items);
     setItems([]);
     setNotice(null);
+    setHitLimit(false);
   };
 
   const run = async () => {
@@ -156,7 +163,7 @@ export function CompressImageTool() {
             <ImageIcon className="h-7 w-7 text-brand-600" aria-hidden="true" />
           </span>
           <h2 className="mt-4 text-xl font-bold text-ink">Choose images to compress</h2>
-          <p className="mt-1 text-sm text-ink-muted">JPG, PNG, WebP or iPhone HEIC, up to {MAX_FILES} at once. They stay on your device.</p>
+          <p className="mt-1 text-sm text-ink-muted">JPG, PNG, WebP or iPhone HEIC, up to {maxFiles} at once. They stay on your device.</p>
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
@@ -173,6 +180,7 @@ export function CompressImageTool() {
           <p className="font-bold">{notice}</p>
         </div>
       )}
+      <ProLimitHint show={isFree && hitLimit}>Pro takes up to {getPlan('pro').limits.imagesPerBatch} pictures at once.</ProLimitHint>
 
       {items.length > 0 && (
         <>

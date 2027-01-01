@@ -5,9 +5,11 @@ import { CheckCircle2, Download, FileArchive, Loader2, Music, RefreshCw, Trash2 
 import { convertAudio, outputName, type AudioFormat } from '@/lib/audio-convert';
 import { formatBytes } from '@/lib/image-decode';
 import { downloadBlob } from '@/lib/image-save';
+import { ProLimitHint } from '@/components/ProLimitHint';
+import { getPlan } from '@/lib/plans';
+import { usePlanLimits } from '@/lib/use-plan-limits';
 import { FileDrop, Notice, card, chip, label, primaryButton, secondaryButton } from '@/components/tools/ToolUi';
 
-const MAX_FILES = 20;
 const MAX_BYTES = 300 * 1024 * 1024;
 const FORMATS: { id: AudioFormat; name: string; hint: string }[] = [
   { id: 'mp3', name: 'MP3', hint: 'Small, and plays everywhere.' },
@@ -34,11 +36,14 @@ const fmtTime = (s: number) => {
 let nextId = 1;
 
 export function AudioConverterTool() {
+  const { limits, isFree } = usePlanLimits();
+  const maxFiles = limits.audioFilesPerBatch;
   const [rows, setRows] = useState<Row[]>([]);
   const [format, setFormat] = useState<AudioFormat>('mp3');
   const [kbps, setKbps] = useState(BEST.mp3);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [hitLimit, setHitLimit] = useState(false);
   const urls = useRef(new Set<string>());
 
   useEffect(() => {
@@ -66,11 +71,12 @@ export function AudioConverterTool() {
 
   const add = (files: File[]) => {
     const fits = files.filter((f) => f.size > 0 && f.size <= MAX_BYTES);
-    const room = Math.max(0, MAX_FILES - rows.length);
+    const room = Math.max(0, maxFiles - rows.length);
     const problems: string[] = [];
     if (fits.length < files.length) problems.push(`Some files were left out because they are empty or over ${formatBytes(MAX_BYTES)}.`);
-    if (fits.length > room) problems.push(`You can convert ${MAX_FILES} files at a time.`);
+    if (fits.length > room) problems.push(`You can convert ${maxFiles} files at a time.`);
     setNotice(problems.join(' ') || null);
+    setHitLimit(fits.length > room);
     setRows((all) => [...all, ...fits.slice(0, room).map((file) => ({ id: nextId++, file, state: 'ready' as const, percent: 0 }))]);
   };
 
@@ -149,7 +155,7 @@ export function AudioConverterTool() {
           <FileDrop
             icon={Music}
             title="Choose audio files"
-            hint="MP3, WAV, M4A, AAC, FLAC, OGG and more, up to 20 at once. They stay on your device."
+            hint={`MP3, WAV, M4A, AAC, FLAC, OGG and more, up to ${maxFiles} at once. They stay on your device.`}
             button="Select audio"
             accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.opus,.weba,.webm,.mp4"
             multiple
@@ -204,6 +210,7 @@ export function AudioConverterTool() {
         )}
       </div>
       {notice && <Notice warning>{notice}</Notice>}
+      <ProLimitHint show={isFree && hitLimit}>Pro converts up to {getPlan('pro').limits.audioFilesPerBatch} files at once.</ProLimitHint>
 
       {rows.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-3">

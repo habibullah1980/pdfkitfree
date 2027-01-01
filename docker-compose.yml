@@ -20,12 +20,12 @@ services:
       # PostgreSQL Database Connection
       - DATABASE_URL=postgresql://${POSTGRES_USER:-pdfkituser}:${POSTGRES_PASSWORD:-pdfkitpass}@postgres:5432/${POSTGRES_DB:-pdfkitdb}?sslmode=disable
       # Payment Gateway Config (Default to safe sandbox/test)
-      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
-      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
-      - PAYPAL_CLIENT_ID=${PAYPAL_CLIENT_ID:-}
-      - PAYPAL_CLIENT_SECRET=${PAYPAL_CLIENT_SECRET:-}
-      - PAYPAL_WEBHOOK_ID=${PAYPAL_WEBHOOK_ID:-}
-      - PAYPAL_ENV=${PAYPAL_ENV:-sandbox}
+      - PADDLE_ENV=${PADDLE_ENV:-}
+      - PADDLE_API_KEY=${PADDLE_API_KEY:-}
+      - PADDLE_CLIENT_TOKEN=${PADDLE_CLIENT_TOKEN:-}
+      - PADDLE_WEBHOOK_SECRET=${PADDLE_WEBHOOK_SECRET:-}
+      - PADDLE_PRICE_PRO_MONTHLY=${PADDLE_PRICE_PRO_MONTHLY:-}
+      - PADDLE_PRICE_PRO_YEARLY=${PADDLE_PRICE_PRO_YEARLY:-}
       # Email & SMS Provider Config
       - EMAIL_PROVIDER=${EMAIL_PROVIDER:-mock_console}
       - RESEND_API_KEY=${RESEND_API_KEY:-}

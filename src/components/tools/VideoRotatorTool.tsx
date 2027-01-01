@@ -3,12 +3,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Upload, RotateCw, Download, AlertCircle, CheckCircle, Loader2 } from 'lucide-react';
 import { baseName, formatBytes } from '@/lib/image-decode';
-import { MAX_CLIP_SEC, exceedsClipLimit, getRotatedVideoDimensions } from '@/lib/phase2-tools';
+import { exceedsClipLimit, getRotatedVideoDimensions } from '@/lib/phase2-tools';
+import { ProLimitHint } from '@/components/ProLimitHint';
+import { formatClipLimit, formatSizeLimit, getPlan } from '@/lib/plans';
+import { usePlanLimits } from '@/lib/use-plan-limits';
 import { loadVideoMetadata, recordVideoClip } from '@/lib/video-browser';
 
-const MAX_BYTES = 500 * 1024 * 1024;
-
 export function VideoRotatorTool() {
+  const { limits, isFree } = usePlanLimits();
+  const [hitLimit, setHitLimit] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [srcUrl, setSrcUrl] = useState<string | null>(null);
   const [duration, setDuration] = useState(0);
@@ -55,16 +58,19 @@ export function VideoRotatorTool() {
       setErrorMessage('Please upload a valid video file (MP4, WebM, or MOV).');
       return;
     }
-    if (selected.size > MAX_BYTES) {
-      setErrorMessage(`File (${formatBytes(selected.size)}) exceeds the 500 MB browser limit.`);
+    setHitLimit(false);
+    if (selected.size > limits.videoFileMb * 1024 * 1024) {
+      setHitLimit(true);
+      setErrorMessage(`File (${formatBytes(selected.size)}) is over the ${formatSizeLimit(limits.videoFileMb)} limit.`);
       return;
     }
     const url = URL.createObjectURL(selected);
     try {
       const meta = await loadVideoMetadata(url);
-      if (exceedsClipLimit(meta.duration)) {
+      if (exceedsClipLimit(meta.duration, limits.videoClipSeconds)) {
+        setHitLimit(true);
         URL.revokeObjectURL(url);
-        setErrorMessage(`Video duration (${meta.duration.toFixed(1)}s) exceeds the ${MAX_CLIP_SEC}s browser limit.`);
+        setErrorMessage(`This video is ${meta.duration.toFixed(0)} seconds long. The limit is ${formatClipLimit(limits.videoClipSeconds)}.`);
         return;
       }
       setFile(selected);
@@ -148,6 +154,9 @@ export function VideoRotatorTool() {
           <span>{errorMessage}</span>
         </div>
       )}
+      <ProLimitHint show={isFree && hitLimit}>
+        Pro works with videos up to {formatClipLimit(getPlan('pro').limits.videoClipSeconds)} long and {formatSizeLimit(getPlan('pro').limits.videoFileMb)}.
+      </ProLimitHint>
 
       {file && srcUrl && (
         <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6">

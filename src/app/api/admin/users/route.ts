@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from '@/lib/server/session';
+import { stopBillingBeforeDeletion } from '@/lib/server/billing/sync';
 import {
+  findUserById,
   getAllUsersAdmin,
   deleteUserAdmin,
   softDeleteUserAdmin,
@@ -48,6 +50,8 @@ export async function DELETE(req: NextRequest) {
     if (!userId) {
       return NextResponse.json({ error: 'User ID is required.' }, { status: 400 });
     }
+
+    await stopBillingBeforeDeletion((await findUserById(userId))?.subscription);
 
     if (mode === 'soft') {
       await softDeleteUserAdmin(session.user.email, userId, reason);

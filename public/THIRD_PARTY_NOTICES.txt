@@ -416,7 +416,6 @@ targeting Linux/Vercel; Windows-only optional binaries excluded).
 - strip-ansi@6.0.1 — License: MIT | Author: Sindre Sorhus | Source: chalk/strip-ansi
 - strip-ansi@7.2.0 — License: MIT | Author: Sindre Sorhus | Source: chalk/strip-ansi
 - strip-ansi@7.2.0 — License: MIT | Author: Sindre Sorhus | Source: chalk/strip-ansi
-- stripe@23.0.0 — License: MIT | Author: Stripe <support@stripe.com> (https://stripe.com/) | Source: https://github.com/stripe/stripe-node
 - strnum@2.5.1 — License: MIT | Author: Amit Gupta (https://solothought.work/) | Source: https://github.com/NaturalIntelligence/strnum
 - styled-jsx@5.1.1 — License: MIT | Source: vercel/styled-jsx
 - tailwind-merge@3.7.0 — License: MIT | Author: Dany Castillo | Source: https://github.com/dcastil/tailwind-merge.git

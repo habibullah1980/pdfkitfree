@@ -30,6 +30,7 @@ export function buildSitemap(aiEnabled: boolean): MetadataRoute.Sitemap {
     '/contact',
     '/privacy',
     '/terms',
+    '/refund-policy',
   ];
 
   const seen = new Set<string>();

@@ -14,6 +14,7 @@ export function middleware(_request: NextRequest) {
     connect-src 'self' blob: https:;
     worker-src 'self' blob:;
     media-src 'self' blob: data:;
+    frame-src 'self' https://buy.paddle.com https://sandbox-buy.paddle.com;
     object-src 'none';
     base-uri 'self';
     form-action 'self';

@@ -1,835 +1,334 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { AlertCircle, ArrowRight, Check, CheckCircle2, Loader2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import {
-  Check,
-  ShieldCheck,
-  Sparkles,
-  Lock,
-  ArrowRight,
-  Loader2,
-  AlertCircle,
-  CheckCircle2,
-  CreditCard,
-} from 'lucide-react';
+import { PUBLIC_PLANS, formatClipLimit, formatSizeLimit, getPlan, type PlanConfig, type PlanLimits } from '@/lib/plans';
+import { loadPaddle, type BillingConfig } from '@/lib/paddle-checkout';
+import { REFUND_DAYS } from '@/lib/legal';
 
-interface PlanLimit {
-  maxFileSizeMb: number;
-  videoLimitMb: number;
-  aiCreditsPerMonth: number;
-  maxSeats: number;
-  unlimitedBatches: boolean;
-  ocrEnabled: boolean;
-  teamWorkspaces: boolean;
-  multiSigners: boolean;
-  ndaDashboardAccess: boolean;
-}
+const PRO = getPlan('pro');
+const YEARLY_SAVING = Math.round((1 - PRO.yearlyPrice / (PRO.monthlyPrice * 12)) * 100);
 
-interface PlanItem {
-  id: 'free' | 'pro' | 'business';
-  name: string;
-  monthlyPrice: number;
-  yearlyPrice: number;
-  badge?: string;
-  description: string;
-  features: string[];
-  limits: PlanLimit;
-}
+const COMPARISON: { label: string; value: (limits: PlanLimits) => string }[] = [
+  { label: 'PDF, image, video, audio, text and developer tools', value: () => 'All included' },
+  { label: 'Watermark on your files', value: () => 'Never' },
+  { label: 'Compress Image, HEIC to JPG and HEIC to PNG', value: (l) => `${l.imagesPerBatch} photos at once` },
+  { label: 'Image to Text', value: (l) => `${l.ocrImagesPerBatch} pictures at once` },
+  { label: 'Audio Converter', value: (l) => `${l.audioFilesPerBatch} files at once` },
+  {
+    label: 'Trim, Mute and Rotate Video',
+    value: (l) => `${formatClipLimit(l.videoClipSeconds)}, up to ${formatSizeLimit(l.videoFileMb)}`,
+  },
+];
+
+const FAQS = [
+  {
+    q: 'What do I get with Pro?',
+    a: `Higher limits on the tools listed in the table above: bigger photo, picture and audio batches, and longer videos. Every other tool works the same on both plans.`,
+  },
+  {
+    q: 'Do I need an account to use the free tools?',
+    a: 'No. You can merge, split, compress and convert files without signing up. NDA signing needs a free account, and Pro needs an account so the site knows you have paid.',
+  },
+  {
+    q: 'How do I pay?',
+    a: 'Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle shows the payment methods available in your country, sends your receipt and handles returns. We never see your card number.',
+  },
+  {
+    q: 'Is tax included?',
+    a: 'Prices are in US dollars. Paddle may add sales tax or VAT where the law requires it, and shows the full amount before you pay.',
+  },
+  {
+    q: 'Can I cancel?',
+    a: 'Yes, at any time in Settings, under Billing. You keep Pro until the end of the period you paid for, and you are not charged again.',
+  },
+  {
+    q: 'Can I get a refund?',
+    a: `Yes. Ask within ${REFUND_DAYS} days of a payment and you get all of it back. You do not have to give a reason.`,
+  },
+  {
+    q: 'Are my files uploaded?',
+    a: 'The tools in the table above work inside your browser on both plans, so those files stay on your device.',
+  },
+];
+
+type Status = 'idle' | 'starting' | 'confirming' | 'done' | 'slow';
 
 export default function PricingPage() {
-  const { user, isAuthenticated, refreshUser } = useAuth();
-  const [billingInterval, setBillingInterval] = useState<'monthly' | 'yearly'>('monthly');
-  const [plans, setPlans] = useState<PlanItem[]>([]);
-  const [loadingPlans, setLoadingPlans] = useState(true);
+  const { user, loading, isAuthenticated, refreshUser } = useAuth();
+  const [interval, setInterval] = useState<'monthly' | 'yearly'>('yearly');
+  const [billing, setBilling] = useState<BillingConfig | null>(null);
+  const [status, setStatus] = useState<Status>('idle');
+  const [error, setError] = useState<string | null>(null);
 
-  // Selected payment provider for checkout
-  const [selectedProvider, setSelectedProvider] = useState<'stripe' | 'paypal'>('stripe');
+  const activePlanId = user?.activePlanId ?? 'free';
+  const hasPro = activePlanId !== 'free';
+  const hasProRef = useRef(hasPro);
+  hasProRef.current = hasPro;
+  const mounted = useRef(true);
 
-  // Checkout modal
-  const [checkoutModal, setCheckoutModal] = useState<{
-    open: boolean;
-    plan?: PlanItem;
-    provider?: 'stripe' | 'paypal' | 'sandbox';
-    token?: string;
-    sessionId?: string;
-    orderId?: string;
-    checkoutUrl?: string;
-    isSandbox?: boolean;
-    submitting?: boolean;
-    successMessage?: string;
-    errorMessage?: string;
-  }>({ open: false });
+  /** Payment is confirmed by Paddle's message to our server, usually a few seconds after the card is accepted. */
+  const waitForPro = useCallback(async () => {
+    setStatus('confirming');
+    for (let i = 0; i < 20 && mounted.current; i++) {
+      await refreshUser();
+      await new Promise((r) => setTimeout(r, 2000));
+      if (hasProRef.current) return setStatus('done');
+    }
+    if (mounted.current) setStatus('slow');
+  }, [refreshUser]);
 
-  // Cancel subscription loading
-  const [canceling, setCanceling] = useState(false);
-  const [cancelNotice, setCancelNotice] = useState<string | null>(null);
-
-  // FAQ open items
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const onPaddleEvent = useCallback(
+    (name: string) => {
+      if (name === 'checkout.completed') void waitForPro();
+      if (name === 'checkout.closed') setStatus((s) => (s === 'starting' ? 'idle' : s));
+      if (name === 'checkout.error') setError('Paddle could not open the payment. You have not been charged.');
+    },
+    [waitForPro]
+  );
 
   useEffect(() => {
-    async function loadPlans() {
-      try {
-        const res = await fetch('/api/plans');
-        if (res.ok) {
-          const data = await res.json();
-          setPlans(data.plans || []);
+    mounted.current = true;
+    fetch('/api/billing/config')
+      .then((r) => r.json())
+      .then((config: BillingConfig) => {
+        setBilling(config);
+        // A payment link from Paddle lands here and opens by itself once Paddle.js runs.
+        if (config.open && new URLSearchParams(window.location.search).has('_ptxn')) {
+          loadPaddle(config, onPaddleEvent).catch(() => setError('The payment page did not load. Please refresh and try again.'));
         }
-      } catch (err) {
-        console.error('Failed to load plans:', err);
-      } finally {
-        setLoadingPlans(false);
-      }
-    }
-    loadPlans();
-  }, []);
+      })
+      .catch(() => setBilling({ open: false }));
+    return () => {
+      mounted.current = false;
+    };
+  }, [onPaddleEvent]);
 
-  const handleSelectPlan = async (plan: PlanItem) => {
-    if (plan.id === 'free') {
-      window.location.href = '/tools';
-      return;
-    }
-
+  const upgrade = async () => {
+    if (!billing?.open) return;
     if (!isAuthenticated) {
       window.location.href = `/login?returnUrl=${encodeURIComponent('/pricing')}&reason=subscription`;
       return;
     }
-
-    // Open checkout selection modal
-    setCheckoutModal({
-      open: true,
-      plan,
-      provider: selectedProvider,
-      submitting: true,
-      errorMessage: undefined,
-      successMessage: undefined,
-    });
-
+    setError(null);
+    setStatus('starting');
     try {
+      const paddle = await loadPaddle(billing, onPaddleEvent);
       const res = await fetch('/api/billing/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          planId: plan.id,
-          interval: billingInterval,
-          provider: selectedProvider,
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setCheckoutModal((prev) => ({
-          ...prev,
-          submitting: false,
-          errorMessage: data.error || 'Failed to start checkout.',
-        }));
-        return;
-      }
-
-      // If hosted checkout URL returned (Live Stripe Checkout or PayPal Approval URL)
-      if (data.checkout?.checkoutUrl && !data.isSandbox) {
-        window.location.href = data.checkout.checkoutUrl;
-        return;
-      }
-
-      setCheckoutModal((prev) => ({
-        ...prev,
-        submitting: false,
-        provider: data.checkout?.provider,
-        token: data.checkout?.sandboxToken,
-        sessionId: data.checkout?.sessionId,
-        orderId: data.checkout?.orderId,
-        checkoutUrl: data.checkout?.checkoutUrl,
-        isSandbox: data.isSandbox,
-      }));
-    } catch {
-      setCheckoutModal((prev) => ({
-        ...prev,
-        submitting: false,
-        errorMessage: 'Network error communicating with billing gateway.',
-      }));
-    }
-  };
-
-  const handleChangeProvider = async (newProvider: 'stripe' | 'paypal') => {
-    setSelectedProvider(newProvider);
-    if (!checkoutModal.plan) return;
-
-    setCheckoutModal((prev) => ({
-      ...prev,
-      submitting: true,
-      errorMessage: undefined,
-      provider: newProvider,
-    }));
-
-    try {
-      const res = await fetch('/api/billing/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          planId: checkoutModal.plan.id,
-          interval: billingInterval,
-          provider: newProvider,
-        }),
+        body: JSON.stringify({ interval }),
       });
       const data = await res.json();
-      if (!res.ok) {
-        setCheckoutModal((prev) => ({
-          ...prev,
-          submitting: false,
-          errorMessage: data.error || 'Failed to switch provider.',
-        }));
-        return;
-      }
-
-      if (data.checkout?.checkoutUrl && !data.isSandbox) {
-        window.location.href = data.checkout.checkoutUrl;
-        return;
-      }
-
-      setCheckoutModal((prev) => ({
-        ...prev,
-        submitting: false,
-        provider: data.checkout?.provider,
-        token: data.checkout?.sandboxToken,
-        sessionId: data.checkout?.sessionId,
-        orderId: data.checkout?.orderId,
-        checkoutUrl: data.checkout?.checkoutUrl,
-        isSandbox: data.isSandbox,
-      }));
-    } catch {
-      setCheckoutModal((prev) => ({
-        ...prev,
-        submitting: false,
-        errorMessage: 'Failed to update payment method.',
-      }));
+      if (!res.ok) throw new Error(data.error);
+      const dark = document.documentElement.classList.contains('dark');
+      paddle.Checkout.open({ transactionId: data.transactionId, settings: { displayMode: 'overlay', theme: dark ? 'dark' : 'light' } });
+    } catch (err) {
+      setStatus('idle');
+      setError((err as Error).message || 'Checkout could not be started. You have not been charged.');
     }
   };
 
-  const handleConfirmSandboxPayment = async () => {
-    if (!checkoutModal.token) return;
-
-    setCheckoutModal((prev) => ({ ...prev, submitting: true, errorMessage: undefined }));
-
-    try {
-      const res = await fetch('/api/billing/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token: checkoutModal.token }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        setCheckoutModal((prev) => ({
-          ...prev,
-          submitting: false,
-          errorMessage: data.error || 'Payment verification failed.',
-        }));
-        return;
-      }
-
-      await refreshUser();
-
-      setCheckoutModal((prev) => ({
-        ...prev,
-        submitting: false,
-        successMessage: `Your subscription to ${checkoutModal.plan?.name} has been verified and activated!`,
-      }));
-    } catch {
-      setCheckoutModal((prev) => ({
-        ...prev,
-        submitting: false,
-        errorMessage: 'Network error verifying transaction.',
-      }));
-    }
+  const proButton = () => {
+    if (hasPro) return { text: 'You have Pro', disabled: true };
+    if (!billing || loading) return { text: 'Loading…', disabled: true };
+    if (!billing.open) return { text: 'Not on sale yet', disabled: true };
+    if (status === 'starting' || status === 'confirming') return { text: 'Opening Paddle…', disabled: true };
+    return { text: 'Get Pro', disabled: false };
   };
-
-  const handleCancelSubscription = async () => {
-    if (
-      !confirm(
-        'Are you sure you want to cancel your paid subscription? You will retain access until the end of the billing period.'
-      )
-    ) {
-      return;
-    }
-
-    setCanceling(true);
-    setCancelNotice(null);
-
-    try {
-      const res = await fetch('/api/billing/cancel', { method: 'POST' });
-      const data = await res.json();
-      if (res.ok) {
-        await refreshUser();
-        setCancelNotice('Your subscription was canceled and will expire at the end of the current period.');
-      } else {
-        alert(data.error || 'Failed to cancel subscription.');
-      }
-    } catch {
-      alert('Network error canceling subscription.');
-    } finally {
-      setCanceling(false);
-    }
-  };
-
-  const currentPlanId = user?.subscription?.planId || 'free';
-  const isCanceled = user?.subscription?.cancelAtPeriodEnd;
-
-  const faqs = [
-    {
-      q: 'Do I need an account to use the basic PDF tools?',
-      a: 'No. pdfkitfree offers core PDF tools (merge, split, rotate, convert, basic compress) with zero registration required. All basic file manipulation takes place directly inside your web browser via WebAssembly and HTML5 Canvas.',
-    },
-    {
-      q: 'Which payment methods are supported?',
-      a: 'We support all major Credit and Debit Cards (Visa, MasterCard, American Express, Discover) via Stripe Checkout, as well as PayPal Checkout. All transactions are processed through official hosted gateways, meaning no payment credentials ever touch our servers.',
-    },
-    {
-      q: 'What is the Zero-Upload Privacy Guarantee?',
-      a: 'Unlike traditional cloud conversion websites that transfer your sensitive PDF contracts or confidential tax files to remote servers, pdfkitfree executes processing in your local browser memory (RAM). Your files never touch external storage unless you explicitly initiate an NDA signature request.',
-    },
-    {
-      q: 'How does billing work for Pro and Business plans?',
-      a: 'Subscriptions can be billed monthly or annually. When choosing annual billing, you receive a discount equivalent to approximately 33% off the monthly rate. You can upgrade, downgrade, or cancel your subscription at any time without hidden fees.',
-    },
-    {
-      q: 'What are AI Document Credits?',
-      a: 'AI Document Credits allow subscribers to perform OCR extraction, contract summarization, structured field extraction, and intelligent discrepancy checks across large PDF documents. Pro accounts receive 50 credits/month; Business accounts receive 200 credits/user/month.',
-    },
-    {
-      q: 'How does the test/sandbox payment workflow function?',
-      a: 'In deployment environments where production payment credentials have not yet been provisioned, pdfkitfree runs in verified sandbox mode. Upgrade events are cryptographically authenticated via signed tokens so users and administrators can test plan transitions securely without charging actual cards.',
-    },
-    {
-      q: 'Can I cancel anytime?',
-      a: 'Yes. You can cancel your subscription from your billing settings or this page with one click. Your access will remain active until the end of your prepaid billing period.',
-    },
-  ];
 
   return (
-    <div className="min-h-screen bg-slate-50/50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl space-y-12">
-        {/* Header Section */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#CFCBFF] bg-[#CFCBFF]/15 px-3.5 py-1 text-xs font-bold text-[#4B3FE4]">
-            <Sparkles className="h-4 w-4 text-[#6C61EE]" />
-            <span>Transparent, Fair Pricing for Private PDF Tools</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900">
-            Simple Plans for Every Workflow
-          </h1>
-
-          <p className="text-base text-slate-600 leading-relaxed">
-            Standard PDF tools remain <strong className="text-slate-900">100% free forever without signup</strong>.
-            Upgrade for high file limits, verified NDA workflows, and team collaboration.
+    <div className="min-h-screen bg-slate-50/50 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl space-y-12">
+        <div className="mx-auto max-w-2xl space-y-4 text-center">
+          <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">The tools are free. Pro does more at once.</h1>
+          <p className="text-base leading-relaxed text-slate-600">
+            Use every tool without paying. Choose Pro if you work with big batches of photos or audio, or with longer videos.
           </p>
 
-          {/* Billing Interval Switcher */}
-          <div className="pt-4 flex items-center justify-center">
-            <div className="inline-flex items-center rounded-xl bg-slate-200/80 p-1 border border-slate-300">
-              <button
-                type="button"
-                onClick={() => setBillingInterval('monthly')}
-                className={`rounded-lg px-5 py-2 text-xs font-bold transition-all ${
-                  billingInterval === 'monthly'
-                    ? 'bg-[#4B3FE4] text-white shadow-md'
-                    : 'text-slate-700 hover:text-slate-900'
-                }`}
-              >
-                Monthly Billing
-              </button>
-              <button
-                type="button"
-                onClick={() => setBillingInterval('yearly')}
-                className={`flex items-center gap-1.5 rounded-lg px-5 py-2 text-xs font-bold transition-all ${
-                  billingInterval === 'yearly'
-                    ? 'bg-[#4B3FE4] text-white shadow-md'
-                    : 'text-slate-700 hover:text-slate-900'
-                }`}
-              >
-                <span>Annual Billing</span>
-                <span className="rounded-full bg-[#CFCBFF] px-2 py-0.5 text-[10px] font-extrabold text-[#4B3FE4]">
-                  Save ~33%
-                </span>
-              </button>
+          <div className="flex justify-center pt-2">
+            <div className="inline-flex rounded-xl border border-slate-300 bg-slate-200/80 p-1" role="group" aria-label="Billing period">
+              {(['monthly', 'yearly'] as const).map((i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-pressed={interval === i}
+                  onClick={() => setInterval(i)}
+                  className={`rounded-lg px-5 py-2 text-sm font-bold transition ${
+                    interval === i ? 'bg-[#4B3FE4] text-white shadow-md' : 'text-slate-700 hover:text-slate-900'
+                  }`}
+                >
+                  {i === 'monthly' ? 'Monthly' : `Yearly, save ${YEARLY_SAVING}%`}
+                </button>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* User Active Subscription Banner */}
-        {isAuthenticated && user?.subscription && (
-          <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Current Plan:</span>
-                <span className="rounded-full bg-[#4B3FE4]/10 px-2.5 py-0.5 text-xs font-bold text-[#4B3FE4] uppercase">
-                  {user.subscription.planId}
-                </span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-bold capitalize ${
-                    user.subscription.status === 'active'
-                      ? 'bg-teal-50 text-teal-700'
-                      : 'bg-red-50 text-red-700'
-                  }`}
-                >
-                  {user.subscription.status}
-                </span>
-                {user.subscription.paymentProvider && (
-                  <span className="text-[11px] text-slate-500 font-medium">
-                    via {user.subscription.paymentProvider === 'stripe' ? 'Stripe (Card)' : user.subscription.paymentProvider === 'paypal' ? 'PayPal' : 'Sandbox'}
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-slate-500 mt-1">
-                {isCanceled
-                  ? `Access expires on ${new Date(user.subscription.renewalDate).toLocaleDateString()}`
-                  : `Next renewal: ${new Date(user.subscription.renewalDate).toLocaleDateString()} (${user.subscription.billingInterval})`}
-              </p>
-            </div>
+        {billing?.open && billing.environment === 'sandbox' && (
+          <Message tone="warn">Test mode: only Paddle test cards work here, and no real money is taken.</Message>
+        )}
+        {status === 'confirming' && <Message tone="info">Payment received. Turning on Pro…</Message>}
+        {status === 'done' && <Message tone="ok">Pro is on. Your higher limits work in all the tools below.</Message>}
+        {status === 'slow' && (
+          <Message tone="warn">
+            Paddle has your payment, but Pro is not on yet. Refresh this page in a few minutes. If it still is not on, write to us through the{' '}
+            <Link href="/contact" className="font-bold underline">
+              contact page
+            </Link>
+            .
+          </Message>
+        )}
+        {error && <Message tone="error">{error}</Message>}
 
-            <div className="flex items-center gap-2">
-              <Link
-                href="/settings?tab=billing"
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"
-              >
-                Billing History
-              </Link>
-              {currentPlanId !== 'free' && !isCanceled && (
-                <button
-                  type="button"
-                  onClick={handleCancelSubscription}
-                  disabled={canceling}
-                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 transition disabled:opacity-50"
+        <div className="mx-auto grid max-w-4xl grid-cols-1 items-stretch gap-8 md:grid-cols-2">
+          {PUBLIC_PLANS.map((plan) => (
+            <PlanCard key={plan.id} plan={plan} interval={interval}>
+              {plan.id === 'free' ? (
+                <Link
+                  href="/all-tools"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 transition hover:bg-slate-50"
                 >
-                  {canceling ? 'Canceling...' : 'Cancel Subscription'}
-                </button>
+                  Use the free tools
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={upgrade}
+                    disabled={proButton().disabled}
+                    className="w-full rounded-xl bg-[#4B3FE4] px-4 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#3326C4] disabled:cursor-default disabled:bg-slate-200 disabled:text-slate-600 disabled:shadow-none"
+                  >
+                    {proButton().text}
+                  </button>
+                  <p className="mt-2 text-center text-xs text-slate-500">
+                    {hasPro ? (
+                      <Link href="/settings?tab=billing" className="font-semibold text-brand-600 underline">
+                        Manage your plan
+                      </Link>
+                    ) : billing && !billing.open ? (
+                      'We are setting up payments. Nobody can be charged today.'
+                    ) : (
+                      `Cancel any time. Full refund within ${REFUND_DAYS} days.`
+                    )}
+                  </p>
+                </>
               )}
-            </div>
-          </div>
-        )}
+            </PlanCard>
+          ))}
+        </div>
 
-        {cancelNotice && (
-          <div className="mx-auto max-w-3xl rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs font-medium text-amber-800 flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 text-amber-600 flex-shrink-0" />
-            <span>{cancelNotice}</span>
-          </div>
-        )}
-
-        {/* Pricing Cards Grid */}
-        {loadingPlans ? (
-          <div className="flex justify-center py-24">
-            <Loader2 className="h-8 w-8 animate-spin text-[#4B3FE4]" />
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 max-w-7xl mx-auto items-stretch">
-            {plans.map((plan) => {
-              const isCurrent = currentPlanId === plan.id;
-              const price = billingInterval === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice;
-              const isPopular = plan.id === 'pro';
-
-              return (
-                <div
-                  key={plan.id}
-                  className={`relative flex flex-col justify-between rounded-3xl p-8 transition-all ${
-                    isPopular
-                      ? 'border-2 border-[#4B3FE4] bg-white shadow-2xl scale-[1.02] z-10'
-                      : 'border border-slate-200 bg-white shadow-md hover:shadow-lg'
-                  }`}
-                >
-                  {plan.badge && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                      <span className="rounded-full bg-[#4B3FE4] px-4 py-1 text-xs font-black tracking-wide text-white uppercase shadow-md">
-                        {plan.badge}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="space-y-6">
-                    <div>
-                      <h3 className="text-xl font-bold text-slate-900">{plan.name}</h3>
-                      <p className="mt-1 text-xs text-slate-500 min-h-[32px]">{plan.description}</p>
-                    </div>
-
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-4xl sm:text-5xl font-black text-slate-900">
-                        ${price.toFixed(price % 1 === 0 ? 0 : 2)}
-                      </span>
-                      <span className="text-xs text-slate-500 font-medium">
-                        {plan.id === 'free'
-                          ? '/ forever'
-                          : plan.id === 'business'
-                          ? `/ user / ${billingInterval === 'yearly' ? 'yr' : 'mo'}`
-                          : `/ ${billingInterval === 'yearly' ? 'year' : 'month'}`}
-                      </span>
-                    </div>
-
-                    {billingInterval === 'yearly' && plan.monthlyPrice > 0 && (
-                      <p className="text-[11px] font-semibold text-[#4B3FE4]">
-                        Billed annually (${plan.yearlyPrice}/yr) • Saves 33%
-                      </p>
-                    )}
-
-                    <div className="border-t border-slate-100 pt-6 space-y-3">
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Included Features:</p>
-                      <ul className="space-y-2.5 text-xs text-slate-700">
-                        {plan.features.map((feat, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5">
-                            <Check className="h-4 w-4 text-teal-600 flex-shrink-0 mt-0.5" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="pt-8 mt-6 border-t border-slate-100 space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan(plan)}
-                      disabled={isCurrent}
-                      className={`w-full py-3 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
-                        isCurrent
-                          ? 'bg-slate-100 text-slate-400 cursor-default'
-                          : isPopular
-                          ? 'bg-[#4B3FE4] text-white hover:bg-[#3326C4] shadow-md'
-                          : 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50'
-                      }`}
-                    >
-                      {isCurrent ? (
-                        <span>Current Plan</span>
-                      ) : plan.id === 'free' ? (
-                        <>
-                          <span>Use Free Tools</span>
-                          <ArrowRight className="h-4 w-4" />
-                        </>
-                      ) : (
-                        <>
-                          <span>Upgrade to {plan.name}</span>
-                          <ArrowRight className="h-4 w-4" />
-                        </>
-                      )}
-                    </button>
-                    {plan.id !== 'free' && (
-                      <p className="text-[10px] text-center text-slate-400">
-                        Stripe &amp; PayPal accepted • Cancel anytime
-                      </p>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Feature Comparison Table */}
-        <div className="mx-auto max-w-5xl rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-          <div className="text-center mb-6">
-            <h2 className="text-2xl font-black text-slate-900">Detailed Plan Comparison</h2>
-            <p className="text-xs text-slate-500 mt-1">
-              Complete specifications and quotas across Free, Pro, and Business tiers
-            </p>
-          </div>
-
+        <section className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="mb-5 text-2xl font-black text-slate-900">What changes with Pro</h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-600 uppercase text-[10px] tracking-wider border-b border-slate-200">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-slate-200 text-slate-600">
                 <tr>
-                  <th className="py-3 px-4">Feature / Limit</th>
-                  <th className="py-3 px-4 text-center">Free ($0)</th>
-                  <th className="py-3 px-4 text-center text-[#4B3FE4]">Pro ($4.99/mo)</th>
-                  <th className="py-3 px-4 text-center text-[#6C61EE]">Business ($12/user)</th>
+                  <th scope="col" className="py-3 pr-4">Tool</th>
+                  <th scope="col" className="px-4 py-3">Free</th>
+                  <th scope="col" className="py-3 pl-4 text-[#4B3FE4]">Pro</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
-                <tr>
-                  <td className="py-3.5 px-4 font-semibold">Standard Browser Tools (Merge, Split, Rotate)</td>
-                  <td className="py-3.5 px-4 text-center text-teal-600 font-bold">Unlimited</td>
-                  <td className="py-3.5 px-4 text-center text-teal-600 font-bold">Unlimited</td>
-                  <td className="py-3.5 px-4 text-center text-teal-600 font-bold">Unlimited</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-semibold">Maximum File Size Limit</td>
-                  <td className="py-3.5 px-4 text-center">25 MB</td>
-                  <td className="py-3.5 px-4 text-center font-bold text-[#4B3FE4]">200 MB</td>
-                  <td className="py-3.5 px-4 text-center font-bold text-[#6C61EE]">1,000 MB (1 GB)</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-semibold">Video Compression File Size Limit</td>
-                  <td className="py-3.5 px-4 text-center">50 MB</td>
-                  <td className="py-3.5 px-4 text-center font-bold text-[#4B3FE4]">500 MB</td>
-                  <td className="py-3.5 px-4 text-center font-bold text-[#6C61EE]">2,000 MB (2 GB)</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-semibold">Protected NDA Generation &amp; eSigning</td>
-                  <td className="py-3.5 px-4 text-center text-slate-400">—</td>
-                  <td className="py-3.5 px-4 text-center text-teal-600 font-bold">Personal Dashboard</td>
-                  <td className="py-3.5 px-4 text-center text-teal-600 font-bold">Multi-Party Team Flow</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-semibold">AI Document Analysis Credits</td>
-                  <td className="py-3.5 px-4 text-center text-slate-400">—</td>
-                  <td className="py-3.5 px-4 text-center font-bold text-[#4B3FE4]">50 / month</td>
-                  <td className="py-3.5 px-4 text-center font-bold text-[#6C61EE]">200 / user / mo</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-semibold">Team Workspaces &amp; Shared Templates</td>
-                  <td className="py-3.5 px-4 text-center text-slate-400">—</td>
-                  <td className="py-3.5 px-4 text-center text-slate-400">—</td>
-                  <td className="py-3.5 px-4 text-center text-teal-600 font-bold">Included (10 seats)</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-semibold">Multi-Recipient Signing Flow</td>
-                  <td className="py-3.5 px-4 text-center text-slate-400">—</td>
-                  <td className="py-3.5 px-4 text-center text-slate-400">—</td>
-                  <td className="py-3.5 px-4 text-center text-teal-600 font-bold">Included</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-semibold">OCR Text Extraction</td>
-                  <td className="py-3.5 px-4 text-center text-slate-400">—</td>
-                  <td className="py-3.5 px-4 text-center text-teal-600 font-bold">Supported</td>
-                  <td className="py-3.5 px-4 text-center text-teal-600 font-bold">Supported</td>
-                </tr>
+                {COMPARISON.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row" className="py-3.5 pr-4 font-semibold">{row.label}</th>
+                    <td className="px-4 py-3.5">{row.value(getPlan('free').limits)}</td>
+                    <td className="py-3.5 pl-4 font-bold text-[#4B3FE4]">{row.value(PRO.limits)}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
-        </div>
-
-        {/* Pricing FAQs Accordion */}
-        <div className="mx-auto max-w-4xl space-y-4">
-          <div className="text-center mb-6">
-            <h2 className="text-2xl font-black text-slate-900">Frequently Asked Questions</h2>
-            <p className="text-xs text-slate-500 mt-1">
-              Have questions about payment options, privacy, or billing intervals?
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 transition shadow-sm"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between text-left text-sm font-bold text-slate-900 focus:outline-none"
-                  >
-                    <span>{faq.q}</span>
-                    <span className="text-[#4B3FE4] font-bold text-lg">{isOpen ? '−' : '+'}</span>
-                  </button>
-                  {isOpen && (
-                    <p className="mt-3 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                      {faq.a}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Bottom CTA & Privacy Banner */}
-        <div className="mx-auto max-w-5xl rounded-3xl bg-[#4B3FE4] p-8 sm:p-12 text-white shadow-xl text-center space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3.5 py-1 text-xs font-semibold backdrop-blur-sm">
-            <Lock className="h-3.5 w-3.5 text-[#CFCBFF]" />
-            <span>Zero Data Extraction Guarantee</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-black">
-            Ready to experience confidential document workflows?
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-200 max-w-xl mx-auto leading-relaxed">
-            pdfkitfree was engineered from the ground up for legal counsels, freelancers, and security-minded teams.
+          <p className="mt-4 text-xs text-slate-500">
+            These tools run on your own device, so very large batches and long videos also depend on its memory and speed. The video tools play your video
+            while they save it, so a 10-minute video takes about 10 minutes.
           </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/tools"
-              className="rounded-xl bg-white px-6 py-3 text-xs font-bold text-[#4B3FE4] shadow hover:bg-slate-100 transition"
-            >
-              Explore Free PDF Tools
-            </Link>
-            <Link
-              href="/nda-esign"
-              className="rounded-xl border border-white/40 bg-white/10 px-6 py-3 text-xs font-bold text-white hover:bg-white/20 transition"
-            >
-              Launch NDA eSign
-            </Link>
+        </section>
+
+        <section className="mx-auto max-w-4xl">
+          <h2 className="mb-5 text-2xl font-black text-slate-900">Questions about paying</h2>
+          <div className="space-y-3">
+            {FAQS.map((faq) => (
+              <details key={faq.q} className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                <summary className="cursor-pointer text-sm font-bold text-slate-900">{faq.q}</summary>
+                <p className="mt-3 border-t border-slate-100 pt-3 text-sm leading-relaxed text-slate-600">{faq.a}</p>
+              </details>
+            ))}
           </div>
-        </div>
+          <p className="mt-6 text-sm text-slate-600">
+            Read the <PolicyLink href="/terms">Terms of Service</PolicyLink>, <PolicyLink href="/refund-policy">Refund Policy</PolicyLink> and{' '}
+            <PolicyLink href="/privacy">Privacy Policy</PolicyLink>.
+          </p>
+        </section>
       </div>
+    </div>
+  );
+}
 
-      {/* Checkout Modal / Provider Selector */}
-      {checkoutModal.open && checkoutModal.plan && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl text-slate-900 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4B3FE4] text-white">
-                  <Sparkles className="h-4 w-4" />
-                </div>
-                <h3 className="text-base font-black">Secure Checkout</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setCheckoutModal({ open: false })}
-                className="text-slate-400 hover:text-slate-600 text-sm font-bold"
-              >
-                ✕
-              </button>
-            </div>
+function PolicyLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link href={href} className="font-semibold text-brand-600 underline">
+      {children}
+    </Link>
+  );
+}
 
-            <div className="mt-4 space-y-4 text-xs">
-              {/* Order Summary */}
-              <div className="rounded-xl bg-slate-50 p-4 border border-slate-200 space-y-2">
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Selected Plan:</span>
-                  <span className="font-bold text-slate-900">{checkoutModal.plan.name}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Billing Interval:</span>
-                  <span className="font-bold capitalize">{billingInterval}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Subtotal:</span>
-                  <span className="font-bold text-slate-900">
-                    $
-                    {(billingInterval === 'yearly'
-                      ? checkoutModal.plan.yearlyPrice
-                      : checkoutModal.plan.monthlyPrice
-                    ).toFixed(2)}
-                  </span>
-                </div>
-                <div className="flex justify-between border-t border-slate-200 pt-2 font-black text-sm">
-                  <span>Total Due Today:</span>
-                  <span className="text-[#4B3FE4]">
-                    $
-                    {(billingInterval === 'yearly'
-                      ? checkoutModal.plan.yearlyPrice
-                      : checkoutModal.plan.monthlyPrice
-                    ).toFixed(2)}
-                  </span>
-                </div>
-              </div>
-
-              {/* Payment Method Selection */}
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-2">
-                  Select Payment Method:
-                </label>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => handleChangeProvider('stripe')}
-                    className={`p-3 rounded-2xl border text-left flex flex-col justify-between transition ${
-                      selectedProvider === 'stripe'
-                        ? 'border-[#4B3FE4] bg-[#4B3FE4]/10 shadow-sm'
-                        : 'border-slate-200 bg-white hover:bg-slate-50'
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5 font-bold text-slate-900">
-                      <CreditCard className="h-4 w-4 text-[#4B3FE4]" />
-                      <span>Cards / Stripe</span>
-                    </div>
-                    <span className="text-[10px] text-slate-500 mt-1">Visa, MC, Amex</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleChangeProvider('paypal')}
-                    className={`p-3 rounded-2xl border text-left flex flex-col justify-between transition ${
-                      selectedProvider === 'paypal'
-                        ? 'border-[#8F86F5] bg-[#8F86F5]/15 shadow-sm'
-                        : 'border-slate-200 bg-white hover:bg-slate-50'
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5 font-bold text-slate-900">
-                      <span className="font-black text-[#003087]">P</span>
-                      <span>PayPal</span>
-                    </div>
-                    <span className="text-[10px] text-slate-500 mt-1">PayPal Checkout</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Sandbox notice when live API keys are not supplied */}
-              {checkoutModal.isSandbox && (
-                <div className="rounded-xl border border-[#CFCBFF] bg-[#CFCBFF]/20 p-3.5 text-slate-700 space-y-1">
-                  <div className="flex items-center gap-1.5 font-bold text-[#221A7A]">
-                    <ShieldCheck className="h-4 w-4 text-[#4B3FE4]" />
-                    <span>Verified Sandbox Gateway Active</span>
-                  </div>
-                  <p className="text-[11px] leading-relaxed text-slate-600">
-                    Live production keys for {selectedProvider === 'paypal' ? 'PayPal' : 'Stripe'} are not set in the environment.
-                    The checkout flow is cryptographically signed via HMAC-SHA256 and confirmed by the server without charging your card.
-                  </p>
-                </div>
-              )}
-
-              {checkoutModal.errorMessage && (
-                <div className="rounded-xl border border-[#f3797e] bg-red-50 p-3 text-red-700 flex items-center gap-2">
-                  <AlertCircle className="h-4 w-4 text-[#f3797e] flex-shrink-0" />
-                  <span>{checkoutModal.errorMessage}</span>
-                </div>
-              )}
-
-              {checkoutModal.successMessage && (
-                <div className="rounded-xl border border-teal-300 bg-teal-50 p-3 text-teal-800 flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-teal-600 flex-shrink-0" />
-                  <span>{checkoutModal.successMessage}</span>
-                </div>
-              )}
-
-              {!checkoutModal.successMessage ? (
-                <div className="pt-2 space-y-2">
-                  <button
-                    type="button"
-                    onClick={handleConfirmSandboxPayment}
-                    disabled={checkoutModal.submitting}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#4B3FE4] py-3 text-xs font-bold text-white shadow-md hover:bg-[#3326C4] transition disabled:opacity-50"
-                  >
-                    {checkoutModal.submitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Verifying with Gateway...</span>
-                      </>
-                    ) : (
-                      <>
-                        <ShieldCheck className="h-4 w-4" />
-                        <span>
-                          {checkoutModal.isSandbox
-                            ? 'Complete Sandbox Verification'
-                            : `Proceed to ${selectedProvider === 'paypal' ? 'PayPal' : 'Stripe'} Checkout`}
-                        </span>
-                      </>
-                    )}
-                  </button>
-                  <p className="text-[10px] text-center text-slate-400">
-                    🔒 Zero raw card numbers or CVV are stored on pdfkitfree servers.
-                  </p>
-                </div>
-              ) : (
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCheckoutModal({ open: false });
-                      window.location.reload();
-                    }}
-                    className="w-full rounded-xl bg-[#4B3FE4] py-2.5 text-xs font-bold text-white shadow"
-                  >
-                    Close &amp; Return to Dashboard
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
+function PlanCard({ plan, interval, children }: { plan: PlanConfig; interval: 'monthly' | 'yearly'; children: React.ReactNode }) {
+  const paid = plan.monthlyPrice > 0;
+  const price = interval === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice;
+  return (
+    <div
+      className={`flex flex-col justify-between rounded-3xl bg-white p-8 ${
+        paid ? 'border-2 border-[#4B3FE4] shadow-xl' : 'border border-slate-200 shadow-md'
+      }`}
+    >
+      <div className="space-y-6">
+        <div>
+          <h2 className="text-xl font-bold text-slate-900">{plan.name}</h2>
+          <p className="mt-1 text-sm text-slate-600">{plan.description}</p>
         </div>
-      )}
+        <div>
+          <p className="flex items-baseline gap-1">
+            <span className="text-4xl font-black text-slate-900 sm:text-5xl">${paid ? price.toFixed(2) : '0'}</span>
+            {paid && <span className="text-sm text-slate-500">a {interval === 'yearly' ? 'year' : 'month'}</span>}
+          </p>
+          {paid && (
+            <p className="mt-1 text-sm text-slate-500">
+              {interval === 'yearly' ? `About $${(price / 12).toFixed(2)} a month, paid once a year` : 'Paid every month'}
+            </p>
+          )}
+        </div>
+        <ul className="space-y-2.5 border-t border-slate-100 pt-6 text-sm text-slate-700">
+          {plan.features.map((f) => (
+            <li key={f} className="flex items-start gap-2.5">
+              <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-teal-600" aria-hidden="true" />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="mt-8">{children}</div>
+    </div>
+  );
+}
+
+const TONES = {
+  ok: { box: 'border-teal-200 bg-teal-50 text-teal-800', Icon: CheckCircle2, spin: false },
+  info: { box: 'border-slate-200 bg-white text-slate-700', Icon: Loader2, spin: true },
+  warn: { box: 'border-amber-200 bg-amber-50 text-amber-800', Icon: AlertCircle, spin: false },
+  error: { box: 'border-red-200 bg-red-50 text-red-700', Icon: AlertCircle, spin: false },
+};
+
+function Message({ tone, children }: { tone: keyof typeof TONES; children: React.ReactNode }) {
+  const { box, Icon, spin } = TONES[tone];
+  return (
+    <div role="status" className={`mx-auto flex max-w-4xl items-start gap-2 rounded-2xl border p-4 text-sm font-medium ${box}`}>
+      <Icon className={`mt-0.5 h-4 w-4 flex-shrink-0 ${spin ? 'animate-spin' : ''}`} aria-hidden="true" />
+      <p>{children}</p>
     </div>
   );
 }

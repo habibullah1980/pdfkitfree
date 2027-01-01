@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { SELLER_DESCRIPTION } from '@/lib/legal';
 
 export const metadata: Metadata = {
   title: { absolute: 'Privacy Policy & Data Protection | PDFKitFree' },
@@ -31,7 +32,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy &amp; Data Protection
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            This Privacy Policy explains how PDFKitFree (&quot;we,&quot; &quot;our,&quot; or &quot;the Service&quot;) collects, uses, protects, and discloses information when you use our website at{' '}
+            This Privacy Policy explains how {SELLER_DESCRIPTION} (&quot;we,&quot; &quot;our,&quot; or &quot;the Service&quot;) collects, uses, protects, and discloses information when you use our website at{' '}
             <Link href="/" className="text-brand-600 hover:underline">
               https://www.pdfkitfree.online
             </Link>.
@@ -109,7 +110,7 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc list-inside space-y-1 mt-2">
               <li><strong>Account Credentials:</strong> Email address, name, and an encrypted (hashed) password.</li>
               <li><strong>Authentication Data:</strong> Session cookies (<code>fpk_session</code>) and optional multi-factor authentication (MFA) tokens.</li>
-              <li><strong>Billing &amp; Transaction Details:</strong> Subscription tier, billing cycle, and invoice history. Payment card transactions are processed directly by PCI-DSS compliant third-party payment gateways (such as PayPal or Stripe). We never store your full credit card number or CVV on our servers.</li>
+              <li><strong>Billing &amp; Transaction Details:</strong> If you buy Pro, we keep your plan, billing period, payment history and Paddle customer number. Paddle.com, our reseller and Merchant of Record, collects your payment details, email address and country to take the payment, send your receipt and handle tax and refunds, and may set the cookies its checkout needs. We give Paddle your account number so that it can tell us which account has paid. We never see or store your card number. See the <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline font-medium">Paddle privacy policy</a>.</li>
               <li><strong>Support Communications:</strong> When you send a message through our Contact Us form, we collect your name, email address, inquiry subject, and message content to respond to your support ticket.</li>
             </ul>
           </div>

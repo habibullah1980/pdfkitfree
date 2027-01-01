@@ -6,9 +6,11 @@ import { baseName, decodeImage } from '@/lib/image-decode';
 import { IMAGE_ACCEPT, downloadBlob, looksLikeImage } from '@/lib/image-save';
 import { OCR_LANGUAGES, RTL_LANGUAGES, type OcrLanguage } from '@/lib/ocr-languages';
 import { createOcrWorker, type OcrWorker } from '@/lib/ocr-worker';
+import { ProLimitHint } from '@/components/ProLimitHint';
+import { getPlan } from '@/lib/plans';
+import { usePlanLimits } from '@/lib/use-plan-limits';
 import { FileDrop, Notice, card, field, label, primaryButton, secondaryButton } from '@/components/tools/ToolUi';
 
-const MAX_FILES = 20;
 const MAX_SIDE = 4000;
 
 interface Item {
@@ -42,6 +44,8 @@ async function prepare(file: File): Promise<HTMLCanvasElement> {
 
 /** Reads the text in photos and screenshots. Everything runs in the browser. */
 export function ImageToTextTool() {
+  const { limits, isFree } = usePlanLimits();
+  const maxFiles = limits.ocrImagesPerBatch;
   const nextId = useRef(1);
   const addRef = useRef<HTMLInputElement>(null);
   const cancelled = useRef(false);
@@ -49,6 +53,7 @@ export function ImageToTextTool() {
   const [language, setLanguage] = useState<OcrLanguage>('eng');
   const [progress, setProgress] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [hitLimit, setHitLimit] = useState(false);
   const [copied, setCopied] = useState(false);
   const [text, setText] = useState<string | null>(null);
 
@@ -68,10 +73,11 @@ export function ImageToTextTool() {
     setText(null);
     setItems((list) => {
       const next = [...list.map(({ id, file }) => ({ id, file })), ...good.map((file) => ({ id: nextId.current++, file }))];
-      if (next.length > MAX_FILES) setError(`You can read up to ${MAX_FILES} pictures at a time.`);
-      return next.slice(0, MAX_FILES);
+      setHitLimit(next.length > maxFiles);
+      if (next.length > maxFiles) setError(`You can read up to ${maxFiles} pictures at a time.`);
+      return next.slice(0, maxFiles);
     });
-  }, []);
+  }, [maxFiles]);
 
   // Paste a screenshot with Ctrl+V anywhere on the page.
   useEffect(() => {
@@ -146,7 +152,7 @@ export function ImageToTextTool() {
         <FileDrop
           icon={ScanText}
           title="Choose photos or screenshots"
-          hint={`JPG, PNG, WebP or iPhone HEIC, up to ${MAX_FILES}. You can also paste a screenshot with Ctrl+V.`}
+          hint={`JPG, PNG, WebP or iPhone HEIC, up to ${maxFiles}. You can also paste a screenshot with Ctrl+V.`}
           button="Select images"
           accept={IMAGE_ACCEPT}
           multiple
@@ -190,6 +196,7 @@ export function ImageToTextTool() {
       )}
 
       {error && <Notice>{error}</Notice>}
+      <ProLimitHint show={isFree && hitLimit}>Pro reads up to {getPlan('pro').limits.ocrImagesPerBatch} pictures at once.</ProLimitHint>
 
       {items.length > 0 && (
         <>

@@ -1,60 +1,41 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { DEMO_EMAIL } from '@/lib/server/auth-store';
 import { getServerSession } from '@/lib/server/session';
-import { getPlansConfig, PlanTier } from '@/lib/server/auth-store';
-import { PaymentGateway, PaymentMethodChoice } from '@/lib/server/payment-provider';
+import { createProTransaction, readPaddleConfig } from '@/lib/server/billing/paddle';
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession();
   if (!session) {
-    return NextResponse.json({ error: 'Authentication required to subscribe.' }, { status: 401 });
+    return NextResponse.json({ error: 'Please sign in before you upgrade.' }, { status: 401 });
+  }
+
+  const body = (await req.json().catch(() => ({}))) as { interval?: string };
+  if (body.interval !== 'monthly' && body.interval !== 'yearly') {
+    return NextResponse.json({ error: 'Choose monthly or yearly billing.' }, { status: 400 });
+  }
+
+  const { config, problem } = readPaddleConfig();
+  if (!config) {
+    console.warn('[billing] Checkout is off:', problem);
+    return NextResponse.json({ error: 'Online payments are not open yet.' }, { status: 503 });
+  }
+
+  const { subscription, activePlanId } = session.user;
+  if (session.user.email.toLowerCase() === DEMO_EMAIL) {
+    return NextResponse.json({ error: 'The demo account cannot buy Pro. Please use your own account.' }, { status: 403 });
+  }
+  if (activePlanId !== 'free' && subscription?.paymentProvider === 'paddle') {
+    return NextResponse.json(
+      { error: 'You already have Pro. You can manage it in Settings, under Billing.' },
+      { status: 409 }
+    );
   }
 
   try {
-    const body = await req.json();
-    const { planId, interval, provider } = body as {
-      planId: PlanTier;
-      interval: 'monthly' | 'yearly';
-      provider?: PaymentMethodChoice;
-    };
-
-    if (!planId || !['free', 'pro', 'business'].includes(planId)) {
-      return NextResponse.json({ error: 'Invalid plan selected.' }, { status: 400 });
-    }
-
-    const plans = await getPlansConfig();
-    const plan = plans.find((p) => p.id === planId);
-    if (!plan) {
-      return NextResponse.json({ error: 'Plan not found.' }, { status: 404 });
-    }
-
-    const amount = interval === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice;
-    const origin = req.headers.get('origin') || 'http://localhost:3000';
-
-    const checkout = await PaymentGateway.createCheckoutSession({
-      userId: session.user.id,
-      userEmail: session.user.email,
-      planId,
-      billingInterval: interval || 'monthly',
-      amount,
-      preferredProvider: provider || 'stripe',
-      successUrl: `${origin}/pricing?status=success&plan=${planId}`,
-      cancelUrl: `${origin}/pricing?status=cancelled`,
-    });
-
-    const isSandbox =
-      (provider === 'paypal' && !PaymentGateway.isPayPalConfigured()) ||
-      (provider !== 'paypal' && !PaymentGateway.isStripeConfigured());
-
-    return NextResponse.json({
-      success: true,
-      checkout,
-      plan,
-      provider: checkout.provider,
-      isSandbox,
-      gatewayStatuses: PaymentGateway.getProviderStatuses(),
-    });
-  } catch (err: unknown) {
-    const error = err as Error;
-    return NextResponse.json({ error: error.message || 'Checkout failed.' }, { status: 500 });
+    const transactionId = await createProTransaction(config, session.user.id, body.interval);
+    return NextResponse.json({ success: true, transactionId });
+  } catch (err) {
+    console.error('[billing] Could not start checkout:', err);
+    return NextResponse.json({ error: 'Checkout could not be started. You have not been charged.' }, { status: 502 });
   }
 }

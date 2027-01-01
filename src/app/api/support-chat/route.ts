@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getPlan } from '@/lib/plans';
+import { REFUND_DAYS } from '@/lib/legal';
 
 // In-memory rate limiting map: ip -> timestamp[]
 const supportRateLimitMap = new Map<string, number[]>();
+
+const PRO = getPlan('pro');
+const FREE = getPlan('free');
 
 const SYSTEM_SUPPORT_PROMPT = `You are the official Website Assistant for pdfkitfree (formerly pdfkitfree).
 Your job is to assist users who want to know anything about our website, our PDF tools, video compressor, NDA generator, digital signatures, AI assistant, pricing plans, and security policies.
@@ -17,10 +22,10 @@ About pdfkitfree:
    - Video Compressor (/video-compressor): Browser-based client-side video compression for MP4, WebM, MOV.
    - NDA & eSign (/nda-esign and /nda-generator): Mutual NDA generator, digital signatures compliant with ESIGN/UETA statutes, with cryptographic audit trails.
 3. Pricing & Subscriptions (/pricing):
-   - Free ($0): All core browser tools, 25MB file limit, 50MB video compression. No signup required.
-   - Pro ($4.99/mo or $39.99/yr): 200MB file limit, 500MB video compression, 50 AI credits/month, NDA personal dashboard, OCR text extraction.
-   - Business ($12/user/mo or $99/user/yr): 1,000MB (1GB) file limit, 2,000MB video compression, 200 AI credits/user/mo, team workspaces, 10 seats, multi-recipient signing.
-   - Payment Methods: Stripe (Debit & Credit cards) and PayPal Checkout. All payments processed via secure hosted checkouts.
+   - Free ($0): ${FREE.features.join('; ')}.
+   - Pro ($${PRO.monthlyPrice}/month or $${PRO.yearlyPrice}/year): ${PRO.features.join('; ')}.
+   - There is no other plan. Do not promise team features, AI credits or anything else that is not listed here.
+   - Payments are handled by Paddle.com, the Merchant of Record. Full refund within ${REFUND_DAYS} days (/refund-policy). The /pricing page shows whether Pro is on sale yet.
 4. Privacy & Compliance (/privacy, /terms):
    - Zero-upload file retention model.
    - GDPR and CCPA compliant.
@@ -98,11 +103,9 @@ export async function POST(req: NextRequest) {
     let reply = '';
 
     if (query.includes('price') || query.includes('pricing') || query.includes('cost') || query.includes('plan') || query.includes('subscription')) {
-      reply = `**pdfkitfree** offers 3 transparent tiers:\n\n` +
-        `• **Free ($0)**: Core PDF tools forever with zero registration! 25MB file limit, client-side processing.\n` +
-        `• **Pro ($4.99/mo or $39.99/yr)**: 200MB file limit, 500MB video compression, 50 AI document credits/mo, and NDA dashboard.\n` +
-        `• **Business ($12/user/mo or $99/user/yr)**: 1GB limit, 200 AI credits/user/mo, team workspaces, multi-recipient signing.\n\n` +
-        `You can upgrade anytime on our [/pricing](/pricing) page via Stripe (credit/debit cards) or PayPal.`;
+      reply = `Every tool is free. **Pro** raises some limits:\n\n` +
+        PRO.features.slice(1).map((f) => `• ${f}\n`).join('') +
+        `\nPro costs $${PRO.monthlyPrice} a month or $${PRO.yearlyPrice} a year, with a full refund within ${REFUND_DAYS} days. Paddle handles the payment. See [/pricing](/pricing) for whether it is on sale yet.`;
     } else if (query.includes('tool') || query.includes('merge') || query.includes('split') || query.includes('compress') || query.includes('convert')) {
       reply = `We provide over 38 browser-based PDF utilities on our [/tools](/tools) catalog, including:\n\n` +
         `• **Merge PDF**: Combine multiple PDFs in seconds with drag-and-drop.\n` +
@@ -130,7 +133,7 @@ export async function POST(req: NextRequest) {
         `I can help you with:\n` +
         `• Finding the right PDF or video tool\n` +
         `• Explaining our zero-upload privacy guarantee\n` +
-        `• Information on Pro & Business plans and pricing\n` +
+        `• What Pro adds and what it costs\n` +
         `• How to use our AI Document Assistant and NDA eSignatures\n\n` +
         `What would you like to know today?`;
     } else {

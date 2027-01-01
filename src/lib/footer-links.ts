@@ -54,6 +54,7 @@ export function getFooterColumns(aiEnabled: boolean): FooterColumn[] {
       links: [
         { label: 'Privacy Policy', href: '/privacy' },
         { label: 'Terms of Service', href: '/terms' },
+        { label: 'Refund Policy', href: '/refund-policy' },
         { label: 'Security overview', href: '/about#security' },
         { label: 'Third-party notices', href: '/THIRD_PARTY_NOTICES.txt' },
       ],

@@ -6,5 +6,5 @@ export const size = OG_SIZE;
 export const contentType = 'image/png';
 
 export default function Image() {
-  return ogCard('Plans and Pricing', 'Start free. Compare the Free, Pro and Business plans.', ['PDF', 'Video', 'Images', 'eSign']);
+  return ogCard('Plans and Pricing', 'Every tool is free. Pro is for bigger batches and longer videos.', ['PDF', 'Video', 'Images', 'eSign']);
 }

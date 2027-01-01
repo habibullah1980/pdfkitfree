@@ -114,7 +114,7 @@ export default function AboutPage() {
                 <span>Optional Pro Subscriptions</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Power users who need advanced server-assisted features—such as higher-quota AI contract analysis and multi-party signing workflows—can choose an optional paid upgrade.
+                PDFKitFree Pro is an optional paid plan for bigger batches of photos and audio and for longer videos. Every tool stays free to use.
               </p>
             </div>
           </div>
