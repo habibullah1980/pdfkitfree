@@ -12,8 +12,10 @@ import {
   searchTools,
   type NavCategoryId,
 } from '../src/lib/platform-tools';
-import { NAV_CATEGORIES, ESIGN_MENU, TOOL_CATEGORIES_NAV } from '../src/lib/nav-categories';
-import { SHARE_PATH, isShareActive, isToolsActive } from '../src/components/nav/nav-active';
+import { NAV_CATEGORIES, ESIGN_MENU } from '../src/lib/nav-categories';
+import { NAV_MENUS, menuForPath } from '../src/lib/nav-menus';
+import { buildSitemap } from '../src/lib/sitemap-urls';
+import { SHARE_PATH, isShareActive } from '../src/components/nav/nav-active';
 import { CATEGORY_HUBS } from '../src/lib/category-hubs';
 import { TOOLS } from '../src/lib/tools';
 import { hasToolIcon } from '../src/lib/tool-icons';
@@ -128,12 +130,26 @@ function run() {
     assert.equal(hubs.length, 1, `${t.id} appears on ${hubs.length} hubs`);
   }
 
-  // File sharing: its own All Tools category and header link, not on a hub or in the Tools menu
+  // File sharing: its own All Tools category and header link, not on a hub or in a menu
   assert.deepEqual(getToolsByGroup('share').flatMap((g) => g.tools.map((t) => t.href)), [SHARE_PATH]);
-  assert.ok(!TOOL_CATEGORIES_NAV.some((c) => c.id === 'share'));
-  assert.ok(isShareActive(SHARE_PATH) && !isToolsActive(SHARE_PATH), 'only the File sharing link is active on its page');
+  assert.ok(isShareActive(SHARE_PATH) && menuForPath(SHARE_PATH) === null, 'only the File sharing link is active on its page');
 
-  // 11. eSign menu
+  // 12. Header menus: every tool is in one menu (Sign PDF in two), and every link is a real page
+  const menuLinks = NAV_MENUS.flatMap((m) => m.columns.flatMap((c) => c.lists.flat().map((l) => l.href)));
+  const notInMenus = available.filter((t) => t.href !== SHARE_PATH && !menuLinks.includes(t.href)).map((t) => t.id);
+  assert.deepEqual(notInMenus, [], `Tools missing from the header menus: ${notInMenus.join(', ')}`);
+  assert.deepEqual(menuLinks.filter((h, i) => menuLinks.indexOf(h) !== i), ['/tools/sign-pdf'], 'a tool is listed twice in the menus');
+  const sitePaths = new Set(buildSitemap(false).map((e) => new URL(e.url).pathname));
+  const hubLinks = NAV_MENUS.flatMap((m) => m.columns.flatMap((c) => c.hubHref ?? []));
+  for (const href of [...menuLinks, ...hubLinks]) assert.ok(sitePaths.has(href.split('?')[0]), `menu links to ${href}, which is not in the sitemap`);
+  const lit: Record<string, string | null> = {
+    '/tools/pdf-to-word': 'convert', '/gif-maker': 'convert', '/video-compressor': 'compress', '/compress-pdf-to/300kb': 'compress',
+    '/tools/merge-pdf': 'tools', '/tools': 'tools', '/all-tools': 'tools', '/image-tools': 'tools', '/tools/sign-pdf': 'esign',
+    '/nda-esign': 'esign', '/': null, '/pricing': null, '/blog': null,
+  };
+  for (const [p, menu] of Object.entries(lit)) assert.equal(menuForPath(p), menu, `wrong menu lit on ${p}`);
+
+  // 11. eSign links on the PDF tools page
   assert.deepEqual(ESIGN_MENU.map((i) => i.href), ['/tools/sign-pdf', '/nda-esign?tab=generate', '/nda-templates', '/contract-templates', '/nda-generator']);
 
   console.log('navigation-registry.test.ts: all checks passed');

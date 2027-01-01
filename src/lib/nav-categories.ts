@@ -105,9 +105,6 @@ export const NAV_CATEGORIES: NavCategory[] = [
   },
 ];
 
-/** The five tool categories, in menu order. File sharing and eSign have their own place in the header. */
-export const TOOL_CATEGORIES_NAV: NavCategory[] = NAV_CATEGORIES.filter((c) => c.id !== 'esign' && c.id !== 'share');
-
 export function getNavCategory(id: NavCategoryId): NavCategory {
   const cat = NAV_CATEGORIES.find((c) => c.id === id);
   if (!cat) throw new Error(`Unknown nav category ${id}`);
@@ -120,7 +117,7 @@ export interface EsignMenuItem {
   href: string;
 }
 
-/** The eSign menu (spec 4.5). Sign PDF is the PDF tool's own entry. */
+/** eSign links on the PDF tools page (spec 4.5). Sign PDF is the PDF tool's own entry. */
 export const ESIGN_MENU: EsignMenuItem[] = [
   { label: 'Sign a PDF', description: 'Draw, type or upload your signature.', href: '/tools/sign-pdf' },
   { label: 'Create an NDA', description: 'Mutual, one-way or employee. Fill in a form.', href: '/nda-esign?tab=generate' },

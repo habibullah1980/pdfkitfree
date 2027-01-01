@@ -8,17 +8,18 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Logo } from '@/components/brand/Logo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { getTotalToolCount } from '@/lib/platform-tools';
-import { ToolsMenu } from './ToolsMenu';
-import { EsignMenu } from './EsignMenu';
+import { NAV_MENUS, menuForPath, type NavMenuId } from '@/lib/nav-menus';
+import { MegaMenu } from './MegaMenu';
 import { AccountMenu } from './AccountMenu';
 import { SearchDialog } from './SearchDialog';
 import { MobileDrawer } from './MobileDrawer';
-import { SHARE_PATH, categoryForPath, isEsignActive, isShareActive, isToolsActive } from './nav-active';
-import { activeFill, focusRing, hoverFill, navItem, textPrimary, textSecondary } from './styles';
+import { SHARE_PATH, isShareActive } from './nav-active';
+import { focusRing, navItem, navItemActive, navItemIdle } from './styles';
 
-type OpenMenu = 'tools' | 'esign' | 'account' | null;
+type OpenMenu = NavMenuId | 'account' | null;
 
-const iconButton = `inline-flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-[#ECEBF8] dark:border-white/10 ${textPrimary} ${hoverFill} ${focusRing}`;
+const iconButton = `inline-flex h-11 w-11 flex-none items-center justify-center rounded-full ${navItemIdle} ${focusRing}`;
+const themeButton = '!h-11 !w-11 !rounded-full !border-0 !bg-transparent';
 
 export function Header({ aiEnabled = false }: { aiEnabled?: boolean }) {
   const pathname = usePathname() || '/';
@@ -27,14 +28,17 @@ export function Header({ aiEnabled = false }: { aiEnabled?: boolean }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [currentHref, setCurrentHref] = useState(pathname);
-  const [shortcut, setShortcut] = useState('Ctrl K');
   const desktopRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const total = getTotalToolCount();
+  // Opened by click or key: stays open when the mouse leaves. Opened by hover: closes again.
+  const pinned = useRef(false);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut('âŒ˜ K');
-  }, []);
+  const cancelHover = () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+  };
+  useEffect(() => cancelHover, []);
 
   // A route change closes every menu.
   useEffect(() => {
@@ -60,15 +64,32 @@ export function Header({ aiEnabled = false }: { aiEnabled?: boolean }) {
     };
   }, [openMenu]);
 
-  const setMenu = (menu: Exclude<OpenMenu, null>) => (open: boolean) => setOpenMenu(open ? menu : null);
+  const showMenu = (menu: OpenMenu, pin: boolean) => {
+    cancelHover();
+    pinned.current = pin;
+    setOpenMenu(menu);
+  };
+  const onMenuHover = (menu: NavMenuId) => (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || openMenu === menu) return;
+    cancelHover();
+    hoverTimer.current = setTimeout(() => showMenu(menu, pinned.current && openMenu !== null), openMenu ? 60 : 140);
+  };
+  const onHeaderLeave = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    cancelHover();
+    if (openMenu && !pinned.current) hoverTimer.current = setTimeout(() => setOpenMenu(null), 250);
+  };
+  const onHeaderEnter = () => {
+    if (openMenu) cancelHover();
+  };
 
   const openSearch = useCallback((open: boolean) => {
     setSearchOpen(open);
     if (open) setOpenMenu(null);
   }, []);
 
-  const toolsActive = isToolsActive(pathname);
-  const esignActive = isEsignActive(pathname);
+  const activeMenu = menuForPath(pathname);
+  const megaOpen = openMenu !== null && openMenu !== 'account';
   const shareActive = isShareActive(pathname);
   const pricingActive = pathname === '/pricing';
 
@@ -80,76 +101,78 @@ export function Header({ aiEnabled = false }: { aiEnabled?: boolean }) {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-50 w-full border-b border-[#ECEBF8] bg-[#FFFFFF]/90 backdrop-blur-md dark:border-white/10 dark:bg-[#0F0E24]/90">
-        <div className="mx-auto flex h-[60px] max-w-7xl items-center px-4 sm:px-6 lg:h-[68px] lg:px-8" data-header-row>
+      {megaOpen && <div aria-hidden="true" className="fixed inset-0 z-40 hidden bg-[#0F0E24]/35 lg:block" />}
+      <header
+        onPointerEnter={onHeaderEnter}
+        onPointerLeave={onHeaderLeave}
+        className={`sticky top-0 z-50 w-full border-b border-[#ECEBF8] dark:border-white/10 ${
+          megaOpen ? 'bg-[#FFFFFF] dark:bg-[#0F0E24]' : 'bg-[#FFFFFF]/90 backdrop-blur-md dark:bg-[#0F0E24]/90'
+        }`}
+      >
+        <div className="mx-auto flex h-[60px] max-w-[1440px] items-center px-4 sm:px-6 lg:h-[68px] lg:px-5 xl:px-8" data-header-row>
           <Link href="/" className={`flex flex-none items-center rounded-lg ${focusRing}`} aria-label="PDFKitFree home">
             <Logo size={36} />
           </Link>
 
           {/* Desktop (>= 1024 px) */}
           <div ref={desktopRef} className="hidden min-w-0 flex-1 items-center lg:flex">
-            <nav aria-label="Main" className="ml-4 flex items-center gap-0.5">
-              <ToolsMenu
-                open={openMenu === 'tools'}
-                active={toolsActive}
-                pathname={pathname}
-                defaultCategory={categoryForPath(pathname) ?? 'pdf'}
-                onOpenChange={setMenu('tools')}
-              />
-              <EsignMenu
-                open={openMenu === 'esign'}
-                active={esignActive}
-                currentHref={currentHref}
-                onOpenChange={setMenu('esign')}
-              />
+            <nav aria-label="Main" className="ml-3 flex items-center xl:ml-6 xl:gap-0.5">
+              {NAV_MENUS.map((menu) => (
+                <MegaMenu
+                  key={menu.id}
+                  menu={menu}
+                  open={openMenu === menu.id}
+                  active={activeMenu === menu.id}
+                  currentHref={currentHref}
+                  toolCount={total}
+                  // The first click after a hover keeps the menu open; the next one closes it.
+                  onToggle={() => (openMenu === menu.id && pinned.current ? showMenu(null, false) : showMenu(menu.id, true))}
+                  onOpen={() => showMenu(menu.id, true)}
+                  onClose={() => showMenu(null, false)}
+                  onHover={onMenuHover(menu.id)}
+                />
+              ))}
               <Link
                 href={SHARE_PATH}
                 aria-current={shareActive ? 'page' : undefined}
-                className={`${navItem} ${focusRing} ${shareActive ? activeFill : `${textPrimary} ${hoverFill}`}`}
+                className={`${navItem} ${focusRing} ${shareActive ? navItemActive : navItemIdle}`}
               >
                 File sharing
               </Link>
               <Link
                 href="/pricing"
                 aria-current={pricingActive ? 'page' : undefined}
-                className={`${navItem} ${focusRing} ${pricingActive ? activeFill : `${textPrimary} ${hoverFill}`}`}
+                className={`${navItem} ${focusRing} ${pricingActive ? navItemActive : navItemIdle}`}
               >
                 Pricing
               </Link>
             </nav>
 
-            <div className="ml-auto flex flex-none items-center gap-2">
+            <div className="ml-auto flex flex-none items-center gap-1 xl:gap-2">
               <button
                 type="button"
                 onClick={() => openSearch(true)}
+                aria-label={`Search ${total} tools`}
                 aria-keyshortcuts="Control+K Meta+K"
-                className={`hidden h-10 min-w-[220px] items-center gap-2 rounded-xl border border-[#ECEBF8] bg-[#F5F4FF]/60 px-3 text-[14px] font-medium dark:border-white/10 dark:bg-white/[.05] xl:inline-flex ${textSecondary} ${focusRing}`}
+                className={`${iconButton} bg-[#F3F2FB] dark:bg-white/[.08]`}
               >
-                <Search className="h-4 w-4 flex-none" aria-hidden="true" />
-                <span className="flex-1 whitespace-nowrap text-left">Search {total} tools</span>
-                <kbd className="rounded-md border border-[#ECEBF8] bg-[#FFFFFF] px-1.5 py-0.5 font-sans text-[13px] font-semibold dark:border-white/10 dark:bg-white/[.06]">
-                  {shortcut}
-                </kbd>
-              </button>
-              <button type="button" onClick={() => openSearch(true)} aria-label="Search tools" className={`${iconButton} xl:hidden`}>
                 <Search className="h-5 w-5" aria-hidden="true" />
               </button>
-
-              <ThemeToggle className="!h-10 !w-10 !rounded-xl !border !border-[#ECEBF8] dark:!border-white/10" />
+              <ThemeToggle className={themeButton} />
 
               {isAuthenticated && user ? (
-                <AccountMenu user={user} open={openMenu === 'account'} onOpenChange={setMenu('account')} onLogout={() => void logout()} />
+                <AccountMenu user={user} open={openMenu === 'account'} onOpenChange={(open) => showMenu(open ? 'account' : null, open)} onLogout={() => void logout()} />
               ) : (
                 <>
                   <Link
                     href="/login"
-                    className={`inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl px-3 text-[14px] font-bold ${textPrimary} ${hoverFill} ${focusRing}`}
+                    className={`${navItem} ${navItemIdle} ${focusRing}`}
                   >
                     Log in
                   </Link>
                   <Link
                     href="/signup"
-                    className={`inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl bg-[#4B3FE4] px-4 py-2.5 text-[14px] font-bold text-[#FFFFFF] transition-colors hover:bg-[#3326C4] ${focusRing}`}
+                    className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-[8px] border-[1.5px] border-[#4B3FE4] px-3 text-[15px] font-semibold text-[#4B3FE4] transition-colors hover:bg-[#4B3FE4] hover:text-[#FFFFFF] dark:border-[#A9A2FF] dark:text-[#A9A2FF] dark:hover:bg-[#A9A2FF] dark:hover:text-[#0F0E24] xl:px-4 xl:text-[16px] ${focusRing}`}
                   >
                     Sign up free
                   </Link>
@@ -159,11 +182,11 @@ export function Header({ aiEnabled = false }: { aiEnabled?: boolean }) {
           </div>
 
           {/* Phone and tablet (< 1024 px) */}
-          <div className="ml-auto flex items-center gap-1.5 lg:hidden">
+          <div className="ml-auto flex items-center lg:hidden">
             <button type="button" onClick={() => openSearch(true)} aria-label="Search tools" className={iconButton}>
               <Search className="h-5 w-5" aria-hidden="true" />
             </button>
-            <ThemeToggle className="!h-10 !w-10 !rounded-xl !border !border-[#ECEBF8] dark:!border-white/10" />
+            <ThemeToggle className={themeButton} />
             <button
               ref={menuButtonRef}
               type="button"

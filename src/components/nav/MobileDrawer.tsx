@@ -2,12 +2,12 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ChevronLeft, ChevronRight, LogOut, Search } from 'lucide-react';
-import { ESIGN_MENU, TOOL_CATEGORIES_NAV } from '@/lib/nav-categories';
-import { getCategoryCount, getPopularTools, getToolsByGroup, type NavCategoryId } from '@/lib/platform-tools';
+import { ArrowRight, ChevronDown, LogOut, Search } from 'lucide-react';
+import { NAV_MENUS, type NavMenuId } from '@/lib/nav-menus';
+import { getTotalToolCount } from '@/lib/platform-tools';
 import { getAccountLinks, type AccountUser } from './AccountMenu';
 import { SHARE_PATH } from './nav-active';
-import { brandLink, focusRing, hoverFill, textPrimary, textSecondary } from './styles';
+import { brandLink, focusRing, navItemIdle, textPrimary, textSecondary } from './styles';
 
 interface MobileDrawerProps {
   open: boolean;
@@ -20,11 +20,13 @@ interface MobileDrawerProps {
   returnFocusRef: React.RefObject<HTMLButtonElement>;
 }
 
-const rowClass = `flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-semibold transition-colors ${hoverFill} ${focusRing}`;
-const labelClass = `px-3 pb-1 pt-4 text-[13px] font-semibold ${textSecondary}`;
+const line = 'border-[#E6E5F2] dark:border-white/10';
+const rowClass = `flex min-h-[56px] w-full items-center justify-between gap-3 border-b text-left text-[17px] font-semibold ${line} ${focusRing}`;
+const headClass = `flex items-center gap-2 pb-1 pt-4 text-[15px] font-bold ${focusRing}`;
 
 export function MobileDrawer({ open, onClose, onOpenSearch, pathname, user, onLogout, returnFocusRef }: MobileDrawerProps) {
-  const [level2, setLevel2] = useState<NavCategoryId | null>(null);
+  const [section, setSection] = useState<NavMenuId | null>(null);
+  const scrollRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
 
@@ -32,7 +34,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch, pathname, user, onLo
   useEffect(() => {
     if (open) {
       wasOpen.current = true;
-      setLevel2(null);
+      setSection(null);
       const previous = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>('button, a[href]')?.focus());
@@ -46,19 +48,21 @@ export function MobileDrawer({ open, onClose, onOpenSearch, pathname, user, onLo
     }
   }, [open, returnFocusRef]);
 
-  // Move focus to the first control of the level that just opened.
+  // Bring the heading of the section that just opened to the top.
   useEffect(() => {
-    if (!open) return;
-    requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>('[data-level-start]')?.focus());
-  }, [level2, open]);
+    if (!section) return;
+    const row = document.getElementById(`drawer-row-${section}`);
+    if (row && scrollRef.current) scrollRef.current.scrollTop = row.offsetTop - 8;
+  }, [section]);
+
+  const total = getTotalToolCount();
 
   if (!open) return null;
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') {
       e.stopPropagation();
-      if (level2) setLevel2(null);
-      else onClose();
+      onClose();
       return;
     }
     if (e.key !== 'Tab' || !panelRef.current) return;
@@ -79,21 +83,13 @@ export function MobileDrawer({ open, onClose, onOpenSearch, pathname, user, onLo
 
   const linkProps = (href: string) => ({
     href,
+    prefetch: false as const,
     onClick: onClose,
     'aria-current': pathname === href.split('?')[0] && !href.includes('?') ? ('page' as const) : undefined,
   });
 
-  const category = level2 ? TOOL_CATEGORIES_NAV.find((c) => c.id === level2) : null;
-
   return (
     <div className="fixed inset-x-0 bottom-0 top-[60px] z-[60] lg:hidden">
-      <button
-        type="button"
-        aria-label="Close menu"
-        tabIndex={-1}
-        onClick={onClose}
-        className="absolute inset-0 h-full w-full cursor-default bg-[#0F0E24]/55"
-      />
       <div
         ref={panelRef}
         id="mobile-drawer"
@@ -101,184 +97,125 @@ export function MobileDrawer({ open, onClose, onOpenSearch, pathname, user, onLo
         aria-modal="true"
         aria-label="Menu"
         onKeyDown={onKeyDown}
-        className="absolute inset-y-0 right-0 flex w-full flex-col bg-[#FFFFFF] dark:bg-[#17163A] md:w-[min(420px,100%)] md:border-l md:border-[#ECEBF8] md:dark:border-white/10"
+        className="absolute inset-0 flex flex-col bg-[#FFFFFF] dark:bg-[#0F0E24]"
       >
-        <nav aria-label="Mobile" className="relative flex-1 overflow-y-auto overflow-x-hidden">
-          {!category ? (
-            <div className="px-3 pb-6 pt-3">
-              <button
-                type="button"
-                data-level-start
-                onClick={() => {
-                  onClose();
-                  onOpenSearch();
-                }}
-                className={`flex h-12 w-full items-center gap-3 rounded-xl border border-[#ECEBF8] bg-[#F5F4FF]/60 px-3 text-[15px] font-medium dark:border-white/10 dark:bg-white/[.05] ${textSecondary} ${focusRing}`}
+        <nav ref={scrollRef} aria-label="Mobile" className="pk-nav-panel relative flex-1 overflow-y-auto overflow-x-hidden px-5 pb-8 pt-3 sm:px-6">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenSearch();
+            }}
+            className={`flex h-12 w-full items-center justify-between rounded-full bg-[#F3F2FB] px-4 text-[16px] dark:bg-white/[.08] ${textSecondary} ${focusRing}`}
+          >
+            Search {total} tools
+            <Search className="h-5 w-5" aria-hidden="true" />
+          </button>
+
+          {!user && (
+            <div className="my-3 grid grid-cols-2 gap-2.5">
+              <Link
+                {...linkProps('/login')}
+                className={`flex min-h-[44px] items-center justify-center rounded-[8px] border-[1.5px] border-[#4B3FE4] text-[16px] font-semibold text-[#4B3FE4] dark:border-[#A9A2FF] dark:text-[#A9A2FF] ${focusRing}`}
               >
-                <Search className="h-5 w-5" aria-hidden="true" />
-                Search tools
-              </button>
-
-              <p className={labelClass}>Tools</p>
-              <ul>
-                {TOOL_CATEGORIES_NAV.map((cat) => {
-                  const Icon = cat.icon;
-                  return (
-                    <li key={cat.id}>
-                      <button type="button" onClick={() => setLevel2(cat.id)} className={`${rowClass} ${textPrimary}`}>
-                        <span className={`flex h-[26px] w-[26px] flex-none items-center justify-center rounded-lg ${cat.chipClass}`} aria-hidden="true">
-                          <Icon className="h-[15px] w-[15px]" strokeWidth={2.2} />
-                        </span>
-                        <span className="flex-1">{cat.label}</span>
-                        <span className={`text-[13px] font-medium ${textSecondary}`}>{getCategoryCount(cat.id)}</span>
-                        <ChevronRight className={`h-5 w-5 ${textSecondary}`} aria-hidden="true" />
-                      </button>
-                    </li>
-                  );
-                })}
-                <li>
-                  <Link {...linkProps('/all-tools')} className={`${rowClass} ${brandLink}`}>
-                    <span className="flex-1">All tools</span>
-                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                  </Link>
-                </li>
-              </ul>
-
-              <p className={labelClass}>eSign</p>
-              <ul>
-                {ESIGN_MENU.map((item) => (
-                  <li key={item.href}>
-                    <Link {...linkProps(item.href)} className={`${rowClass} ${textPrimary}`}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="my-3 h-px bg-[#ECEBF8] dark:bg-white/10" aria-hidden="true" />
-              <ul>
-                <li>
-                  <Link {...linkProps(SHARE_PATH)} className={`${rowClass} ${textPrimary}`}>
-                    File sharing
-                  </Link>
-                </li>
-                <li>
-                  <Link {...linkProps('/pricing')} className={`${rowClass} ${textPrimary}`}>
-                    Pricing
-                  </Link>
-                </li>
-                <li>
-                  <Link {...linkProps('/blog')} className={`${rowClass} ${textPrimary}`}>
-                    Blog
-                  </Link>
-                </li>
-              </ul>
-
-              {user && (
-                <>
-                  <p className={labelClass}>Account</p>
-                  <ul>
-                    {getAccountLinks(user).map(({ label, href }) => (
-                      <li key={href}>
-                        <Link {...linkProps(href)} className={`${rowClass} ${textPrimary}`}>
-                          {label}
-                        </Link>
-                      </li>
-                    ))}
-                    <li>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onClose();
-                          onLogout();
-                        }}
-                        className={`${rowClass} text-[#B93439] dark:text-[#FF9EA2]`}
-                      >
-                        <LogOut className="h-4 w-4" aria-hidden="true" />
-                        Log out
-                      </button>
-                    </li>
-                  </ul>
-                </>
-              )}
-            </div>
-          ) : (
-            <div className="pk-drawer-level px-3 pb-6 pt-2">
-              <button
-                type="button"
-                data-level-start
-                onClick={() => setLevel2(null)}
-                className={`flex min-h-[44px] items-center gap-1 rounded-xl px-2 text-[15px] font-semibold ${brandLink} ${focusRing}`}
+                Log in
+              </Link>
+              <Link
+                {...linkProps('/signup')}
+                className={`flex min-h-[44px] items-center justify-center rounded-[8px] bg-[#4B3FE4] text-[16px] font-semibold text-[#FFFFFF] hover:bg-[#3326C4] dark:bg-[#A9A2FF] dark:text-[#0F0E24] dark:hover:bg-[#CFCBFF] ${focusRing}`}
               >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                Back
-              </button>
-              <p className={`px-3 pt-2 text-[18px] font-bold ${textPrimary}`}>{category.label}</p>
-              <p className={`px-3 pt-1 text-[14px] ${textSecondary}`}>{category.blurb}</p>
-
-              {category.id === 'pdf' ? (
-                <>
-                  <p className={labelClass}>Popular</p>
-                  <ul>
-                    {getPopularTools('pdf', 8).map((tool) => (
-                      <li key={tool.id}>
-                        <Link {...linkProps(tool.href)} className={`${rowClass} ${textPrimary}`}>
-                          {tool.navLabel}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link {...linkProps('/tools')} className={`${rowClass} mt-1 ${brandLink}`}>
-                    <span className="flex-1">All {getCategoryCount('pdf')} PDF tools</span>
-                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                  </Link>
-                </>
-              ) : (
-                <>
-                  {getToolsByGroup(category.id).map(({ group, tools }) => (
-                    <div key={group}>
-                      {getToolsByGroup(category.id).length > 1 && <p className={labelClass}>{group}</p>}
-                      <ul className={getToolsByGroup(category.id).length > 1 ? '' : 'pt-3'}>
-                        {tools.map((tool) => (
-                          <li key={tool.id}>
-                            <Link {...linkProps(tool.href)} className={`${rowClass} ${textPrimary}`}>
-                              {tool.navLabel}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                  {category.hubHref && (
-                    <Link {...linkProps(category.hubHref)} className={`${rowClass} mt-1 ${brandLink}`}>
-                      <span className="flex-1">Open {category.label.toLowerCase()} page</span>
-                      <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                    </Link>
-                  )}
-                </>
-              )}
+                Sign up free
+              </Link>
             </div>
           )}
-        </nav>
 
-        {!user && (
-          <div className="grid grid-cols-2 gap-2 border-t border-[#ECEBF8] p-3 dark:border-white/10">
-            <Link
-              href="/login"
-              onClick={onClose}
-              className={`flex min-h-[48px] items-center justify-center rounded-xl border-[1.5px] border-[#D9D7F2] text-[15px] font-bold dark:border-white/20 ${textPrimary} ${focusRing}`}
-            >
-              Log in
+          {NAV_MENUS.map((menu) => {
+            const expanded = section === menu.id;
+            return (
+              <div key={menu.id}>
+                <button
+                  type="button"
+                  id={`drawer-row-${menu.id}`}
+                  aria-expanded={expanded}
+                  aria-controls={`drawer-section-${menu.id}`}
+                  onClick={() => setSection(expanded ? null : menu.id)}
+                  className={`${rowClass} ${expanded ? brandLink : textPrimary}`}
+                >
+                  {menu.label}
+                  <ChevronDown className={`h-5 w-5 transition-transform duration-[120ms] ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                <div id={`drawer-section-${menu.id}`} hidden={!expanded} className={`border-b pb-4 ${line}`}>
+                  {menu.columns.map(({ title, icon: Icon, hubHref, lists }) => {
+                    const heading = (
+                      <>
+                        <Icon className="h-5 w-5 flex-none" strokeWidth={1.9} aria-hidden="true" />
+                        {title}
+                      </>
+                    );
+                    return (
+                      <div key={title}>
+                        {hubHref ? (
+                          <Link {...linkProps(hubHref)} className={`${headClass} min-h-[44px] ${navItemIdle}`}>
+                            {heading}
+                          </Link>
+                        ) : (
+                          <p className={`${headClass} min-h-[44px] ${textPrimary}`}>{heading}</p>
+                        )}
+                        <ul className="columns-2 gap-3 md:columns-3">
+                          {lists.flat().map((l) => (
+                            <li key={l.href} className="break-inside-avoid">
+                              <Link
+                                {...linkProps(l.href)}
+                                className={`flex min-h-[44px] items-center text-[15px] leading-tight aria-[current=page]:text-[#4B3FE4] dark:aria-[current=page]:text-[#A9A2FF] ${navItemIdle} ${focusRing}`}
+                              >
+                                {l.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+
+          {[
+            { label: 'File sharing', href: SHARE_PATH },
+            { label: 'Pricing', href: '/pricing' },
+            { label: 'Blog', href: '/blog' },
+          ].map((l) => (
+            <Link key={l.href} {...linkProps(l.href)} className={`${rowClass} ${navItemIdle}`}>
+              {l.label}
             </Link>
-            <Link
-              href="/signup"
-              onClick={onClose}
-              className={`flex min-h-[48px] items-center justify-center rounded-xl bg-[#4B3FE4] text-[15px] font-bold text-[#FFFFFF] hover:bg-[#3326C4] ${focusRing}`}
-            >
-              Sign up free
-            </Link>
-          </div>
-        )}
+          ))}
+          <Link {...linkProps('/all-tools')} className={`flex min-h-[56px] items-center gap-1.5 text-[16px] font-semibold ${brandLink} ${focusRing}`}>
+            All {total} tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+
+          {user && (
+            <>
+              <p className={`pt-3 text-[14px] font-semibold ${textSecondary}`}>Account</p>
+              {getAccountLinks(user).map(({ label, href }) => (
+                <Link key={href} {...linkProps(href)} className={`${rowClass} ${navItemIdle}`}>
+                  {label}
+                </Link>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onLogout();
+                }}
+                className={`flex min-h-[56px] w-full items-center gap-3 text-left text-[17px] font-semibold text-[#B93439] dark:text-[#FF9EA2] ${focusRing}`}
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                Log out
+              </button>
+            </>
+          )}
+        </nav>
       </div>
     </div>
   );
