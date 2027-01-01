@@ -39,6 +39,7 @@ export const HUB_CONTENT: Record<Exclude<NavCategoryId, 'share' | 'esign'>, HubC
       { need: 'You need only part of the clip', text: 'Trim it by start and end time. Each export can be up to two minutes long.', href: '/tools/video-trimmer', label: 'Video trimmer' },
       { need: 'You only want the sound', text: 'Save the audio as an MP3. Videos up to 500 MB work.', href: '/video-to-mp3', label: 'Video to MP3' },
       { need: 'You want a short loop', text: 'Turn up to 20 seconds into a GIF. GIFs have no sound and can be large, so keep the clip short.', href: '/video-to-gif', label: 'Video to GIF' },
+      { need: 'A sound file does not open', text: 'Convert it to MP3, which plays on every device, or to WAV for editing. Up to 20 files at once.', href: '/audio-converter', label: 'Audio converter' },
       { need: 'The video is sideways or noisy', text: 'Rotate it or remove the sound track. Both tools take clips up to two minutes long.', href: '/tools/video-rotator', label: 'Video rotator' },
       { need: 'You need a still picture', text: 'Save single frames as PNG or JPG, or take several evenly spaced frames in one ZIP.', href: '/tools/video-frame-extractor', label: 'Extract video frames' },
     ],
@@ -61,6 +62,8 @@ export const HUB_CONTENT: Record<Exclude<NavCategoryId, 'share' | 'esign'>, HubC
       { need: 'The photo shows too much or is sideways', text: 'Crop it to a square, circle or fixed shape. To turn, mirror or straighten it, use Rotate & flip image.', href: '/crop-image', label: 'Crop image' },
       { need: 'Your web page loads slowly', text: 'Convert photos to WebP, which is often smaller than JPG at a similar quality.', href: '/tools/jpg-to-webp', label: 'JPG to WebP' },
       { need: 'You want photos in one document', text: 'Put several images into a single PDF and choose the page size.', href: '/tools/image-to-pdf', label: 'Image to PDF' },
+      { need: 'You want pictures that move', text: 'Put 2 to 60 pictures in order and save them as one animated GIF.', href: '/gif-maker', label: 'GIF maker' },
+      { need: 'A GIF is too big to post', text: 'Use fewer colours, a smaller size or fewer frames, and see the new file size before you save.', href: '/compress-gif', label: 'Compress GIF' },
       { need: 'You want people to scan a link', text: 'Make a QR code for a link, Wi-Fi network, text or phone number. It does not expire.', href: '/qr-code-generator', label: 'QR code generator' },
     ],
     faqs: [

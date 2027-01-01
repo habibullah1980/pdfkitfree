@@ -74,6 +74,8 @@ import {
   ListOrdered,
   UserRound,
   ScrollText,
+  AudioLines,
+  Clapperboard,
   // Fallback
   File,
   LucideIcon,
@@ -387,7 +389,12 @@ export const TOOL_ICON_MAP: Record<string, ToolIconConfig> = {
   'video-to-mp3': { icon: Music, colorClass: 'text-orange-600', bgClass: 'bg-orange-50 border-orange-100', label: 'Video to MP3 icon' },
   'video-to-gif': { icon: Film, colorClass: 'text-orange-600', bgClass: 'bg-orange-50 border-orange-100', label: 'Video to GIF icon' },
 
+  'gif-to-mp4': { icon: Clapperboard, colorClass: 'text-orange-600', bgClass: 'bg-orange-50 border-orange-100', label: 'GIF to MP4 icon' },
+  'audio-converter': { icon: AudioLines, colorClass: 'text-orange-600', bgClass: 'bg-orange-50 border-orange-100', label: 'Audio converter icon' },
+
   // --- IMAGE & QR ---
+  'gif-maker': { icon: Film, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'GIF maker icon' },
+  'compress-gif': { icon: Minimize2, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Compress GIF icon' },
   'heic-to-jpg': { icon: ImagePlus, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'HEIC to JPG icon' },
   'heic-to-png': { icon: Images, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'HEIC to PNG icon' },
   'resize-image': { icon: Maximize2, colorClass: 'text-teal-700', bgClass: 'bg-teal-50 border-teal-100', label: 'Resize image icon' },

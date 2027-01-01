@@ -48,7 +48,7 @@ const HUB_CONFIGS: HubConfig[] = [
   {
     id: 'video',
     description:
-      'Compress MP4, MOV and WebM videos, pull MP3 audio out of a clip, and turn short videos into looping GIFs, right in your browser.',
+      'Compress MP4, MOV and WebM videos, pull MP3 audio out of a clip, convert sound files to MP3, WAV or OGG, and turn videos into GIFs or GIFs into videos.',
     metaTitle: () => 'Free Video Tools – Compress, MP3 & GIF | PDFKitFree',
     metaDescription:
       'Free video tools in your browser: compress MP4 and MOV files for email or WhatsApp, convert video to MP3, trim clips and make GIFs. No watermark and no sign-up.',

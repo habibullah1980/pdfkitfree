@@ -53,7 +53,7 @@ export default function VideoToGifPage() {
         },
         {
           q: 'Why is my GIF large?',
-          a: 'GIF is an old format that stores every frame as a picture. Use fewer seconds, a smaller width or fewer frames per second for a smaller file.',
+          a: 'GIF is an old format that stores every frame as a picture. Use fewer seconds, a smaller width or fewer frames per second for a smaller file. You can also make a finished GIF smaller with Compress GIF.',
         },
         {
           q: 'Is my video uploaded?',
