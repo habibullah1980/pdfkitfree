@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDFKitFree tools</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="logo" href="{{SITE_URL}}/">{{LOGO}}<span>PDFKit<b>free</b></span></a>
+        <button id="theme" type="button">{{MOON}}{{SUN}}</button>
+      </div>
+      <form id="search" role="search">
+        {{SEARCH}}
+        <input id="q" type="search" placeholder="Search {{COUNT}} tools" aria-label="Search {{COUNT}} tools" autocomplete="off" spellcheck="false" />
+      </form>
+    </header>
+    <main>
+      <div id="browse">
+        <h2>Popular</h2>
+        <ul class="popular">{{POPULAR}}</ul>
+        <h2>All {{COUNT}} tools</h2>
+        {{GROUPS}}
+      </div>
+      <div id="results" hidden>
+        <p id="status" role="status"></p>
+        <ul id="result-list"></ul>
+      </div>
+    </main>
+    <footer>
+      <a href="{{SITE_URL}}/all-tools">Open all tools on the site</a>
+      <span>This extension collects no data</span>
+    </footer>
+    <script src="tools.js"></script>
+    <script src="search.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

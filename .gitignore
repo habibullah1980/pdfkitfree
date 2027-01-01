@@ -51,3 +51,6 @@ next-env.d.ts
 
 # local dev data store
 /.data/
+
+# browser extension builds
+/extension/dist/
