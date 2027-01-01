@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PDFKitFree tools</title>
     <script src="theme.js"></script>
+    <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
@@ -20,7 +21,9 @@
     </header>
     <main>
       <div id="browse">
-        <h2>Popular</h2>
+        <h2>Works right here</h2>
+        <ul id="built-in" class="built-in">{{BUILT_IN}}</ul>
+        <h2>Popular on the site</h2>
         <ul class="popular">{{POPULAR}}</ul>
         <h2>All {{COUNT}} tools</h2>
         {{GROUPS}}
@@ -34,6 +37,7 @@
       <a href="{{SITE_URL}}/all-tools">Open all tools on the site</a>
       <span>This extension collects no data</span>
     </footer>
+    <script src="theme-button.js"></script>
     <script src="tools.js"></script>
     <script src="search.js"></script>
     <script src="popup.js"></script>

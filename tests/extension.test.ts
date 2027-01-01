@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { TARGETS, buildFiles, buildManifest, buildMenuItems, buildSearchTools } from '../extension/build';
+import { BUILT_IN_TOOLS } from '../extension/config';
 import { getAvailableTools, searchTools } from '../src/lib/platform-tools';
 
 /* Only the right-click permission, and no access to any site */
@@ -17,10 +18,11 @@ for (const target of TARGETS) {
   /* Every file the package refers to is in it */
   const files = buildFiles(target);
   const html = String(files.get('popup.html'));
+  const appHtml = String(files.get('app.html'));
   const wanted = [
     ...Object.values(manifest.icons as Record<string, string>),
-    ...Array.from(html.matchAll(/(?:<script src|stylesheet" href)="([^"]+)"/g), (m) => m[1]),
-    ...Array.from(String(files.get('popup.css')).matchAll(/url\('([^']+)'\)/g), (m) => m[1]),
+    ...Array.from((html + appHtml).matchAll(/(?:<script src|stylesheet" href)="([^"]+)"/g), (m) => m[1]),
+    ...Array.from(String(files.get('base.css')).matchAll(/url\('([^']+)'\)/g), (m) => m[1]),
   ];
   for (const name of wanted) assert.ok(files.has(name), `${target} package misses ${name}`);
 
@@ -28,8 +30,14 @@ for (const target of TARGETS) {
   const ids = Array.from(html.split('<h2>All ')[1].matchAll(/data-id="([^"]+)"/g), (m) => m[1]);
   assert.deepEqual([...ids].sort(), getAvailableTools().map((t) => t.id).sort());
 
+  /* Every built-in tool link opens a tool the page knows */
+  for (const { toolId, path: page } of BUILT_IN_TOOLS) {
+    assert.ok(html.includes(`data-id="${toolId}"`) && html.includes(`href="${page}"`), `the popup misses ${toolId}`);
+    assert.ok(new RegExp(`^ +${page.split('#')[1]}: \\{$`, 'm').test(String(files.get('app.js'))), `app.html has no tool for ${page}`);
+  }
+
   /* No links carry tracking parameters, and nothing is fetched */
-  const code = ['popup.html', 'popup.js', 'background.js', 'tools.js'].map((n) => String(files.get(n))).join('\n');
+  const code = ['popup.html', 'popup.js', 'background.js', 'tools.js', 'app.html', 'app.js'].map((n) => String(files.get(n))).join('\n');
   assert.ok(!/utm_|fetch\(|XMLHttpRequest|sendBeacon/.test(code), `${target} package must not track or call the network`);
 }
 
@@ -39,8 +47,8 @@ assert.equal(new Set(items.map((i) => i.id)).size, items.length);
 items.forEach((item, index) => {
   if (!item.parentId) return;
   assert.ok(items.slice(0, index).some((i) => i.id === item.parentId), `${item.id} comes before its parent`);
-  const route = new URL(item.url!);
-  assert.equal(route.origin, 'https://www.pdfkitfree.online');
+  if (item.url!.startsWith('app.html#')) return;
+  assert.equal(new URL(item.url!).origin, 'https://www.pdfkitfree.online');
 });
 
 /* The popup's search ranks exactly like the site's */
