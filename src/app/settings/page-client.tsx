@@ -911,7 +911,13 @@ export default function AccountSettingsPage() {
                         {new Date(inv.createdAt).toLocaleDateString()}
                       </td>
                       <td className="py-3.5 px-4 text-right">
-                        <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase bg-teal-50 text-teal-700 border border-teal-200">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase border ${
+                            inv.status === 'paid'
+                              ? 'bg-teal-50 text-teal-700 border-teal-200'
+                              : 'bg-amber-50 text-amber-800 border-amber-200'
+                          }`}
+                        >
                           {inv.status}
                         </span>
                       </td>

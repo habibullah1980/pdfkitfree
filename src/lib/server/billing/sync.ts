@@ -33,6 +33,8 @@ interface Adjustment {
   type?: string | null;
   status: string;
   transaction_id: string;
+  currency_code?: string;
+  totals?: Totals;
 }
 
 export interface PaddleEvent {
@@ -107,10 +109,12 @@ export async function handlePaddleEvent(config: PaddleConfig, event: PaddleEvent
 
   if (event.event_type === 'adjustment.created' || event.event_type === 'adjustment.updated') {
     const adj = event.data as Adjustment;
-    // Partial refunds stay visible in Paddle; the payment itself is still a payment.
-    if (adj.status !== 'approved' || adj.type === 'partial') return 'ignored';
-    if (adj.action === 'refund') return setPaddlePaymentStatus(adj.transaction_id, 'refunded');
-    if (adj.action === 'chargeback') return setPaddlePaymentStatus(adj.transaction_id, 'chargeback');
+    if (adj.status !== 'approved') return 'ignored';
+    // Refunding every line item from the Paddle dashboard is still sent as `partial`, so the amount decides.
+    const currency = adj.totals?.currency_code ?? adj.currency_code ?? 'USD';
+    const returned = adj.type === 'full' ? undefined : { amount: fromMinorUnits(adj.totals?.total, currency), currency };
+    if (adj.action === 'refund') return setPaddlePaymentStatus(adj.transaction_id, 'refunded', returned);
+    if (adj.action === 'chargeback') return setPaddlePaymentStatus(adj.transaction_id, 'chargeback', returned);
     if (adj.action === 'chargeback_reverse') return setPaddlePaymentStatus(adj.transaction_id, 'paid');
   }
 
