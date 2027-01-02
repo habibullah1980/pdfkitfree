@@ -18,7 +18,9 @@ export async function POST(req: NextRequest) {
   try {
     const event = JSON.parse(rawBody) as PaddleEvent;
     const result = await handlePaddleEvent(config, event);
-    if (result.startsWith('unknown')) console.error(`[billing] ${event.event_type}: ${result}`);
+    // One line per event, so a payment question can be traced in the logs.
+    const log = result.startsWith('unknown') ? console.error : console.info;
+    log(`[billing] ${event.event_type}: ${result}`);
     return NextResponse.json({ received: true, result });
   } catch (err) {
     // A 500 makes Paddle send the event again later.

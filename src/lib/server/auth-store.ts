@@ -1062,14 +1062,23 @@ async function recordPaddlePayment__impl(payment: PaddlePayment): Promise<'appli
 }
 export const recordPaddlePayment = withDbRetry(recordPaddlePayment__impl);
 
-/** Mirrors a full refund or dispute decided at Paddle. */
+/**
+ * Mirrors a full refund or dispute decided at Paddle. When `returned` is given, it must cover the whole
+ * charge: a smaller one stays visible in Paddle, and the payment here is still a payment.
+ */
 async function setPaddlePaymentStatus__impl(
   transactionId: string,
-  status: 'paid' | 'refunded' | 'chargeback'
-): Promise<'applied' | 'unknown_transaction'> {
+  status: 'paid' | 'refunded' | 'chargeback',
+  returned?: { amount: number; currency: string }
+): Promise<'applied' | 'ignored' | 'unknown_transaction'> {
   const db = await loadDb();
   const tx = db.billingTransactions?.find((t) => t.transactionRef === transactionId);
   if (!tx) return 'unknown_transaction';
+  if (returned) {
+    const charged = tx.chargedAmount ?? tx.amount;
+    const currency = tx.chargedCurrency ?? tx.currency;
+    if (returned.currency !== currency || returned.amount < charged) return 'ignored';
+  }
   if (tx.status !== status) {
     tx.status = status;
     pushActivity(db, {

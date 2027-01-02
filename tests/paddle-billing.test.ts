@@ -174,7 +174,8 @@ async function testEvents(config: PaddleConfig) {
   assert.equal(await plan(other.id), 'free');
 
   const status = async () => (await getBillingTransactions()).find((t) => t.transactionRef === 'txn_1')?.status;
-  const adj = (action: string, type = 'full', s = 'approved') => send('adjustment.updated', { action, type, status: s, transaction_id: 'txn_1' });
+  const adj = (action: string, type = 'full', s = 'approved', total = '100') =>
+    send('adjustment.updated', { action, type, status: s, transaction_id: 'txn_1', totals: { total, currency_code: 'USD' } });
   assert.equal(await adj('refund', 'full', 'pending_approval'), 'ignored');
   assert.equal(await adj('refund', 'partial'), 'ignored');
   assert.equal(await status(), 'paid');
@@ -183,6 +184,11 @@ async function testEvents(config: PaddleConfig) {
   await adj('chargeback_reverse');
   assert.equal(await status(), 'paid');
   await adj('refund');
+  assert.equal(await status(), 'refunded');
+  await adj('chargeback_reverse');
+  // The dashboard sends a refund of every line item as `partial`.
+  assert.equal(await adj('refund', 'partial', 'approved', '598'), 'ignored');
+  assert.equal(await adj('refund', 'partial', 'approved', '599'), 'applied');
   assert.equal(await status(), 'refunded');
 
   const revenue = (await getPlatformStatsAdmin()).revenueMetrics;
