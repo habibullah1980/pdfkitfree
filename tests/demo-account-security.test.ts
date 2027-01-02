@@ -5,7 +5,7 @@ import {
   findUserByEmail,
   verifyPassword,
   updateUserRoleAdmin,
-  changeUserSubscription,
+  applyPaddleSubscription,
   grantPromotionalAccessAdmin,
   getPlatformStatsAdmin,
   getPlatformSettingsAdmin,
@@ -36,7 +36,23 @@ async function runDemoSecurityTests() {
   console.log('✓ Promoting demo account to superadmin is rejected.');
 
   // Test 3: demo cannot get paid plans
-  await assert.rejects(() => changeUserSubscription(demoUser!.id, 'pro', 'monthly', 'stripe'), /Demo account cannot be subscribed to paid tiers/);
+  const now = new Date().toISOString();
+  const bought = await applyPaddleSubscription({
+    userId: demoUser.id,
+    subscriptionId: 'sub_demo',
+    customerId: 'ctm_demo',
+    planId: 'pro',
+    billingInterval: 'monthly',
+    status: 'active',
+    startDate: now,
+    renewalDate: new Date(Date.now() + 30 * 86400_000).toISOString(),
+    cancelAtPeriodEnd: false,
+    canceledAt: null,
+    environment: 'live',
+    occurredAt: now,
+  });
+  assert.strictEqual(bought, 'ignored');
+  assert.strictEqual((await findUserByEmail('demo@pdfkitfree.com'))?.subscription.planId, 'free');
   await assert.rejects(
     () => grantPromotionalAccessAdmin('owner@example.test', demoUser!.id, 'business', 1, 'Testing promotional grant'),
     /Demo account cannot be granted paid promotional access/

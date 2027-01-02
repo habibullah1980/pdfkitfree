@@ -10,7 +10,7 @@ export interface AccountUser {
   email: string;
   emailVerified?: boolean;
   role?: string;
-  subscription?: { planId?: string } | null;
+  activePlanId?: string;
 }
 
 export interface AccountLink {
@@ -41,7 +41,7 @@ const PANEL_ID = 'account-panel';
 export function AccountMenu({ user, open, onOpenChange, onLogout }: AccountMenuProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const plan = user.subscription?.planId || 'Free';
+  const plan = user.activePlanId || 'Free';
   const rowBase = `flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14px] font-semibold transition-colors duration-[120ms] ${focusRing}`;
   const rowClass = `${rowBase} ${textPrimary} ${hoverFill}`;
 

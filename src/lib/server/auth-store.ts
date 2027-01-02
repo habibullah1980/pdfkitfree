@@ -1,8 +1,13 @@
 import crypto from 'crypto';
 import { getStateBackend, StateConflictError, type LegacyUserRow } from './app-state-store';
+import { getPlan, type PlanTier } from '@/lib/plans';
+import { readPaddleConfig, type PaddleEnvironment } from './billing/paddle';
+import { resolveActivePlan } from './billing/entitlement';
 
-export type PlanTier = 'free' | 'pro' | 'business';
-export type SubscriptionStatus = 'active' | 'canceled' | 'expired' | 'past_due' | 'trialing';
+export type { PlanTier } from '@/lib/plans';
+export type SubscriptionStatus = 'active' | 'canceled' | 'expired' | 'past_due' | 'trialing' | 'paused';
+/** `mock` marks plans nobody paid for (free accounts and grants). Stripe and PayPal only appear on old records. */
+export type PaymentProvider = 'mock' | 'stripe' | 'paypal' | 'paddle';
 export type AccountStatus = 'active' | 'suspended' | 'soft_deleted';
 
 export interface UserSubscription {
@@ -13,9 +18,13 @@ export interface UserSubscription {
   renewalDate: string;
   cancelAtPeriodEnd: boolean;
   canceledAt: string | null;
-  paymentProvider: 'mock' | 'stripe' | 'paypal';
+  paymentProvider: PaymentProvider;
   subscriptionId: string | null;
   customerId: string | null;
+  /** Paddle only: whether this was bought with real money or a test card. */
+  environment?: PaddleEnvironment;
+  /** Paddle only: time of the newest event applied, so late events cannot undo newer ones. */
+  lastEventAt?: string;
 }
 
 export interface UserUsage {
@@ -139,29 +148,6 @@ export interface SigningRequest {
   createdAt: string;
 }
 
-export interface PlanLimits {
-  maxFileSizeMb: number;
-  videoLimitMb: number;
-  aiCreditsPerMonth: number;
-  maxSeats: number;
-  unlimitedBatches: boolean;
-  ocrEnabled: boolean;
-  teamWorkspaces: boolean;
-  multiSigners: boolean;
-  ndaDashboardAccess: boolean;
-}
-
-export interface PlanConfig {
-  id: PlanTier;
-  name: string;
-  monthlyPrice: number;
-  yearlyPrice: number;
-  description: string;
-  badge?: string;
-  features: string[];
-  limits: PlanLimits;
-}
-
 export interface BillingTransaction {
   id: string;
   userId: string;
@@ -174,7 +160,12 @@ export interface BillingTransaction {
   billingInterval: 'monthly' | 'yearly';
   status: 'paid' | 'pending' | 'failed' | 'refunded' | 'chargeback';
   paymentMethod: string;
-  provider: 'mock' | 'stripe' | 'paypal';
+  provider: PaymentProvider;
+  environment?: PaddleEnvironment;
+  /** What the buyer saw on their card, tax included. `amount` is the sale in payout currency without tax. */
+  chargedAmount?: number;
+  chargedCurrency?: string;
+  subscriptionId?: string;
   transactionRef: string;
   receiptUrl?: string;
   createdAt: string;
@@ -218,100 +209,12 @@ interface DatabaseSchema {
   users: User[];
   signingRequests: SigningRequest[];
   settings?: PlatformSettings;
-  plans?: PlanConfig[];
   billingTransactions?: BillingTransaction[];
   activityLogs?: ActivityLog[];
   adminAuditLogs?: AdminAuditLog[];
   aiConversations?: AiConversation[];
 }
 
-
-export const DEFAULT_PLANS: PlanConfig[] = [
-  {
-    id: 'free',
-    name: 'Free',
-    monthlyPrice: 0,
-    yearlyPrice: 0,
-    description: 'Essential client-side tools for individuals and quick document tasks.',
-    features: [
-      'Core PDF tools without mandatory signup',
-      '100% browser-based PDF processing (Zero cloud upload)',
-      'Basic video compression (up to 50 MB)',
-      'Basic file-size limits (up to 25 MB/file)',
-      'Batch conversion (up to 5 files per run)',
-      'Protected NDA signing requires free login',
-    ],
-    limits: {
-      maxFileSizeMb: 25,
-      videoLimitMb: 50,
-      aiCreditsPerMonth: 0,
-      maxSeats: 1,
-      unlimitedBatches: false,
-      ocrEnabled: false,
-      teamWorkspaces: false,
-      multiSigners: false,
-      ndaDashboardAccess: false,
-    },
-  },
-  {
-    id: 'pro',
-    name: 'Pro',
-    monthlyPrice: 4.99,
-    yearlyPrice: 39.99,
-    badge: 'Most Popular',
-    description: 'For professionals needing elevated file limits, NDA workflows, and AI credits.',
-    features: [
-      'Everything in Free plan',
-      'High processing limits (up to 250 MB/file)',
-      'Elevated video compression (up to 800 MB)',
-      'Unlimited batch PDF processing',
-      'Protected NDA generation & personal signing dashboard',
-      '50 AI document processing credits per month',
-      'Saved document templates and signing history',
-      'Client-side OCR & advanced conversions',
-    ],
-    limits: {
-      maxFileSizeMb: 250,
-      videoLimitMb: 800,
-      aiCreditsPerMonth: 50,
-      maxSeats: 1,
-      unlimitedBatches: true,
-      ocrEnabled: true,
-      teamWorkspaces: false,
-      multiSigners: false,
-      ndaDashboardAccess: true,
-    },
-  },
-  {
-    id: 'business',
-    name: 'Business',
-    monthlyPrice: 12.0,
-    yearlyPrice: 99.0,
-    badge: 'Teams & Firms',
-    description: 'Collaborative workspaces, shared NDA libraries, and multi-party signing.',
-    features: [
-      'Everything in Pro plan',
-      'Team workspaces & centralized seat management',
-      'Shared NDA & legal document templates',
-      'Multi-recipient signature workflows',
-      'Team activity, audit trails, and usage reports',
-      'Centralized billing and organization administration',
-      '200 AI document credits per seat / month',
-      'Priority processing and custom quotas',
-    ],
-    limits: {
-      maxFileSizeMb: 500,
-      videoLimitMb: 2000,
-      aiCreditsPerMonth: 200,
-      maxSeats: 10,
-      unlimitedBatches: true,
-      ocrEnabled: true,
-      teamWorkspaces: true,
-      multiSigners: true,
-      ndaDashboardAccess: true,
-    },
-  },
-];
 
 const DEFAULT_SETTINGS: PlatformSettings = {
   maintenanceMode: false,
@@ -328,7 +231,6 @@ function emptyDb(): DatabaseSchema {
     users: [],
     signingRequests: [],
     settings: { ...DEFAULT_SETTINGS },
-    plans: DEFAULT_PLANS,
     billingTransactions: [],
     activityLogs: [],
     adminAuditLogs: [],
@@ -448,7 +350,6 @@ function normalizeDb(db: DatabaseSchema) {
   db.users = db.users || [];
   db.signingRequests = db.signingRequests || [];
   db.settings = { ...DEFAULT_SETTINGS, ...(db.settings || {}) };
-  if (!db.plans || db.plans.length === 0) db.plans = DEFAULT_PLANS;
   db.billingTransactions = db.billingTransactions || [];
   db.activityLogs = db.activityLogs || [];
   db.adminAuditLogs = db.adminAuditLogs || [];
@@ -501,7 +402,7 @@ function seedDemoAccount(db: DatabaseSchema): boolean {
   return true;
 }
 
-const DEMO_EMAIL = 'demo@pdfkitfree.com';
+export const DEMO_EMAIL = 'demo@pdfkitfree.com';
 const DEMO_DISABLED_REASON =
   'Demo account is disabled by default in production. Set ENABLE_DEMO_ACCOUNT=true in demo environment to enable.';
 
@@ -833,6 +734,10 @@ async function refreshVerificationCode__impl(userId: string): Promise<string | n
 // Safe user profile (never exposes passwords, salts, tokens, or raw payment details)
 export const refreshVerificationCode = withDbRetry(refreshVerificationCode__impl);
 
+export function getActivePlanId(user: Pick<User, 'subscription'>): PlanTier {
+  return resolveActivePlan(user.subscription, { paddleEnvironment: readPaddleConfig().config?.environment ?? null });
+}
+
 export function sanitizeUser(user: User) {
   return {
     id: user.id,
@@ -843,6 +748,8 @@ export function sanitizeUser(user: User) {
     emailVerified: user.emailVerified,
     createdAt: user.createdAt,
     subscription: user.subscription,
+    /** The plan that counts today, after cancellations, end dates and test purchases are taken into account. */
+    activePlanId: getActivePlanId(user),
     usage: user.usage,
     customQuotas: user.customQuotas,
     accountStatus: user.accountStatus || 'active',
@@ -1018,63 +925,10 @@ export async function getAdminAuditLogs(): Promise<AdminAuditLog[]> {
   return db.adminAuditLogs || [];
 }
 
-// Plans & Entitlements configuration
-export async function getPlansConfig(): Promise<PlanConfig[]> {
-  const db = await loadDb();
-  return db.plans || DEFAULT_PLANS;
-}
-
-async function updatePlanConfigAdmin__impl(
-  adminActor: string,
-  planId: PlanTier,
-  updates: Partial<PlanConfig>
-): Promise<PlanConfig> {
-  const db = await loadDb();
-  if (!db.plans) db.plans = DEFAULT_PLANS;
-
-  const idx = db.plans.findIndex((p) => p.id === planId);
-  if (idx === -1) {
-    throw new Error(`Plan tier '${planId}' not found.`);
-  }
-
-  db.plans[idx] = {
-    ...db.plans[idx],
-    ...updates,
-    limits: {
-      ...db.plans[idx].limits,
-      ...(updates.limits || {}),
-    },
-  };
-
-  pushAdminAction(db, 
-    adminActor,
-    undefined,
-    undefined,
-    'UPDATE_PLAN_CONFIG',
-    `Updated pricing and limits for plan: ${planId}`,
-    'SUCCESS',
-    { planId, updates }
-  );
-
-  await saveDb(db);
-  return db.plans[idx];
-}
-
 // Billing transactions
-export const updatePlanConfigAdmin = withDbRetry(updatePlanConfigAdmin__impl);
-
 export async function getBillingTransactions(): Promise<BillingTransaction[]> {
   const db = await loadDb();
   return db.billingTransactions || [];
-}
-
-async function recordBillingTransaction__impl(
-  tx: Omit<BillingTransaction, 'id' | 'createdAt'>
-): Promise<BillingTransaction> {
-  const db = await loadDb();
-  const newTx = pushBillingTransaction(db, tx);
-  await saveDb(db);
-  return newTx;
 }
 
 function pushBillingTransaction(db: DatabaseSchema, tx: Omit<BillingTransaction, 'id' | 'createdAt'>): BillingTransaction {
@@ -1087,84 +941,149 @@ function pushBillingTransaction(db: DatabaseSchema, tx: Omit<BillingTransaction,
   return newTx;
 }
 
-// User Subscription Workflows (Upgrade, Downgrade, Cancel)
-export const recordBillingTransaction = withDbRetry(recordBillingTransaction__impl);
+export interface PaddleSubscriptionUpdate {
+  userId?: string;
+  subscriptionId: string;
+  customerId: string;
+  planId: PlanTier;
+  billingInterval: 'monthly' | 'yearly';
+  status: SubscriptionStatus;
+  startDate: string;
+  /** End of the paid period */
+  renewalDate: string;
+  cancelAtPeriodEnd: boolean;
+  canceledAt: string | null;
+  environment: PaddleEnvironment;
+  occurredAt: string;
+}
 
-async function changeUserSubscription__impl(
-  userId: string,
-  planId: PlanTier,
-  interval: 'monthly' | 'yearly',
-  provider: 'mock' | 'stripe' | 'paypal' = 'mock',
-  details?: {
-    subscriptionId?: string;
-    customerId?: string;
-    transactionRef?: string;
-    receiptUrl?: string;
-    paymentMethod?: string;
-    fee?: number;
-  }
-): Promise<UserSubscription> {
+const ENDED: SubscriptionStatus[] = ['canceled', 'expired', 'paused'];
+
+async function applyPaddleSubscription__impl(
+  update: PaddleSubscriptionUpdate
+): Promise<'applied' | 'stale' | 'ignored' | 'unknown_user'> {
   const db = await loadDb();
-  const user = db.users.find((u) => u.id === userId);
-  if (!user) throw new Error('User not found.');
+  const user =
+    db.users.find((u) => u.id === update.userId) ??
+    db.users.find((u) => u.subscription?.subscriptionId === update.subscriptionId);
+  if (!user) return 'unknown_user';
 
-  const plans = db.plans || DEFAULT_PLANS;
-  const plan = plans.find((p) => p.id === planId);
-  if (!plan) throw new Error('Invalid plan selected.');
+  if (user.email.toLowerCase() === DEMO_EMAIL) return 'ignored';
 
-  if (user.email.toLowerCase() === 'demo@pdfkitfree.com' && planId !== 'free') {
-    throw new Error('Demo account cannot be subscribed to paid tiers.');
-  }
+  const current = user.subscription;
+  const same = current?.paymentProvider === 'paddle' && current.subscriptionId === update.subscriptionId;
+  // Paddle can deliver events late or out of order.
+  if (same && current.lastEventAt && Date.parse(update.occurredAt) < Date.parse(current.lastEventAt)) return 'stale';
+  // The end of an older subscription must not switch off a newer one or a grant.
+  if (!same && ENDED.includes(update.status)) return 'ignored';
+  // A test purchase never replaces a real one.
+  if (!same && update.environment === 'sandbox' && current?.environment === 'live' && !ENDED.includes(current.status)) return 'ignored';
 
-  const price = interval === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice;
-  const daysToAdd = interval === 'yearly' ? 365 : 30;
+  const changed =
+    !same ||
+    current.status !== update.status ||
+    current.cancelAtPeriodEnd !== update.cancelAtPeriodEnd ||
+    current.billingInterval !== update.billingInterval;
 
   user.subscription = {
-    planId,
-    status: 'active',
-    billingInterval: interval,
-    startDate: new Date().toISOString(),
-    renewalDate: new Date(Date.now() + daysToAdd * 24 * 60 * 60 * 1000).toISOString(),
-    cancelAtPeriodEnd: false,
-    canceledAt: null,
-    paymentProvider: provider,
-    subscriptionId: details?.subscriptionId || `sub_${crypto.randomUUID().slice(0, 10)}`,
-    customerId: details?.customerId || user.subscription?.customerId || `cus_${crypto.randomUUID().slice(0, 10)}`,
+    planId: update.planId,
+    status: update.status,
+    billingInterval: update.billingInterval,
+    startDate: update.startDate,
+    renewalDate: update.renewalDate,
+    cancelAtPeriodEnd: update.cancelAtPeriodEnd,
+    canceledAt: update.canceledAt,
+    paymentProvider: 'paddle',
+    subscriptionId: update.subscriptionId,
+    customerId: update.customerId,
+    environment: update.environment,
+    lastEventAt: update.occurredAt,
   };
 
-  if (price > 0) {
-    const fee = details?.fee ?? (provider === 'stripe' ? parseFloat((price * 0.029 + 0.3).toFixed(2)) : provider === 'paypal' ? parseFloat((price * 0.0349 + 0.49).toFixed(2)) : 0);
-    const net = parseFloat((price - fee).toFixed(2));
-
-    pushBillingTransaction(db, {
+  if (changed) {
+    pushActivity(db, {
       userId: user.id,
       userEmail: user.email,
-      planId,
-      amount: price,
-      fee,
-      net,
-      currency: 'USD',
-      billingInterval: interval,
-      status: 'paid',
-      paymentMethod: details?.paymentMethod || (provider === 'paypal' ? 'PayPal Account / Express' : provider === 'stripe' ? 'Debit/Credit Card (Stripe)' : 'Credit Card (•••• 4242)'),
-      provider,
-      transactionRef: details?.transactionRef || `tx_${crypto.randomUUID().slice(0, 12)}`,
-      receiptUrl: details?.receiptUrl,
+      category: 'billing',
+      action: 'SUBSCRIPTION_CHANGED',
+      details: `${getPlan(update.planId).name} (${update.billingInterval}) is ${update.status}${update.cancelAtPeriodEnd ? ', ends with this period' : ''} via Paddle${update.environment === 'sandbox' ? ' test mode' : ''}`,
     });
   }
 
-  pushActivity(db, {
+  await saveDb(db);
+  return 'applied';
+}
+export const applyPaddleSubscription = withDbRetry(applyPaddleSubscription__impl);
+
+export interface PaddlePayment {
+  userId?: string;
+  transactionId: string;
+  subscriptionId?: string;
+  planId: PlanTier;
+  billingInterval: 'monthly' | 'yearly';
+  amount: number;
+  fee: number;
+  net: number;
+  currency: string;
+  chargedAmount: number;
+  chargedCurrency: string;
+  environment: PaddleEnvironment;
+}
+
+/** Records a completed Paddle payment once, however often Paddle reports it. */
+async function recordPaddlePayment__impl(payment: PaddlePayment): Promise<'applied' | 'duplicate' | 'unknown_user'> {
+  const db = await loadDb();
+  if (db.billingTransactions?.some((t) => t.transactionRef === payment.transactionId)) return 'duplicate';
+  const user =
+    db.users.find((u) => u.id === payment.userId) ??
+    (payment.subscriptionId ? db.users.find((u) => u.subscription?.subscriptionId === payment.subscriptionId) : undefined);
+  if (!user) return 'unknown_user';
+
+  pushBillingTransaction(db, {
     userId: user.id,
     userEmail: user.email,
-    category: 'billing',
-    action: 'SUBSCRIPTION_CHANGED',
-    details: `Subscription set to ${plan.name} (${interval}) via ${provider.toUpperCase()} - Price: $${price}`,
+    planId: payment.planId,
+    amount: payment.amount,
+    fee: payment.fee,
+    net: payment.net,
+    currency: payment.currency,
+    chargedAmount: payment.chargedAmount,
+    chargedCurrency: payment.chargedCurrency,
+    billingInterval: payment.billingInterval,
+    status: 'paid',
+    paymentMethod: payment.environment === 'sandbox' ? 'Paddle (test mode)' : 'Paddle',
+    provider: 'paddle',
+    environment: payment.environment,
+    subscriptionId: payment.subscriptionId,
+    transactionRef: payment.transactionId,
   });
-
   await saveDb(db);
-  return user.subscription;
+  return 'applied';
 }
-export const changeUserSubscription = withDbRetry(changeUserSubscription__impl);
+export const recordPaddlePayment = withDbRetry(recordPaddlePayment__impl);
+
+/** Mirrors a full refund or dispute decided at Paddle. */
+async function setPaddlePaymentStatus__impl(
+  transactionId: string,
+  status: 'paid' | 'refunded' | 'chargeback'
+): Promise<'applied' | 'unknown_transaction'> {
+  const db = await loadDb();
+  const tx = db.billingTransactions?.find((t) => t.transactionRef === transactionId);
+  if (!tx) return 'unknown_transaction';
+  if (tx.status !== status) {
+    tx.status = status;
+    pushActivity(db, {
+      userId: tx.userId,
+      userEmail: tx.userEmail,
+      category: 'billing',
+      action: 'PAYMENT_STATUS_CHANGED',
+      details: `Payment ${transactionId} is now ${status} at Paddle`,
+    });
+    await saveDb(db);
+  }
+  return 'applied';
+}
+export const setPaddlePaymentStatus = withDbRetry(setPaddlePaymentStatus__impl);
 
 export async function getTransactionsForUser(userId: string): Promise<BillingTransaction[]> {
   const db = await loadDb();
@@ -1172,39 +1091,15 @@ export async function getTransactionsForUser(userId: string): Promise<BillingTra
   return db.billingTransactions.filter((t) => t.userId === userId);
 }
 
-async function refundBillingTransactionAdmin__impl(
-  adminActor: string,
-  txId: string,
-  reason: string
-): Promise<BillingTransaction> {
-  const db = await loadDb();
-  if (!db.billingTransactions) throw new Error('No transactions found.');
-
-  const tx = db.billingTransactions.find((t) => t.id === txId);
-  if (!tx) throw new Error(`Transaction ${txId} not found.`);
-
-  tx.status = 'refunded';
-
-  pushAdminAction(db, 
-    adminActor,
-    tx.userId,
-    tx.userEmail,
-    'REFUND_TRANSACTION',
-    reason,
-    'SUCCESS',
-    { txId, amount: tx.amount }
-  );
-
-  await saveDb(db);
-  return tx;
-}
-export const refundBillingTransactionAdmin = withDbRetry(refundBillingTransactionAdmin__impl);
-
+/** Ends a plan that no payment provider bills for (a grant or an old record). */
 async function cancelUserSubscription__impl(userId: string): Promise<UserSubscription> {
   const db = await loadDb();
   const user = db.users.find((u) => u.id === userId);
   if (!user) throw new Error('User not found.');
 
+  if (user.subscription?.paymentProvider === 'paddle') {
+    throw new Error('This subscription is billed by Paddle and must be cancelled there.');
+  }
   if (user.subscription) {
     user.subscription.cancelAtPeriodEnd = true;
     user.subscription.canceledAt = new Date().toISOString();
@@ -1606,25 +1501,18 @@ export async function getComprehensiveAdminStats() {
   };
 
   // Billing and Revenue metrics (from actual verified transactions)
-  const transactions = db.billingTransactions || [];
+  const transactions = (db.billingTransactions || []).filter((t) => t.environment !== 'sandbox');
   const paidTransactions = transactions.filter((t) => t.status === 'paid');
   const totalRevenue = paidTransactions.reduce((acc, t) => acc + t.amount, 0);
 
-  // Calculate MRR / ARR from verified active paid subscriptions
-  const plans = db.plans || DEFAULT_PLANS;
-  const proPlan = plans.find((p) => p.id === 'pro');
-  const bizPlan = plans.find((p) => p.id === 'business');
-
-  let mrr = 0;
-  for (const u of activeUsers) {
-    if (u.subscription && u.subscription.status === 'active') {
-      if (u.subscription.planId === 'pro') {
-        mrr += u.subscription.billingInterval === 'yearly' ? (proPlan?.yearlyPrice || 39.99) / 12 : (proPlan?.monthlyPrice || 4.99);
-      } else if (u.subscription.planId === 'business') {
-        mrr += u.subscription.billingInterval === 'yearly' ? (bizPlan?.yearlyPrice || 99) / 12 : (bizPlan?.monthlyPrice || 12);
-      }
-    }
-  }
+  // MRR counts only live Paddle subscriptions; grants and test purchases are not revenue.
+  const paying = activeUsers.filter(
+    (u) => u.subscription?.paymentProvider === 'paddle' && u.subscription.environment === 'live' && ['active', 'past_due'].includes(u.subscription.status)
+  );
+  const mrr = paying.reduce((sum, u) => {
+    const plan = getPlan(u.subscription.planId);
+    return sum + (u.subscription.billingInterval === 'yearly' ? plan.yearlyPrice / 12 : plan.monthlyPrice);
+  }, 0);
   const arr = mrr * 12;
 
   // Processing counts & failures
@@ -1661,18 +1549,11 @@ export async function getComprehensiveAdminStats() {
       mrr: parseFloat(mrr.toFixed(2)),
       arr: parseFloat(arr.toFixed(2)),
       transactionCount: paidTransactions.length,
-      stripeRevenue: parseFloat(paidTransactions.filter((t) => t.provider === 'stripe').reduce((acc, t) => acc + t.amount, 0).toFixed(2)),
-      paypalRevenue: parseFloat(paidTransactions.filter((t) => t.provider === 'paypal').reduce((acc, t) => acc + t.amount, 0).toFixed(2)),
-      sandboxRevenue: parseFloat(paidTransactions.filter((t) => t.provider === 'mock').reduce((acc, t) => acc + t.amount, 0).toFixed(2)),
       totalRefunded: parseFloat(transactions.filter((t) => t.status === 'refunded').reduce((acc, t) => acc + t.amount, 0).toFixed(2)),
       totalChargebacks: parseFloat(transactions.filter((t) => t.status === 'chargeback').reduce((acc, t) => acc + t.amount, 0).toFixed(2)),
       totalFees: parseFloat(transactions.reduce((acc, t) => acc + (t.fee || 0), 0).toFixed(2)),
-      netRevenue: parseFloat((totalRevenue - transactions.reduce((acc, t) => acc + (t.fee || 0), 0) - transactions.filter((t) => t.status === 'refunded').reduce((acc, t) => acc + t.amount, 0)).toFixed(2)),
-      subscribersByProvider: {
-        stripe: activeUsers.filter((u) => u.subscription?.status === 'active' && u.subscription?.paymentProvider === 'stripe').length,
-        paypal: activeUsers.filter((u) => u.subscription?.status === 'active' && u.subscription?.paymentProvider === 'paypal').length,
-        sandbox: activeUsers.filter((u) => u.subscription?.status === 'active' && u.subscription?.paymentProvider === 'mock').length,
-      },
+      netRevenue: parseFloat(paidTransactions.reduce((acc, t) => acc + (t.net ?? t.amount - (t.fee || 0)), 0).toFixed(2)),
+      payingSubscribers: paying.length,
     },
     processingMetrics: {
       totalPdfRequests: totalRequests,

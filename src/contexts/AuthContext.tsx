@@ -4,13 +4,14 @@ import React, { createContext, useContext, useState, useEffect, useCallback, sta
 
 export interface UserSubscription {
   planId: 'free' | 'pro' | 'business';
-  status: 'active' | 'canceled' | 'expired' | 'past_due' | 'trialing';
+  status: 'active' | 'canceled' | 'expired' | 'past_due' | 'trialing' | 'paused';
   billingInterval: 'monthly' | 'yearly';
   startDate: string;
   renewalDate: string;
   cancelAtPeriodEnd: boolean;
   canceledAt: string | null;
-  paymentProvider: 'mock' | 'stripe' | 'paypal';
+  paymentProvider: 'mock' | 'stripe' | 'paypal' | 'paddle';
+  environment?: 'sandbox' | 'live';
   subscriptionId: string | null;
   customerId: string | null;
 }
@@ -44,6 +45,8 @@ export interface AuthUser {
   activeSessionsCount?: number;
   createdAt: string;
   subscription?: UserSubscription;
+  /** The plan that counts today. `subscription.planId` is only what was bought. */
+  activePlanId?: 'free' | 'pro' | 'business';
   usage?: UserUsage;
   customQuotas?: CustomQuotas;
   accountStatus?: 'active' | 'suspended' | 'soft_deleted';

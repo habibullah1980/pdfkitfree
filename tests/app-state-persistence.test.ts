@@ -8,7 +8,8 @@ import {
   verifyPassword,
   getActivityLogs,
   getBillingTransactions,
-  changeUserSubscription,
+  recordPaddlePayment,
+  applyPaddleSubscription,
   hashPassword,
   resetSeedingForTests,
 } from '../src/lib/server/auth-store';
@@ -70,7 +71,18 @@ async function run() {
 
   // 6. Billing transactions recorded during a plan change are no longer overwritten.
   const payer = (await findUserByEmail('user0@example.test'))!;
-  await changeUserSubscription(payer.id, 'pro', 'monthly', 'stripe', { transactionRef: 'tx_test_1' });
+  // Both webhooks usually arrive in the same second.
+  const now = new Date().toISOString();
+  await Promise.all([
+    applyPaddleSubscription({
+      userId: payer.id, subscriptionId: 'sub_1', customerId: 'ctm_1', planId: 'pro', billingInterval: 'monthly', status: 'active',
+      startDate: now, renewalDate: now, cancelAtPeriodEnd: false, canceledAt: null, environment: 'live', occurredAt: now,
+    }),
+    recordPaddlePayment({
+      userId: payer.id, transactionId: 'tx_test_1', subscriptionId: 'sub_1', planId: 'pro', billingInterval: 'monthly',
+      amount: 4.99, fee: 0.75, net: 4.24, currency: 'USD', chargedAmount: 4.99, chargedCurrency: 'USD', environment: 'live',
+    }),
+  ]);
   const tx = (await getBillingTransactions()).find((t) => t.transactionRef === 'tx_test_1');
   assert.ok(tx, 'billing transaction persisted with the subscription change');
   assert.strictEqual((await findUserByEmail('user0@example.test'))!.subscription.planId, 'pro');

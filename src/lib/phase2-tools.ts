@@ -113,8 +113,8 @@ export async function buildImageScanPdf(
 export const MAX_CLIP_SEC = 120;
 
 /** Recording runs in real time, so a clip exported at the limit comes out a few frames over it. */
-export function exceedsClipLimit(durationSec: number): boolean {
-  return durationSec > MAX_CLIP_SEC + 1;
+export function exceedsClipLimit(durationSec: number, maxClipSec = MAX_CLIP_SEC): boolean {
+  return durationSec > maxClipSec + 1;
 }
 
 export function validateTrimRange(

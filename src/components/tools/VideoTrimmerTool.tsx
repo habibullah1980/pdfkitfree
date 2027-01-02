@@ -4,11 +4,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Upload, Scissors, Download, AlertCircle, CheckCircle, Loader2 } from 'lucide-react';
 import { baseName, formatBytes } from '@/lib/image-decode';
 import { validateTrimRange } from '@/lib/phase2-tools';
+import { ProLimitHint } from '@/components/ProLimitHint';
+import { formatClipLimit, formatSizeLimit, getPlan } from '@/lib/plans';
+import { usePlanLimits } from '@/lib/use-plan-limits';
 import { loadVideoMetadata, recordVideoClip } from '@/lib/video-browser';
 
-const MAX_BYTES = 500 * 1024 * 1024;
-
 export function VideoTrimmerTool() {
+  const { limits, isFree } = usePlanLimits();
+  const [hitLimit, setHitLimit] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [srcUrl, setSrcUrl] = useState<string | null>(null);
   const [duration, setDuration] = useState(0);
@@ -50,8 +53,10 @@ export function VideoTrimmerTool() {
       setErrorMessage('Please upload a valid video file (MP4, WebM, or MOV).');
       return;
     }
-    if (selected.size > MAX_BYTES) {
-      setErrorMessage(`File (${formatBytes(selected.size)}) exceeds the 500 MB browser limit.`);
+    setHitLimit(false);
+    if (selected.size > limits.videoFileMb * 1024 * 1024) {
+      setHitLimit(true);
+      setErrorMessage(`File (${formatBytes(selected.size)}) is over the ${formatSizeLimit(limits.videoFileMb)} limit.`);
       return;
     }
     const url = URL.createObjectURL(selected);
@@ -62,14 +67,15 @@ export function VideoTrimmerTool() {
       setDuration(meta.duration);
       setDims({ w: meta.width, h: meta.height });
       setStartSec(0);
-      setEndSec(Math.round(Math.min(meta.duration, 120) * 10) / 10);
+      setHitLimit(meta.duration > limits.videoClipSeconds);
+      setEndSec(Math.round(Math.min(meta.duration, limits.videoClipSeconds) * 10) / 10);
     } catch (err) {
       URL.revokeObjectURL(url);
       setErrorMessage(err instanceof Error ? err.message : 'Unsupported video file.');
     }
   };
 
-  const validation = validateTrimRange(startSec, endSec, duration);
+  const validation = validateTrimRange(startSec, endSec, duration, limits.videoClipSeconds);
 
   const handleTrim = async () => {
     if (!file || !srcUrl || !validation.valid) {
@@ -141,6 +147,9 @@ export function VideoTrimmerTool() {
           <span>{errorMessage}</span>
         </div>
       )}
+      <ProLimitHint show={isFree && hitLimit}>
+        Pro works with videos up to {formatClipLimit(getPlan('pro').limits.videoClipSeconds)} long and {formatSizeLimit(getPlan('pro').limits.videoFileMb)}.
+      </ProLimitHint>
 
       {file && srcUrl && (
         <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6">
@@ -192,7 +201,7 @@ export function VideoTrimmerTool() {
           )}
 
           <p className="text-xs text-slate-500">
-            Browser limitation: exports in your browser&apos;s native WebM/MP4 format at real-time playback speed (up to 120s per clip).
+            Browser limitation: exports in your browser&apos;s native WebM/MP4 format at real-time playback speed (up to {formatClipLimit(limits.videoClipSeconds)} per clip).
           </p>
 
           <div className="flex flex-wrap items-center gap-3">

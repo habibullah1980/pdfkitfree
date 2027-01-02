@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { formatClipLimit, formatSizeLimit, type PlanConfig } from '@/lib/plans';
 import { useAuth } from '@/contexts/AuthContext';
 import {
   ShieldAlert,
@@ -56,18 +57,11 @@ interface Stats {
     mrr: number;
     arr: number;
     transactionCount: number;
-    stripeRevenue?: number;
-    paypalRevenue?: number;
-    sandboxRevenue?: number;
     totalRefunded?: number;
     totalChargebacks?: number;
     totalFees?: number;
     netRevenue?: number;
-    subscribersByProvider?: {
-      stripe: number;
-      paypal: number;
-      sandbox: number;
-    };
+    payingSubscribers?: number;
   };
   processingMetrics: {
     totalPdfRequests: number;
@@ -125,27 +119,6 @@ interface UserItem {
     quotaAdjustReason?: string;
     quotaAdjustedAt?: string;
     quotaAdjustedBy?: string;
-  };
-}
-
-interface PlanConfig {
-  id: 'free' | 'pro' | 'business';
-  name: string;
-  monthlyPrice: number;
-  yearlyPrice: number;
-  description: string;
-  badge?: string;
-  features: string[];
-  limits: {
-    maxFileSizeMb: number;
-    videoLimitMb: number;
-    aiCreditsPerMonth: number;
-    maxSeats: number;
-    unlimitedBatches: boolean;
-    ocrEnabled: boolean;
-    teamWorkspaces: boolean;
-    multiSigners: boolean;
-    ndaDashboardAccess: boolean;
   };
 }
 
@@ -218,6 +191,7 @@ export default function SuperAdminPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [users, setUsers] = useState<UserItem[]>([]);
   const [plans, setPlans] = useState<PlanConfig[]>([]);
+  const [payments, setPayments] = useState<{ mode: string; problem: string | null } | null>(null);
   const [transactions, setTransactions] = useState<BillingTransaction[]>([]);
   const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([]);
   const [auditLogs, setAuditLogs] = useState<AdminAuditLog[]>([]);
@@ -258,7 +232,6 @@ export default function SuperAdminPage() {
   const [editProfileModalUser, setEditProfileModalUser] = useState<UserItem | null>(null);
   const [editProfileForm, setEditProfileForm] = useState({ name: '', phone: '' });
 
-  const [selectedPlanEdit, setSelectedPlanEdit] = useState<PlanConfig | null>(null);
 
   const isSuperAdmin = user?.role === 'superadmin';
 
@@ -292,6 +265,7 @@ export default function SuperAdminPage() {
       if (plansRes.ok) {
         const d = await plansRes.json();
         setPlans(d.plans || []);
+        setPayments(d.payments ?? null);
       }
       if (txRes.ok) {
         const d = await txRes.json();
@@ -525,38 +499,6 @@ export default function SuperAdminPage() {
   };
 
   // Save Plan Configuration
-  const handleSavePlanConfig = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedPlanEdit) return;
-
-    try {
-      const res = await fetch('/api/admin/plans', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          planId: selectedPlanEdit.id,
-          updates: {
-            monthlyPrice: Number(selectedPlanEdit.monthlyPrice),
-            yearlyPrice: Number(selectedPlanEdit.yearlyPrice),
-            description: selectedPlanEdit.description,
-            limits: selectedPlanEdit.limits,
-          },
-        }),
-      });
-
-      const d = await res.json();
-      if (res.ok) {
-        setActionMessage(`Plan ${selectedPlanEdit.name} updated successfully.`);
-        setSelectedPlanEdit(null);
-        loadAdminData();
-      } else {
-        alert(d.error || 'Failed to update plan configuration.');
-      }
-    } catch {
-      alert('Network error saving plan.');
-    }
-  };
-
   // Save Platform Controls & Settings
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1266,23 +1208,15 @@ export default function SuperAdminPage() {
               </div>
 
               <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-1">
-                <span className="text-slate-400 text-xs">Stripe Revenue</span>
-                <p className="text-2xl font-black text-[#CFCBFF]">
-                  ${stats?.revenueMetrics?.stripeRevenue?.toFixed(2) || '0.00'}
-                </p>
-                <span className="text-[10px] text-slate-400 block">
-                  {stats?.revenueMetrics?.subscribersByProvider?.stripe || 0} active subscribers
-                </span>
+                <span className="text-slate-400 text-xs">Paying subscribers</span>
+                <p className="text-2xl font-black text-[#CFCBFF]">{stats?.revenueMetrics?.payingSubscribers ?? 0}</p>
+                <span className="text-[10px] text-slate-400 block">Live Paddle subscriptions only</span>
               </div>
 
               <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-1">
-                <span className="text-slate-400 text-xs">PayPal Revenue</span>
-                <p className="text-2xl font-black text-[#8F86F5]">
-                  ${stats?.revenueMetrics?.paypalRevenue?.toFixed(2) || '0.00'}
-                </p>
-                <span className="text-[10px] text-slate-400 block">
-                  {stats?.revenueMetrics?.subscribersByProvider?.paypal || 0} active subscribers
-                </span>
+                <span className="text-slate-400 text-xs">Payments (Paddle)</span>
+                <p className="text-2xl font-black text-[#8F86F5] capitalize">{payments?.mode ?? '…'}</p>
+                <span className="text-[10px] text-slate-400 block break-words">{payments?.problem ?? 'All settings are in place'}</span>
               </div>
 
               <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-1">
@@ -1296,13 +1230,13 @@ export default function SuperAdminPage() {
               </div>
             </div>
 
-            {/* Configurable Plans Editor */}
+            {/* Plans (read only) */}
             <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-xl space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-bold text-white">Configurable Plan Entitlements</h3>
+                  <h3 className="text-base font-bold text-white">Plans</h3>
                   <p className="text-xs text-slate-400">
-                    Adjust initial pricing ($/mo, $/yr), file limits, and feature entitlements for all 3 tiers.
+                    What each plan really gives. To change a price, change it in Paddle and in src/lib/plans.ts together.
                   </p>
                 </div>
               </div>
@@ -1321,18 +1255,14 @@ export default function SuperAdminPage() {
                     </div>
                     <p className="text-xs text-slate-400">{p.description}</p>
                     <div className="text-[11px] text-slate-400 space-y-1 border-t border-slate-800 pt-2">
-                      <p>• Max File: {p.limits.maxFileSizeMb} MB</p>
-                      <p>• Video Limit: {p.limits.videoLimitMb} MB</p>
-                      <p>• AI Credits: {p.limits.aiCreditsPerMonth} / mo</p>
-                      <p>• Team Workspaces: {p.limits.teamWorkspaces ? 'Yes' : 'No'}</p>
+                      <p>• Photos at once: {p.limits.imagesPerBatch}</p>
+                      <p>• Image to Text pictures at once: {p.limits.ocrImagesPerBatch}</p>
+                      <p>• Audio files at once: {p.limits.audioFilesPerBatch}</p>
+                      <p>
+                        • Video: {formatClipLimit(p.limits.videoClipSeconds)}, {formatSizeLimit(p.limits.videoFileMb)}
+                      </p>
+                      {p.id === 'business' && <p>• Not for sale. Same limits as Pro.</p>}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPlanEdit(p)}
-                      className="w-full mt-2 rounded-xl border border-[#4B3FE4] bg-[#4B3FE4]/20 py-2 text-xs font-bold text-[#CFCBFF] hover:bg-[#4B3FE4] hover:text-white transition"
-                    >
-                      Edit Entitlements
-                    </button>
                   </div>
                 ))}
               </div>
@@ -1851,7 +1781,7 @@ export default function SuperAdminPage() {
                   className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 px-3 text-white"
                 >
                   <option value="pro">Pro ($4.99/mo value)</option>
-                  <option value="business">Business ($12/user value)</option>
+                  <option value="business">Business (same limits as Pro)</option>
                 </select>
               </div>
               <div>
@@ -2007,101 +1937,6 @@ export default function SuperAdminPage() {
       {/* ============================================================ */}
       {/* MODAL 6: EDIT PLAN ENTITLEMENTS */}
       {/* ============================================================ */}
-      {selectedPlanEdit && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm">
-          <form onSubmit={handleSavePlanConfig} className="w-full max-w-lg rounded-3xl border border-slate-800 bg-slate-900 p-6 text-white shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="text-sm font-bold">Configure Plan: {selectedPlanEdit.name}</h3>
-              <button type="button" onClick={() => setSelectedPlanEdit(null)} className="text-slate-400 hover:text-white">✕</button>
-            </div>
-            <div className="grid grid-cols-2 gap-3 text-xs">
-              <div>
-                <label className="block text-slate-400 font-semibold mb-1">Monthly Price ($)</label>
-                <input
-                  type="number"
-                  step="0.01"
-                  value={selectedPlanEdit.monthlyPrice}
-                  onChange={(e) => setSelectedPlanEdit({ ...selectedPlanEdit, monthlyPrice: Number(e.target.value) })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 px-3 text-white"
-                />
-              </div>
-              <div>
-                <label className="block text-slate-400 font-semibold mb-1">Yearly Price ($)</label>
-                <input
-                  type="number"
-                  step="0.01"
-                  value={selectedPlanEdit.yearlyPrice}
-                  onChange={(e) => setSelectedPlanEdit({ ...selectedPlanEdit, yearlyPrice: Number(e.target.value) })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 px-3 text-white"
-                />
-              </div>
-              <div>
-                <label className="block text-slate-400 font-semibold mb-1">Max File Size (MB)</label>
-                <input
-                  type="number"
-                  value={selectedPlanEdit.limits.maxFileSizeMb}
-                  onChange={(e) => setSelectedPlanEdit({
-                    ...selectedPlanEdit,
-                    limits: { ...selectedPlanEdit.limits, maxFileSizeMb: Number(e.target.value) }
-                  })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 px-3 text-white"
-                />
-              </div>
-              <div>
-                <label className="block text-slate-400 font-semibold mb-1">Video Limit (MB)</label>
-                <input
-                  type="number"
-                  value={selectedPlanEdit.limits.videoLimitMb}
-                  onChange={(e) => setSelectedPlanEdit({
-                    ...selectedPlanEdit,
-                    limits: { ...selectedPlanEdit.limits, videoLimitMb: Number(e.target.value) }
-                  })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 px-3 text-white"
-                />
-              </div>
-              <div>
-                <label className="block text-slate-400 font-semibold mb-1">AI Credits / Month</label>
-                <input
-                  type="number"
-                  value={selectedPlanEdit.limits.aiCreditsPerMonth}
-                  onChange={(e) => setSelectedPlanEdit({
-                    ...selectedPlanEdit,
-                    limits: { ...selectedPlanEdit.limits, aiCreditsPerMonth: Number(e.target.value) }
-                  })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 px-3 text-white"
-                />
-              </div>
-              <div>
-                <label className="block text-slate-400 font-semibold mb-1">Max Seats Included</label>
-                <input
-                  type="number"
-                  value={selectedPlanEdit.limits.maxSeats}
-                  onChange={(e) => setSelectedPlanEdit({
-                    ...selectedPlanEdit,
-                    limits: { ...selectedPlanEdit.limits, maxSeats: Number(e.target.value) }
-                  })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 px-3 text-white"
-                />
-              </div>
-            </div>
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setSelectedPlanEdit(null)}
-                className="px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold text-white"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-2 rounded-xl bg-[#4B3FE4] text-xs font-bold text-white hover:bg-[#3326C4]"
-              >
-                Save Plan Settings
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
     </div>
   );
 }

@@ -23,6 +23,8 @@ interface ActiveSession {
 
 export default function AccountSettingsPage() {
   const { user, refreshUser } = useAuth();
+  const sub = user?.subscription;
+  const isPaid = Boolean(user && user.activePlanId !== 'free');
 
   // Phone state
   const [phoneNumber, setPhoneNumber] = useState(user?.phone || '');
@@ -61,6 +63,9 @@ export default function AccountSettingsPage() {
       planId: string;
       billingInterval: string;
       amount: number;
+      currency?: string;
+      chargedAmount?: number;
+      chargedCurrency?: string;
       paymentMethod: string;
       provider: string;
       status: string;
@@ -122,7 +127,7 @@ export default function AccountSettingsPage() {
     }
   }, [activeTab]);
 
-  const handleOpenStripePortal = async () => {
+  const handleOpenPortal = async () => {
     setBillingPortalLoading(true);
     setError(null);
     try {
@@ -131,10 +136,10 @@ export default function AccountSettingsPage() {
       if (res.ok && data.url) {
         window.location.href = data.url;
       } else {
-        alert(data.error || 'Customer portal unavailable in test mode. Manage plan directly from this dashboard.');
+        alert(data.error || 'The billing page could not be opened.');
       }
     } catch {
-      setError('Failed to launch Stripe billing portal.');
+      setError('The billing page could not be opened.');
     } finally {
       setBillingPortalLoading(false);
     }
@@ -402,7 +407,7 @@ export default function AccountSettingsPage() {
         {/* Plan badge */}
         <div className="flex items-center gap-2">
           <span className="rounded-full bg-[#4B3FE4]/10 px-3 py-1 text-xs font-bold uppercase text-[#4B3FE4]">
-            {user.subscription?.planId || 'Free'} Tier
+            {user.activePlanId || 'Free'} Tier
           </span>
           <Link
             href="/pricing"
@@ -782,27 +787,26 @@ export default function AccountSettingsPage() {
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-base font-bold text-slate-900 capitalize">
-                    {user.subscription?.planId || 'Free'} Plan
+                    {user.activePlanId || 'Free'} Plan
                   </h3>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold capitalize ${
-                      user.subscription?.status === 'active'
-                        ? 'bg-teal-50 text-teal-700 border border-teal-200'
-                        : 'bg-red-50 text-red-700 border border-red-200'
-                    }`}
-                  >
-                    {user.subscription?.status || 'Active'}
-                  </span>
+                  {isPaid && sub && (
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                        sub.status === 'past_due' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-teal-50 text-teal-700 border border-teal-200'
+                      }`}
+                    >
+                      {sub.status === 'past_due' ? 'Payment failed' : sub.cancelAtPeriodEnd ? 'Cancelled' : 'Active'}
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-slate-500 mt-1">
-                  Payment Gateway:{' '}
-                  <strong className="text-slate-800">
-                    {user.subscription?.paymentProvider === 'stripe'
-                      ? 'Stripe (Debit / Credit Cards)'
-                      : user.subscription?.paymentProvider === 'paypal'
-                      ? 'PayPal Checkout'
-                      : 'Verified Test / Sandbox'}
-                  </strong>
+                  {!isPaid
+                    ? 'You are on the free plan. Nothing is being charged.'
+                    : sub?.paymentProvider === 'paddle'
+                    ? sub.status === 'past_due'
+                      ? 'Paddle could not take your last payment. Update your card on the Paddle page below to keep Pro.'
+                      : `Billed by Paddle${sub.environment === 'sandbox' ? ' (test mode, no real money)' : ''}.`
+                    : 'This plan was given to your account. Nothing is being charged.'}
                 </p>
               </div>
 
@@ -811,9 +815,9 @@ export default function AccountSettingsPage() {
                   href="/pricing"
                   className="rounded-xl bg-[#4B3FE4] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#3326C4] transition"
                 >
-                  Change Plan / Upgrade
+                  See plans
                 </Link>
-                {user.subscription?.planId !== 'free' && !user.subscription?.cancelAtPeriodEnd && (
+                {isPaid && sub?.paymentProvider === 'paddle' && !sub.cancelAtPeriodEnd && (
                   <button
                     type="button"
                     onClick={handleCancelUserSubscription}
@@ -826,49 +830,41 @@ export default function AccountSettingsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 space-y-1">
-                <span className="text-slate-500">Billing Interval</span>
-                <p className="text-sm font-bold text-slate-900 capitalize">
-                  {user.subscription?.billingInterval || 'Monthly'}
-                </p>
+            {isPaid && sub && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 space-y-1">
+                  <span className="text-slate-500">Billed</span>
+                  <p className="text-sm font-bold text-slate-900">
+                    {sub.paymentProvider !== 'paddle' ? 'Not billed' : sub.billingInterval === 'yearly' ? 'Every year' : 'Every month'}
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 space-y-1">
+                  <span className="text-slate-500">{sub.paymentProvider === 'paddle' && !sub.cancelAtPeriodEnd ? 'Next payment' : 'Ends on'}</span>
+                  <p className="text-sm font-bold text-slate-900">
+                    {sub.paymentProvider === 'paddle' || sub.subscriptionId?.startsWith('promo_')
+                      ? new Date(sub.renewalDate).toLocaleDateString()
+                      : 'No end date'}
+                  </p>
+                </div>
               </div>
-              <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 space-y-1">
-                <span className="text-slate-500">Next Renewal Date</span>
-                <p className="text-sm font-bold text-slate-900">
-                  {user.subscription?.renewalDate
-                    ? new Date(user.subscription.renewalDate).toLocaleDateString()
-                    : 'N/A'}
-                </p>
-              </div>
-              <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 space-y-1">
-                <span className="text-slate-500">Auto-Renewal Status</span>
-                <p className="text-sm font-bold text-slate-900">
-                  {user.subscription?.cancelAtPeriodEnd ? (
-                    <span className="text-amber-600">Cancels at Period End</span>
-                  ) : (
-                    <span className="text-teal-600">Active (Auto-renews)</span>
-                  )}
-                </p>
-              </div>
-            </div>
+            )}
 
             {/* Provider Portal Action */}
-            {user.subscription?.paymentProvider === 'stripe' && (
+            {sub?.paymentProvider === 'paddle' && (
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div>
-                  <p className="font-bold text-slate-900">Manage Stripe Payment Methods</p>
+                  <p className="font-bold text-slate-900">Card, receipts and invoices</p>
                   <p className="text-slate-500">
-                    Update credit card details or view Stripe-hosted VAT receipts in Stripe Customer Portal.
+                    Change your card or download receipts on your private Paddle page.
                   </p>
                 </div>
                 <button
                   type="button"
-                  onClick={handleOpenStripePortal}
+                  onClick={handleOpenPortal}
                   disabled={billingPortalLoading}
                   className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-bold text-slate-700 hover:bg-slate-50 transition"
                 >
-                  {billingPortalLoading ? 'Opening Portal...' : 'Open Stripe Customer Portal'}
+                  {billingPortalLoading ? 'Opening…' : 'Open Paddle'}
                 </button>
               </div>
             )}
@@ -879,7 +875,7 @@ export default function AccountSettingsPage() {
             <div>
               <h3 className="text-base font-bold text-slate-900">Payment History &amp; Receipts</h3>
               <p className="text-xs text-slate-500">
-                Downloadable transaction logs and verified payment confirmations.
+                Every payment on this account. Paddle emails you the receipt.
               </p>
             </div>
 
@@ -903,10 +899,13 @@ export default function AccountSettingsPage() {
                         {inv.planId} ({inv.billingInterval})
                       </td>
                       <td className="py-3.5 px-4 font-bold text-slate-900">
-                        ${inv.amount?.toFixed(2)}
+                        {(inv.chargedAmount ?? inv.amount)?.toLocaleString(undefined, {
+                          style: 'currency',
+                          currency: inv.chargedCurrency ?? inv.currency ?? 'USD',
+                        })}
                       </td>
                       <td className="py-3.5 px-4 text-slate-500">
-                        {inv.paymentMethod} ({inv.provider})
+                        {inv.paymentMethod}
                       </td>
                       <td className="py-3.5 px-4 text-slate-500">
                         {new Date(inv.createdAt).toLocaleDateString()}

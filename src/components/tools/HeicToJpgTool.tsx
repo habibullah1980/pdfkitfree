@@ -4,6 +4,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import JSZip from 'jszip';
 import { CheckCircle2, Download, ImageIcon, Loader2, RotateCcw, TriangleAlert, Upload } from 'lucide-react';
 import { baseName, canvasToBlob, decodeImage, drawToCanvas, formatBytes, isHeicFile } from '@/lib/image-decode';
+import { ProLimitHint } from '@/components/ProLimitHint';
+import { getPlan } from '@/lib/plans';
+import { usePlanLimits } from '@/lib/use-plan-limits';
 
 type Format = 'jpg' | 'png';
 
@@ -16,10 +19,11 @@ interface Item {
   error?: string;
 }
 
-const MAX_FILES = 50;
 
 /** Converts iPhone HEIC/HEIF photos to JPG or PNG in the browser. */
 export function HeicToJpgTool({ defaultFormat = 'jpg' }: { defaultFormat?: Format }) {
+  const { limits, isFree } = usePlanLimits();
+  const maxFiles = limits.imagesPerBatch;
   const inputRef = useRef<HTMLInputElement>(null);
   const [format, setFormat] = useState<Format>(defaultFormat);
   const [quality, setQuality] = useState(0.9);
@@ -27,6 +31,7 @@ export function HeicToJpgTool({ defaultFormat = 'jpg' }: { defaultFormat?: Forma
   const [busy, setBusy] = useState(false);
   const [drag, setDrag] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [hitLimit, setHitLimit] = useState(false);
   const urlsRef = useRef<string[]>([]);
 
   useEffect(() => () => urlsRef.current.forEach((u) => URL.revokeObjectURL(u)), []);
@@ -39,11 +44,12 @@ export function HeicToJpgTool({ defaultFormat = 'jpg' }: { defaultFormat?: Forma
     urlsRef.current = [];
     const heic = list.filter(isHeicFile);
     const skipped = list.length - heic.length;
-    const files = heic.slice(0, MAX_FILES);
+    const files = heic.slice(0, maxFiles);
+    setHitLimit(heic.length > maxFiles);
     setNotice(
       [
         skipped ? `${skipped} file${skipped > 1 ? 's were' : ' was'} not HEIC and ${skipped > 1 ? 'were' : 'was'} skipped.` : '',
-        heic.length > MAX_FILES ? `Only the first ${MAX_FILES} photos are converted at once.` : '',
+        heic.length > maxFiles ? `Only the first ${maxFiles} photos are converted at once.` : '',
       ]
         .filter(Boolean)
         .join(' ') || null
@@ -165,7 +171,7 @@ export function HeicToJpgTool({ defaultFormat = 'jpg' }: { defaultFormat?: Forma
             <ImageIcon className="h-7 w-7 text-brand-600" aria-hidden="true" />
           </span>
           <h2 className="mt-4 text-xl font-bold text-ink">Choose HEIC photos</h2>
-          <p className="mt-1 text-sm text-ink-muted">Up to {MAX_FILES} at once. They stay on your device.</p>
+          <p className="mt-1 text-sm text-ink-muted">Up to {maxFiles} at once. They stay on your device.</p>
           {notice && <p className="mt-3 text-sm font-semibold text-amber-800">{notice}</p>}
           <button
             type="button"
@@ -183,6 +189,7 @@ export function HeicToJpgTool({ defaultFormat = 'jpg' }: { defaultFormat?: Forma
             {busy ? `Converting ${Math.min(finished + 1, items.length)} of ${items.length}…` : `${done.length} of ${items.length} converted`}
           </p>
           {notice && <p className="mb-3 text-sm font-semibold text-amber-800">{notice}</p>}
+          <ProLimitHint show={isFree && hitLimit}>Pro converts up to {getPlan('pro').limits.imagesPerBatch} photos at once.</ProLimitHint>
           <ul className="divide-y divide-slate-100 rounded-2xl border-[1.5px] border-[#ECEBF8]">
             {items.map((it, i) => (
               <li key={`${it.name}-${i}`} className="flex flex-wrap items-center gap-3 p-3 sm:flex-nowrap">

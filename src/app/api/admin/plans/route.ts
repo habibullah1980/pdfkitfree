@@ -1,44 +1,19 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getServerSession } from '@/lib/server/session';
-import { getPlansConfig, updatePlanConfigAdmin, PlanTier } from '@/lib/server/auth-store';
+import { PLANS } from '@/lib/plans';
+import { readPaddleConfig } from '@/lib/server/billing/paddle';
 
+// Plans are defined in src/lib/plans.ts, because prices must match Paddle and limits are applied in the tools.
 export async function GET() {
   const session = await getServerSession();
   if (!session || session.user.role !== 'superadmin') {
     return NextResponse.json({ error: 'Unauthorized. Super Admin only.' }, { status: 403 });
   }
 
-  const plans = await getPlansConfig();
-  return NextResponse.json({ success: true, plans });
-}
-
-export async function PUT(req: NextRequest) {
-  const session = await getServerSession();
-  if (!session || session.user.role !== 'superadmin') {
-    return NextResponse.json({ error: 'Unauthorized. Super Admin only.' }, { status: 403 });
-  }
-
-  try {
-    const body = await req.json();
-    const { planId, updates } = body;
-
-    if (!planId || !['free', 'pro', 'business'].includes(planId)) {
-      return NextResponse.json({ error: 'Valid plan ID required.' }, { status: 400 });
-    }
-
-    const updated = await updatePlanConfigAdmin(
-      session.user.email,
-      planId as PlanTier,
-      updates
-    );
-
-    return NextResponse.json({
-      success: true,
-      plan: updated,
-      message: `Plan ${planId.toUpperCase()} configuration successfully updated.`,
-    });
-  } catch (err: unknown) {
-    const error = err as Error;
-    return NextResponse.json({ error: error.message || 'Failed to update plan.' }, { status: 500 });
-  }
+  const { config, problem } = readPaddleConfig();
+  return NextResponse.json({
+    success: true,
+    plans: PLANS,
+    payments: { mode: config?.environment ?? 'off', problem },
+  });
 }

@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { REFUND_DAYS, SELLER_DESCRIPTION } from '@/lib/legal';
 
 export const metadata: Metadata = {
   title: { absolute: 'Terms of Service | PDFKitFree' },
@@ -25,13 +26,13 @@ export default function TermsPage() {
 
         <div className="max-w-3xl mb-8">
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-700">
-            Last Updated &amp; Effective: October 2026
+            Last Updated &amp; Effective: January 2027
           </span>
           <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
             Terms of Service
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            Please read these Terms of Service (&quot;Terms&quot;) carefully before using the PDFKitFree website and services operated by PDFKitFree (&quot;we,&quot; &quot;our,&quot; or &quot;the Service&quot;) at{' '}
+            Please read these Terms of Service (&quot;Terms&quot;) carefully before using the PDFKitFree website and services operated by {SELLER_DESCRIPTION} (&quot;we,&quot; &quot;our,&quot; or &quot;the Service&quot;) at{' '}
             <Link href="/" className="text-brand-600 hover:underline">
               https://www.pdfkitfree.online
             </Link>.
@@ -43,7 +44,7 @@ export default function TermsPage() {
           <div>
             <h2 className="text-xl font-bold text-slate-900 border-b pb-2">1. Acceptance of Terms</h2>
             <p className="mt-3">
-              By accessing, browsing, or using PDFKitFree, you agree to be bound by these Terms and our Privacy Policy. If you disagree with any part of these terms, you must discontinue your use of the Service immediately.
+              By accessing, browsing, or using PDFKitFree, you agree to be bound by these Terms and our Privacy Policy. Your agreement is with the operator named above. If you disagree with any part of these terms, you must discontinue your use of the Service immediately.
             </p>
           </div>
 
@@ -100,18 +101,24 @@ export default function TermsPage() {
               <li>To launch automated bot attacks, denial-of-service (DDoS) requests, scraping scripts, or security probes against our server infrastructure.</li>
               <li>In any manner that violates local, national, or international laws and regulations.</li>
             </ul>
+            <p className="mt-3 leading-relaxed">
+              We may suspend or close an account that seriously or repeatedly breaks these rules, puts the security of the Service or other people at risk, is used for fraud, or has unpaid charges.
+            </p>
           </div>
 
           {/* Section 6 */}
           <div>
             <h2 className="text-xl font-bold text-slate-900 border-b pb-2">6. Subscription Terms, Billing &amp; Cancellations</h2>
             <p className="mt-3">
-              While our core PDF utilities are provided free of charge, premium tiers (such as Pro and Business) offer elevated processing quotas and server-assisted AI features:
+              The tools are free to use. PDFKitFree Pro is an optional paid plan that raises the limits shown on the{' '}
+              <Link href="/pricing" className="text-brand-600 hover:underline font-medium">pricing page</Link>.
             </p>
             <ul className="list-disc list-inside space-y-1.5 mt-2">
-              <li><strong>Billing:</strong> Subscriptions are billed in advance on a recurring monthly or annual basis via authorized PCI-compliant payment processors.</li>
-              <li><strong>Cancellation:</strong> You may cancel your subscription at any time through your Account Settings. Upon cancellation, you retain access through the end of your current paid billing period.</li>
-              <li><strong>Refund Policy:</strong> If you experience technical defects preventing the use of premium features, contact our support within 14 days of purchase for a prompt review and refund.</li>
+              <li><strong>Who you pay:</strong> Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns. The <a href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline font-medium">Paddle buyer terms</a> also apply to your purchase.</li>
+              <li><strong>Billing and renewal:</strong> Pro is paid in advance, every month or every year, and renews for the same period until you cancel. Paddle shows the price and any tax before you pay.</li>
+              <li><strong>Cancellation:</strong> You can cancel at any time in Settings, under Billing. You keep Pro until the end of the period you paid for, and you are not charged again.</li>
+              <li><strong>Refunds:</strong> You can get a full refund within {REFUND_DAYS} days of a payment, without giving a reason. See the <Link href="/refund-policy" className="text-brand-600 hover:underline font-medium">Refund Policy</Link>.</li>
+              <li><strong>Price changes:</strong> If the price of your plan changes, we will tell you by email before it applies to you, so you can cancel first.</li>
             </ul>
           </div>
 
@@ -156,7 +163,6 @@ export default function TermsPage() {
             <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm space-y-1">
               <p className="font-semibold text-slate-900">PDFKitFree Legal &amp; Support Team</p>
               <p>Email: <a href="mailto:support@pdfkitfree.online" className="text-brand-600 hover:underline">support@pdfkitfree.online</a></p>
-              <p>Privacy Inquiries: <a href="mailto:privacy@pdfkitfree.online" className="text-brand-600 hover:underline">privacy@pdfkitfree.online</a></p>
               <p>Online Form: <Link href="/contact" className="text-brand-600 hover:underline">https://www.pdfkitfree.online/contact</Link></p>
             </div>
           </div>

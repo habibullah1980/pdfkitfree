@@ -7,6 +7,7 @@ import {
   softDeleteUserAdmin,
   deleteAllAiConversationsForUser,
 } from '@/lib/server/auth-store';
+import { stopBillingBeforeDeletion } from '@/lib/server/billing/sync';
 
 // GET: Export all account data (GDPR / Privacy portability)
 export async function GET() {
@@ -71,6 +72,8 @@ export async function DELETE(req: NextRequest) {
         { status: 400 }
       );
     }
+
+    await stopBillingBeforeDeletion(session.user.subscription);
 
     // Delete user's AI conversations
     await deleteAllAiConversationsForUser(session.user.id);

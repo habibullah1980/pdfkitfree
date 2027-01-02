@@ -1,42 +1,24 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getServerSession } from '@/lib/server/session';
-import { PaymentGateway } from '@/lib/server/payment-provider';
+import { createPortalUrl, readPaddleConfig } from '@/lib/server/billing/paddle';
 
-export async function POST(req: NextRequest) {
+/** Opens Paddle's customer portal: change the card, see invoices, cancel. */
+export async function POST() {
   const session = await getServerSession();
   if (!session) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
   }
 
+  const sub = session.user.subscription;
+  const { config } = readPaddleConfig();
+  if (!config || sub?.paymentProvider !== 'paddle' || sub.environment !== config.environment || !sub.customerId || !sub.subscriptionId) {
+    return NextResponse.json({ error: 'There is no Paddle subscription on this account.' }, { status: 400 });
+  }
+
   try {
-    const origin = req.headers.get('origin') || 'http://localhost:3000';
-    const customerId = session.user.subscription?.customerId;
-
-    if (!customerId) {
-      return NextResponse.json(
-        { error: 'No active Stripe customer ID associated with this account.' },
-        { status: 400 }
-      );
-    }
-
-    const portalUrl = await PaymentGateway.createCustomerPortalSession(
-      customerId,
-      `${origin}/settings?tab=billing`
-    );
-
-    if (!portalUrl) {
-      return NextResponse.json(
-        {
-          error:
-            'Stripe Customer Portal is only available for live Stripe subscriptions with configured API keys.',
-        },
-        { status: 400 }
-      );
-    }
-
-    return NextResponse.json({ success: true, url: portalUrl });
-  } catch (err: unknown) {
-    const error = err as Error;
-    return NextResponse.json({ error: error.message || 'Portal session failed.' }, { status: 500 });
+    return NextResponse.json({ success: true, url: await createPortalUrl(config, sub.customerId, sub.subscriptionId) });
+  } catch (err) {
+    console.error('[billing] Could not open the customer portal:', err);
+    return NextResponse.json({ error: 'The billing page could not be opened. Please try again.' }, { status: 502 });
   }
 }

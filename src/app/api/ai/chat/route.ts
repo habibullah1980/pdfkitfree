@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getPlan } from '@/lib/plans';
 import { getServerSession } from '@/lib/server/session';
 import {
   findUserById,
+  getActivePlanId,
   incrementUserAiCredits,
   saveAiConversation,
-  getPlansConfig,
 } from '@/lib/server/auth-store';
 import { aiAdapter, AiChatMessage, AiUnavailableError } from '@/lib/server/ai-adapter';
 
@@ -42,9 +43,7 @@ export async function POST(req: NextRequest) {
     const isSuperAdmin = user.role === 'superadmin';
     let effectiveLimit = 999999;
     if (!isSuperAdmin) {
-      const plans = await getPlansConfig();
-      const userPlan = plans.find((p) => p.id === (user.subscription?.planId || 'free'));
-      const baseQuota = userPlan?.limits.aiCreditsPerMonth || 0;
+      const baseQuota = getPlan(getActivePlanId(user)).limits.aiCreditsPerMonth;
       const customQuota = user.customQuotas?.aiCredits;
       effectiveLimit = customQuota !== undefined ? customQuota : baseQuota;
 
