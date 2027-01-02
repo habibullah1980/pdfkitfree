@@ -237,7 +237,7 @@ export default function PrivacyPolicyPage() {
               <li><strong>&quot;Do Not Sell or Share My Personal Information&quot;:</strong> We do not sell user personal information to third parties.</li>
             </ul>
             <p className="mt-2">
-              To exercise any of these rights, email us at <a href="mailto:privacy@pdfkitfree.online" className="text-brand-600 underline">privacy@pdfkitfree.online</a>. We will respond within 30 days without charge.
+              To exercise any of these rights, email us at <a href="mailto:support@pdfkitfree.online" className="text-brand-600 underline">support@pdfkitfree.online</a>. We will respond within 30 days without charge.
             </p>
           </div>
 
@@ -265,8 +265,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm space-y-1">
               <p className="font-semibold text-slate-900">PDFKitFree Privacy &amp; Compliance Team</p>
-              <p>Email: <a href="mailto:privacy@pdfkitfree.online" className="text-brand-600 hover:underline font-medium">privacy@pdfkitfree.online</a></p>
-              <p>Support Inquiries: <a href="mailto:support@pdfkitfree.online" className="text-brand-600 hover:underline font-medium">support@pdfkitfree.online</a></p>
+              <p>Email: <a href="mailto:support@pdfkitfree.online" className="text-brand-600 hover:underline font-medium">support@pdfkitfree.online</a></p>
               <p>Website:{' '}
                 <Link href="/" className="text-brand-600 hover:underline font-medium">
                   https://www.pdfkitfree.online

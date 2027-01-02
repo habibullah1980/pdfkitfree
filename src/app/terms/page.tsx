@@ -163,7 +163,6 @@ export default function TermsPage() {
             <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm space-y-1">
               <p className="font-semibold text-slate-900">PDFKitFree Legal &amp; Support Team</p>
               <p>Email: <a href="mailto:support@pdfkitfree.online" className="text-brand-600 hover:underline">support@pdfkitfree.online</a></p>
-              <p>Privacy Inquiries: <a href="mailto:privacy@pdfkitfree.online" className="text-brand-600 hover:underline">privacy@pdfkitfree.online</a></p>
               <p>Online Form: <Link href="/contact" className="text-brand-600 hover:underline">https://www.pdfkitfree.online/contact</Link></p>
             </div>
           </div>
