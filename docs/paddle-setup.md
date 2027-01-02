@@ -30,7 +30,7 @@ Use https://sandbox-vendors.paddle.com. Nothing here costs money.
    | `PADDLE_WEBHOOK_SECRET` | starts with `pdl_ntfset_` |
    | `PADDLE_PRICE_PRO_MONTHLY` | the monthly `pri_...` |
    | `PADDLE_PRICE_PRO_YEARLY` | the yearly `pri_...` |
-   | `DATABASE_URL` | the address of a **separate Neon test branch, never the production one** |
+   | `DATABASE_URL` | the address of a **separate, empty Neon project, never the production one** |
 
    `DATABASE_URL` is needed because previews have no database of their own, so nobody can log in there.
 6. Redeploy the preview, sign up on it, and buy Pro with card `4242 4242 4242 4242`, any name, any future date and any CVC. Card `4000 0000 0000 0002` is declined.
